@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
+import { notifyFileDownload } from "@/components/ads/AdSenseManager";
 // PDF modules will be dynamically imported to avoid main bundle bloat
 
 type FileItem = {
@@ -283,6 +284,7 @@ export const PDFConverterSection = () => {
       const safeName = files[0].file.name.split(".")[0];
       const outName = `${safeName}_${files.length > 1 ? "batch-converted" : "converted"}.pdf`;
       pdf?.save(outName);
+      notifyFileDownload(outName);
 
     } catch (err) {
       console.error(err);

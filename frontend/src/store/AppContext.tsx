@@ -6,6 +6,7 @@ import { HOMEPAGE_SEO, resolveToolByIdOrSlug, TOOLS_BY_ID } from "@/lib/toolsReg
 type AppState = {
   activeSection: string;
   setActiveSection: (section: string) => void;
+  serviceSwitchSeq: number;
   openTabs: string[];
   setOpenTabs: (tabs: string[]) => void;
   searchQuery: string;
@@ -39,6 +40,7 @@ export const AppProvider = ({
       : "home";
 
   const [activeSection, setActiveSection] = useState(validInitial);
+  const [serviceSwitchSeq, setServiceSwitchSeq] = useState(validInitial !== "home" ? 1 : 0);
   const [openTabs, setOpenTabs] = useState<string[]>(
     validInitial !== "home" ? [validInitial] : []
   );
@@ -131,6 +133,7 @@ export const AppProvider = ({
   const handleSetActiveSection = (section: string) => {
     setActiveSection(section);
     if (section !== "home" && section !== "settings") {
+      setServiceSwitchSeq((prev) => prev + 1);
       setRecentTools((prev) => {
         const filtered = prev.filter((t) => t !== section);
         return [section, ...filtered].slice(0, 6);
@@ -164,6 +167,7 @@ export const AppProvider = ({
       value={{
         activeSection,
         setActiveSection: handleSetActiveSection,
+        serviceSwitchSeq,
         openTabs,
         setOpenTabs,
         searchQuery,

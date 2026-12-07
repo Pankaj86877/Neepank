@@ -6,6 +6,7 @@ import { TopBar } from "./TopBar";
 import { useAppContext } from "@/store/AppContext";
 import { TOOLS_BY_ID } from "@/lib/toolsRegistry";
 import { toolIcons } from "@/components/icons/toolIcons";
+import { DownloadAdModal, ServiceAdBanner } from "@/components/ads/AdSenseManager";
 
 export const WorkspaceLayout = ({
   children,
@@ -14,7 +15,7 @@ export const WorkspaceLayout = ({
   children: ReactNode;
   onBackToHome?: () => void;
 }) => {
-  const { activeSection } = useAppContext();
+  const { activeSection, serviceSwitchSeq } = useAppContext();
   const activeTool = activeSection !== "home" ? TOOLS_BY_ID[activeSection] : undefined;
 
   return (
@@ -46,7 +47,9 @@ export const WorkspaceLayout = ({
           </header>
         )}
         <div className="views">{children}</div>
+        <ServiceAdBanner activeSection={activeSection} switchSeq={serviceSwitchSeq} />
       </main>
+      <DownloadAdModal activeSection={activeSection} />
     </div>
   );
 };

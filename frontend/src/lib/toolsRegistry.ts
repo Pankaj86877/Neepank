@@ -1,5 +1,5 @@
 export const PRODUCTION_BASE_URL = "https://neepank.vercel.app";
-export const OG_IMAGE_URL = `${PRODUCTION_BASE_URL}/og-image.png`;
+export const OG_IMAGE_URL = `${PRODUCTION_BASE_URL}/og-image-v2.png`;
 
 export const HOMEPAGE_SEO = {
   title: "Online Digital Toolbox: 16 Creative Tools | Neepank",
