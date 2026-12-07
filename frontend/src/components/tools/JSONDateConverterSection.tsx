@@ -420,7 +420,7 @@ export const JSONDateConverterSection = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <div className="mini" style={{ "--c": "#7CFFB2" } as React.CSSProperties}>Jd</div>
-            <h3 style={{ margin: 0 }}>JSON Data Converter</h3>
+            <h3 style={{ margin: 0 }}>JSON Formatter &amp; Converter</h3>
           </div>
         </div>
 

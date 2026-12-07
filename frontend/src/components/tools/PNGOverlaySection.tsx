@@ -320,7 +320,7 @@ export const PNGOverlaySection = () => {
 
       <div className="panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h3>PNG Color Overlay</h3>
+          <h3>Icon Recolor</h3>
           <button className="chip" onClick={handleReset}>Reset</button>
         </div>
 

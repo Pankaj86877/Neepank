@@ -241,7 +241,7 @@ export const DataTransferSection = () => {
       <div className="stage" style={{ padding: '24px', overflowY: 'auto', justifyContent: 'flex-start', alignItems: 'stretch' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
           <div>
-            <h2 style={{ margin: '0 0 8px 0' }}>Data Transfer (Sender)</h2>
+            <h2 style={{ margin: '0 0 8px 0' }}>P2P File Transfer (Sender)</h2>
             <p className="dim-badge" style={{ margin: 0 }}>Transfer large files directly over WebRTC</p>
           </div>
           <button className="chip" onClick={handleReset}>Reset</button>

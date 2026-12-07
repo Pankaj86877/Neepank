@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { HOMEPAGE_SEO, OG_IMAGE_URL, PRODUCTION_BASE_URL } from "@/lib/toolsRegistry";
 import "./globals.css";
 import "./landing.css";
 
@@ -9,14 +10,42 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3005"),
-  title: "Neepank Toolbox — Your Digital Toolbox",
-  description: "Advanced browser-based tools for OCR text extraction, PDF conversion, MP4 to GIF, P2P Data Transfer, QR Code generation, and image processing.",
-  keywords: "OCR, PDF converter, image formatter, MP4 to GIF, QR code generator, P2P file transfer",
+  metadataBase: new URL(PRODUCTION_BASE_URL),
+  title: HOMEPAGE_SEO.title,
+  description: HOMEPAGE_SEO.description,
+  keywords: [
+    "Neepank Toolbox",
+    "online digital toolbox",
+    "OCR",
+    "image to PDF converter",
+    "image format converter",
+    "MP4 to GIF converter",
+    "QR code generator",
+    "P2P file transfer",
+    "SVG optimizer",
+  ],
   authors: [{ name: "Neepank" }],
-  alternates: {
-    canonical: "/",
-  }
+  openGraph: {
+    title: HOMEPAGE_SEO.title,
+    description: HOMEPAGE_SEO.description,
+    url: HOMEPAGE_SEO.canonical,
+    siteName: "Neepank",
+    type: "website",
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "Neepank — Online Digital Toolbox: 16 Creative Tools",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOMEPAGE_SEO.title,
+    description: HOMEPAGE_SEO.description,
+    images: [OG_IMAGE_URL],
+  },
 };
 
 export default function RootLayout({
@@ -27,11 +56,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@500;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        />
       </head>
-      <body className="antialiased">
-        {children}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

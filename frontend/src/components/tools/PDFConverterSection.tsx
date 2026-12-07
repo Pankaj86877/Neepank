@@ -449,7 +449,7 @@ export const PDFConverterSection = () => {
 
       <div className="panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h3>PDF Converter</h3>
+          <h3>Image to PDF</h3>
           <button className="chip" onClick={handleReset}>Reset</button>
         </div>
 

@@ -1,9 +1,13 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { resolveToolByIdOrSlug, TOOLS_BY_ID } from "@/lib/toolsRegistry";
 
 export interface ToolItem {
   id: string;
+  slug: string;
   num: string;
   title: string;
   desc: string;
@@ -13,285 +17,176 @@ export interface ToolItem {
   icon: React.ReactNode;
 }
 
-const TOOLS_DATA: ToolItem[] = [
-  {
-    id: "pdf-converter",
-    num: "01",
-    title: "PDF Converter",
-    desc: "High-Quality Image to PDF. Turn images into polished PDFs with custom page sizes and ordering.",
-    category: "Formats",
-    color: "#14b8a6",
-    rgb: "20, 184, 166",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-        <path d="M14 3v5h5" />
-        <path d="M9 13h6" />
-        <path d="M9 17h4" />
-      </svg>
-    ),
-  },
-  {
-    id: "custom",
-    num: "02",
-    title: "Custom Shapes",
-    desc: "Advanced Geometries. Build your own shapes with custom corners, diagonals, size and precision controls.",
-    category: "Crop & Resize",
-    color: "#3b82f6",
-    rgb: "59, 130, 246",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z" />
-        <circle cx="12" cy="3" r="1.4" fill="currentColor" />
-        <circle cx="19.8" cy="16.5" r="1.4" fill="currentColor" />
-        <circle cx="4.2" cy="16.5" r="1.4" fill="currentColor" />
-      </svg>
-    ),
-  },
-  {
-    id: "presets",
-    num: "03",
-    title: "Shape Presets",
-    desc: "Predefined output formats. Circles, squares, 16:9, stories, and YouTube presets ready for your creative layouts.",
-    category: "Crop & Resize",
-    color: "#e8682f",
-    rgb: "232, 104, 47",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="8" height="8" rx="1.5" />
-        <circle cx="17" cy="7" r="4" />
-        <path d="M7 14l4 7H3z" />
-        <rect x="14" y="14" width="7" height="7" rx="3.5" />
-      </svg>
-    ),
-  },
-  {
-    id: "shape-image",
-    num: "04",
-    title: "Shape Your Image",
-    desc: "Image Cropping & Transformation. Place any photo inside custom shapes with adjustable zoom and position.",
-    category: "Crop & Resize",
-    color: "#f59e0b",
-    rgb: "245, 158, 11",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 2v14a2 2 0 0 0 2 2h14" />
-        <path d="M2 6h14a2 2 0 0 1 2 2v14" />
-      </svg>
-    ),
-  },
-  {
-    id: "extractor",
-    num: "05",
-    title: "PDF/PPT/DOC to Image",
-    desc: "Extract images from PDF, PPT & DOC files. Download assets individually or together as a clean ZIP package.",
-    category: "Formats",
-    color: "#10b981",
-    rgb: "16, 185, 129",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 3v11" />
-        <path d="M8 10l4 4 4-4" />
-        <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
-      </svg>
-    ),
-  },
-  {
-    id: "ocr",
-    num: "06",
-    title: "Image to Text / OCR",
-    desc: "Optical Character Recognition. Turn photos, scans, or screenshots into editable text with high accuracy.",
-    category: "Extraction",
-    color: "#6366f1",
-    rgb: "99, 102, 241",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 8V6a2 2 0 0 1 2-2h2" />
-        <path d="M16 4h2a2 2 0 0 1 2 2v2" />
-        <path d="M20 16v2a2 2 0 0 1-2 2h-2" />
-        <path d="M8 20H6a2 2 0 0 1-2-2v-2" />
-        <path d="M8.5 9h7" />
-        <path d="M12 9v7" />
-      </svg>
-    ),
-  },
-  {
-    id: "png-overlay",
-    num: "07",
-    title: "Icon Recolor",
-    desc: "Change the color of multiple icons at once. Tint transparent PNGs while preserving sharpness and alpha channels.",
-    category: "Colors",
-    color: "#ec4899",
-    rgb: "236, 72, 153",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="9" cy="12" r="6" />
-        <circle cx="15" cy="12" r="6" />
-      </svg>
-    ),
-  },
-  {
-    id: "format-converter",
-    num: "08",
-    title: "Image Converter",
-    desc: "Convert & Trace Images. Switch between JPG, PNG, WEBP, SVG, and HEIC instantly right inside your browser.",
-    category: "Formats",
-    color: "#f43f5e",
-    rgb: "244, 63, 94",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 4l3 3-3 3" />
-        <path d="M20 7H8a4 4 0 0 0-4 4" />
-        <path d="M7 20l-3-3 3-3" />
-        <path d="M4 17h12a4 4 0 0 0 4-4" />
-      </svg>
-    ),
-  },
-  {
-    id: "mp4-to-gif",
-    num: "09",
-    title: "MP4 to GIF",
-    desc: "Video to GIF animation. Choose video segments, adjust frame rates, and render lightweight animated GIFs.",
-    category: "Formats",
-    color: "#8b5cf6",
-    rgb: "139, 92, 246",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="M8 5v14" />
-        <path d="M16 5v14" />
-        <path d="M3 9.5h5" />
-        <path d="M3 14.5h5" />
-        <path d="M16 9.5h5" />
-        <path d="M16 14.5h5" />
-      </svg>
-    ),
-  },
-  {
-    id: "qr-generator",
-    num: "10",
-    title: "QR Generator",
-    desc: "Generate QR codes. Create clean QR codes for URLs, contacts, and text with custom colors and center logos.",
-    category: "Sharing",
-    color: "#06b6d4",
-    rgb: "6, 182, 212",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="7" height="7" rx="1" />
-        <rect x="14" y="3" width="7" height="7" rx="1" />
-        <rect x="3" y="14" width="7" height="7" rx="1" />
-        <path d="M14 14h3v3h-3z" />
-        <path d="M20 14h1" />
-        <path d="M14 20h1" />
-        <path d="M18 20h3v-3" />
-      </svg>
-    ),
-  },
-  {
-    id: "data-transfer",
-    num: "11",
-    title: "Data Transfer",
-    desc: "P2P file sharing. Send files directly between devices securely via WebRTC without any cloud uploads.",
-    category: "Sharing",
-    color: "#84cc16",
-    rgb: "132, 204, 22",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="5" cy="12" r="2.5" />
-        <circle cx="19" cy="12" r="2.5" />
-        <path d="M8 12h8" />
-        <path d="M13 9l3 3-3 3" />
-      </svg>
-    ),
-  },
-  {
-    id: "json-date",
-    num: "12",
-    title: "JSON Data Converter",
-    desc: "Format dates and export JSON data. Parse, clean, transform, and beautify data structures with ease.",
-    category: "Formats",
-    color: "#7CFFB2",
-    rgb: "124, 255, 178",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1" />
-        <path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1" />
-      </svg>
-    ),
-  },
-  {
-    id: "color-palette",
-    num: "13",
-    title: "Color Palette",
-    desc: "Extract and edit palettes. Sample colors from any image, generate harmonious palettes, and copy CSS values.",
-    category: "Colors",
-    color: "#f43f5e",
-    rgb: "244, 63, 94",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 11.7C21 6.9 17 3 12 3z" />
-        <circle cx="7.5" cy="11" r="1" fill="currentColor" />
-        <circle cx="11" cy="7" r="1" fill="currentColor" />
-        <circle cx="16" cy="8" r="1" fill="currentColor" />
-      </svg>
-    ),
-  },
-  {
-    id: "svg-optimizer",
-    num: "14",
-    title: "SVG Optimizer",
-    desc: "Compress & clean SVGs. Strip redundant metadata, minify paths, and reduce file weights for lightning-fast loads.",
-    category: "Code",
-    color: "#10b981",
-    rgb: "16, 185, 129",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
-      </svg>
-    ),
-  },
-  {
-    id: "photo-resizer",
-    num: "15",
-    title: "Photo & Sig Resizer",
-    desc: "Resize and crop precisely. Fit portrait photos and signature scans to exact government or portal requirements.",
-    category: "Crop & Resize",
-    color: "#3b82f6",
-    rgb: "59, 130, 246",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M15 3h6v6" />
-        <path d="M9 21H3v-6" />
-        <path d="M21 3l-7 7" />
-        <path d="M3 21l7-7" />
-      </svg>
-    ),
-  },
-  {
-    id: "image-to-css",
-    num: "16",
-    title: "Image to CSS",
-    desc: "Convert images to CSS shapes. Turn artwork and icons into pure CSS box-shadows or clip-paths with zero assets.",
-    category: "Code",
-    color: "#8b5cf6",
-    rgb: "139, 92, 246",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M8 8l-4 4 4 4" />
-        <path d="M16 8l4 4-4 4" />
-        <path d="M13.5 6l-3 12" />
-      </svg>
-    ),
-  },
+const TOOL_ICON_NODES: Record<string, React.ReactNode> = {
+  "pdf-converter": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5" />
+      <path d="M9 13h6" />
+      <path d="M9 17h4" />
+    </svg>
+  ),
+  "custom": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z" />
+      <circle cx="12" cy="3" r="1.4" fill="currentColor" />
+      <circle cx="19.8" cy="16.5" r="1.4" fill="currentColor" />
+      <circle cx="4.2" cy="16.5" r="1.4" fill="currentColor" />
+    </svg>
+  ),
+  "presets": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="8" height="8" rx="1.5" />
+      <circle cx="17" cy="7" r="4" />
+      <path d="M7 14l4 7H3z" />
+      <rect x="14" y="14" width="7" height="7" rx="3.5" />
+    </svg>
+  ),
+  "shape-image": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 2v14a2 2 0 0 0 2 2h14" />
+      <path d="M2 6h14a2 2 0 0 1 2 2v14" />
+    </svg>
+  ),
+  "extractor": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3v11" />
+      <path d="M8 10l4 4 4-4" />
+      <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+    </svg>
+  ),
+  "ocr": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 8V6a2 2 0 0 1 2-2h2" />
+      <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+      <path d="M20 16v2a2 2 0 0 1-2 2h-2" />
+      <path d="M8 20H6a2 2 0 0 1-2-2v-2" />
+      <path d="M8.5 9h7" />
+      <path d="M12 9v7" />
+    </svg>
+  ),
+  "png-overlay": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="9" cy="12" r="6" />
+      <circle cx="15" cy="12" r="6" />
+    </svg>
+  ),
+  "format-converter": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17 4l3 3-3 3" />
+      <path d="M20 7H8a4 4 0 0 0-4 4" />
+      <path d="M7 20l-3-3 3-3" />
+      <path d="M4 17h12a4 4 0 0 0 4-4" />
+    </svg>
+  ),
+  "mp4-to-gif": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M8 5v14" />
+      <path d="M16 5v14" />
+      <path d="M3 9.5h5" />
+      <path d="M3 14.5h5" />
+      <path d="M16 9.5h5" />
+      <path d="M16 14.5h5" />
+    </svg>
+  ),
+  "qr-generator": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <path d="M14 14h3v3h-3z" />
+      <path d="M20 14h1" />
+      <path d="M14 20h1" />
+      <path d="M18 20h3v-3" />
+    </svg>
+  ),
+  "data-transfer": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="5" cy="12" r="2.5" />
+      <circle cx="19" cy="12" r="2.5" />
+      <path d="M8 12h8" />
+      <path d="M13 9l3 3-3 3" />
+    </svg>
+  ),
+  "json-date": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1" />
+      <path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1" />
+    </svg>
+  ),
+  "color-palette": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 11.7C21 6.9 17 3 12 3z" />
+      <circle cx="7.5" cy="11" r="1" fill="currentColor" />
+      <circle cx="11" cy="7" r="1" fill="currentColor" />
+      <circle cx="16" cy="8" r="1" fill="currentColor" />
+    </svg>
+  ),
+  "svg-optimizer": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+    </svg>
+  ),
+  "photo-resizer": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M15 3h6v6" />
+      <path d="M9 21H3v-6" />
+      <path d="M21 3l-7 7" />
+      <path d="M3 21l7-7" />
+    </svg>
+  ),
+  "image-to-css": (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 8l-4 4 4 4" />
+      <path d="M16 8l4 4-4 4" />
+      <path d="M13.5 6l-3 12" />
+    </svg>
+  ),
+};
+
+const LANDING_ORDER = [
+  "pdf-converter",
+  "custom",
+  "presets",
+  "shape-image",
+  "extractor",
+  "ocr",
+  "png-overlay",
+  "format-converter",
+  "mp4-to-gif",
+  "qr-generator",
+  "data-transfer",
+  "json-date",
+  "color-palette",
+  "svg-optimizer",
+  "photo-resizer",
+  "image-to-css",
 ];
+
+const TOOLS_DATA: ToolItem[] = LANDING_ORDER.map((id, idx) => {
+  const meta = TOOLS_BY_ID[id];
+  return {
+    id: meta.id,
+    slug: meta.slug,
+    num: String(idx + 1).padStart(2, "0"),
+    title: meta.finalName,
+    desc: meta.landingDesc,
+    category: meta.category,
+    color: meta.color,
+    rgb: meta.rgb,
+    icon: TOOL_ICON_NODES[id],
+  };
+});
 
 const CATEGORIES = ["All", "Formats", "Crop & Resize", "Extraction", "Sharing", "Colors", "Code"] as const;
 
 interface LandingViewProps {
-  onOpenTool: (toolId?: string) => void;
+  onOpenTool?: (toolId?: string) => void;
 }
 
 export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
+  const router = useRouter();
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -299,6 +194,27 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const heroMockupRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
+
+  // Support legacy query parameter deep links (?tool=..., ?view=toolbox, ?app=true)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const toolParam = params.get("tool");
+      const viewParam = params.get("view");
+      const appParam = params.get("app");
+
+      if (toolParam) {
+        const resolved = resolveToolByIdOrSlug(toolParam);
+        if (resolved) {
+          router.replace(`/${resolved.slug}`);
+          return;
+        }
+      }
+      if (viewParam === "toolbox" || appParam === "true") {
+        router.replace("/Neepank-toolbox");
+      }
+    } catch (e) {}
+  }, [router]);
 
   // Initialize theme
   useEffect(() => {
@@ -435,13 +351,18 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                 </svg>
               </button>
 
-              <button
-                type="button"
-                onClick={() => onOpenTool()}
+              <Link
+                href="/Neepank-toolbox"
+                onClick={(e) => {
+                  if (onOpenTool) {
+                    e.preventDefault();
+                    onOpenTool();
+                  }
+                }}
                 className="nk-nav-cta"
               >
                 Explore the tools <span className="nk-arrow-icon" aria-hidden="true">→</span>
-              </button>
+              </Link>
             </nav>
           </div>
         </div>
@@ -483,13 +404,18 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                 <p className="nk-hero-sub">Create, convert and manage digital content with ease.</p>
 
                 <div className="nk-hero-actions">
-                  <button
-                    type="button"
-                    onClick={() => onOpenTool()}
+                  <Link
+                    href="/Neepank-toolbox"
+                    onClick={(e) => {
+                      if (onOpenTool) {
+                        e.preventDefault();
+                        onOpenTool();
+                      }
+                    }}
                     className="nk-btn nk-btn-primary"
                   >
                     Explore the tools <span className="nk-arrow-icon" aria-hidden="true">→</span>
-                  </button>
+                  </Link>
                   <a href="#tools" className="nk-btn nk-btn-ghost">
                     See all tools <span className="nk-arrow-down-icon" aria-hidden="true">↓</span>
                   </a>
@@ -679,14 +605,19 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                   <div className="nk-card-body">
                     <h3 className="nk-card-title">{tool.title}</h3>
                     <p className="nk-card-desc">{tool.desc}</p>
-                    <button
-                      type="button"
-                      onClick={() => onOpenTool(tool.id)}
+                    <Link
+                      href={`/${tool.slug}`}
+                      onClick={(e) => {
+                        if (onOpenTool) {
+                          e.preventDefault();
+                          onOpenTool(tool.id);
+                        }
+                      }}
                       className="nk-card-btn"
                       aria-label={`Explore ${tool.title}`}
                     >
                       Explore the tool <span className="nk-arrow-icon" aria-hidden="true">→</span>
-                    </button>
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -758,13 +689,18 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                 <p className="nk-cta-subtext">Convert, create, extract, edit, and more all in one place.</p>
               </div>
               <div className="nk-cta-btn-wrap">
-                <button
-                  type="button"
-                  onClick={() => onOpenTool()}
+                <Link
+                  href="/Neepank-toolbox"
+                  onClick={(e) => {
+                    if (onOpenTool) {
+                      e.preventDefault();
+                      onOpenTool();
+                    }
+                  }}
                   className="nk-cta-large-btn"
                 >
                   Explore the tools <span className="nk-arrow-icon" aria-hidden="true">→</span>
-                </button>
+                </Link>
               </div>
             </div>
           </div>

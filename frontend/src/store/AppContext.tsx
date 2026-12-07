@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
+import { HOMEPAGE_SEO, resolveToolByIdOrSlug, TOOLS_BY_ID } from "@/lib/toolsRegistry";
 
 type AppState = {
   activeSection: string;
@@ -25,9 +26,22 @@ type AppState = {
 
 const AppContext = createContext<AppState | undefined>(undefined);
 
-export const AppProvider = ({ children }: { children: ReactNode }) => {
-  const [activeSection, setActiveSection] = useState("home");
-  const [openTabs, setOpenTabs] = useState<string[]>([]);
+export const AppProvider = ({
+  children,
+  initialToolId = "home",
+}: {
+  children: ReactNode;
+  initialToolId?: string;
+}) => {
+  const validInitial =
+    initialToolId && initialToolId !== "home" && TOOLS_BY_ID[initialToolId]
+      ? initialToolId
+      : "home";
+
+  const [activeSection, setActiveSection] = useState(validInitial);
+  const [openTabs, setOpenTabs] = useState<string[]>(
+    validInitial !== "home" ? [validInitial] : []
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [theme, setTheme] = useState("dark");
@@ -39,33 +53,65 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const savedRecent = localStorage.getItem("neepank_recent_tools");
     if (savedRecent) {
-      try { setRecentTools(JSON.parse(savedRecent)); } catch (e) {}
+      try {
+        setRecentTools(JSON.parse(savedRecent));
+      } catch (e) {}
     }
     const savedMyTools = localStorage.getItem("neepank_my_tools");
     if (savedMyTools) {
-      try { setMyTools(JSON.parse(savedMyTools)); } catch (e) {}
+      try {
+        setMyTools(JSON.parse(savedMyTools));
+      } catch (e) {}
     }
 
-    // Deep linking: check ?tool=... or #...
+    // Legacy deep linking: check ?tool=... or #...
     try {
       const params = new URLSearchParams(window.location.search);
-      const toolParam = params.get("tool") || window.location.hash.replace("#", "");
-      if (toolParam) {
-        setActiveSection(toolParam);
-        setOpenTabs([toolParam]);
+      const rawParam = params.get("tool") || window.location.hash.replace("#", "");
+      if (rawParam) {
+        const resolved = resolveToolByIdOrSlug(rawParam);
+        if (resolved) {
+          setActiveSection(resolved.id);
+          setOpenTabs((prev) =>
+            prev.includes(resolved.id) ? prev : [...prev, resolved.id]
+          );
+          window.history.replaceState({}, "", `/${resolved.slug}`);
+          document.title = resolved.metaTitle;
+        }
       }
     } catch (e) {}
-    // Handle popstate for browser navigation (back/forward)
+
+    // Handle popstate for browser back/forward
     const handlePopState = () => {
       try {
+        const pathname = window.location.pathname.replace(/^\/+|\/+$/g, "");
+        const resolved = pathname ? resolveToolByIdOrSlug(pathname) : undefined;
+        if (resolved) {
+          setActiveSection(resolved.id);
+          setOpenTabs((prev) =>
+            prev.includes(resolved.id) ? prev : [...prev, resolved.id]
+          );
+          document.title = resolved.metaTitle;
+          return;
+        }
+
         const params = new URLSearchParams(window.location.search);
         const toolParam = params.get("tool");
-        const pathname = window.location.pathname.toLowerCase();
         if (toolParam) {
-          setActiveSection(toolParam);
-          setOpenTabs(prev => prev.includes(toolParam) ? prev : [...prev, toolParam]);
-        } else if (pathname.includes("toolbox") || params.get("view") === "toolbox") {
+          const fromParam = resolveToolByIdOrSlug(toolParam);
+          if (fromParam) {
+            setActiveSection(fromParam.id);
+            setOpenTabs((prev) =>
+              prev.includes(fromParam.id) ? prev : [...prev, fromParam.id]
+            );
+            document.title = fromParam.metaTitle;
+            return;
+          }
+        }
+
+        if (pathname.toLowerCase().includes("toolbox") || params.get("view") === "toolbox") {
           setActiveSection("home");
+          document.title = "Neepank Toolbox — Your Digital Toolbox";
         }
       } catch (e) {}
     };
@@ -85,24 +131,28 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   const handleSetActiveSection = (section: string) => {
     setActiveSection(section);
     if (section !== "home" && section !== "settings") {
-      setRecentTools(prev => {
-        const filtered = prev.filter(t => t !== section);
+      setRecentTools((prev) => {
+        const filtered = prev.filter((t) => t !== section);
         return [section, ...filtered].slice(0, 6);
       });
-      if (typeof window !== "undefined") {
-        window.history.replaceState({}, "", `/Neepank-toolbox?tool=${section}`);
+      const tool = TOOLS_BY_ID[section];
+      if (tool && typeof window !== "undefined") {
+        window.history.pushState({}, "", `/${tool.slug}`);
+        document.title = tool.metaTitle;
       }
     } else if (section === "home") {
       if (typeof window !== "undefined") {
-        window.history.replaceState({}, "", "/Neepank-toolbox");
+        window.history.pushState({}, "", "/Neepank-toolbox");
+        document.title = "Neepank Toolbox — Your Digital Toolbox";
       }
     }
   };
 
   useEffect(() => {
-    const isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    const isLight =
+      window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
     if (isLight) setTheme("light");
+    void HOMEPAGE_SEO;
   }, []);
 
   useEffect(() => {
@@ -144,4 +194,3 @@ export const useAppContext = () => {
   }
   return context;
 };
-

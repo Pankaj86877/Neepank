@@ -176,7 +176,7 @@ export const OCRSection = () => {
 
       <div className="panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h3>Image to Text / OCR</h3>
+          <h3>Image to Text (OCR)</h3>
           <button className="chip" onClick={handleReset}>Reset</button>
         </div>
 

@@ -3,18 +3,50 @@
 import React, { ReactNode } from "react";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
+import { useAppContext } from "@/store/AppContext";
+import { TOOLS_BY_ID } from "@/lib/toolsRegistry";
+import { toolIcons } from "@/components/icons/toolIcons";
 
-export const WorkspaceLayout = ({ children, onBackToHome }: { children: ReactNode; onBackToHome?: () => void }) => {
+export const WorkspaceLayout = ({
+  children,
+  onBackToHome,
+}: {
+  children: ReactNode;
+  onBackToHome?: () => void;
+}) => {
+  const { activeSection } = useAppContext();
+  const activeTool = activeSection !== "home" ? TOOLS_BY_ID[activeSection] : undefined;
+
   return (
     <div className="app-shell">
       <Sidebar onBackToHome={onBackToHome} />
       <main>
         <TopBar onBackToHome={onBackToHome} />
-        <div className="views">
-          {children}
-        </div>
+        {activeTool && (
+          <header className="tool-seo-bar">
+            <div className="tool-seo-bar-inner">
+              <div
+                className="mini"
+                style={
+                  {
+                    "--c": activeTool.color,
+                    ...(activeTool.light ? { "--cl": activeTool.light } : {}),
+                  } as React.CSSProperties
+                }
+                dangerouslySetInnerHTML={{
+                  __html: toolIcons[activeTool.icon] || "",
+                }}
+              />
+              <h1 className="tool-seo-h1">{activeTool.finalName}</h1>
+              <span className="tool-seo-sep" aria-hidden="true">
+                ·
+              </span>
+              <p className="tool-seo-desc">{activeTool.shortDesc}</p>
+            </div>
+          </header>
+        )}
+        <div className="views">{children}</div>
       </main>
     </div>
   );
 };
-

@@ -6,27 +6,26 @@ import { AppProvider, useAppContext } from "@/store/AppContext";
 import { WorkspaceLayout } from "./layout/WorkspaceLayout";
 import { HomeView } from "./HomeView";
 
-const PresetsSection = dynamic(() => import("./tools/PresetsSection").then(m => m.PresetsSection), { ssr: false });
-const CustomShapesSection = dynamic(() => import("./tools/CustomShapesSection").then(m => m.CustomShapesSection), { ssr: false });
-const ShapeYourImageSection = dynamic(() => import("./tools/ShapeYourImageSection").then(m => m.ShapeYourImageSection), { ssr: false });
-const ImageExtractorSection = dynamic(() => import("./tools/ImageExtractorSection").then(m => m.ImageExtractorSection), { ssr: false });
-const OCRSection = dynamic(() => import("./tools/OCRSection").then(m => m.OCRSection), { ssr: false });
-const PNGOverlaySection = dynamic(() => import("./tools/PNGOverlaySection").then(m => m.PNGOverlaySection), { ssr: false });
-const PDFConverterSection = dynamic(() => import("./tools/PDFConverterSection").then(m => m.PDFConverterSection), { ssr: false });
-const FormatConverterSection = dynamic(() => import("./tools/FormatConverterSection").then(m => m.FormatConverterSection), { ssr: false });
-const MP4ToGIFSection = dynamic(() => import("./tools/MP4ToGIFSection").then(m => m.MP4ToGIFSection), { ssr: false });
-const QRGeneratorSection = dynamic(() => import("./tools/QRGeneratorSection").then(m => m.QRGeneratorSection), { ssr: false });
-const DataTransferSection = dynamic(() => import("./tools/DataTransferSection").then(m => m.DataTransferSection), { ssr: false });
-const ColorPaletteSection = dynamic(() => import("./tools/ColorPaletteSection").then(m => m.ColorPaletteSection), { ssr: false });
-const SVGOptimizerSection = dynamic(() => import("./tools/SVGOptimizerSection").then(m => m.SVGOptimizerSection), { ssr: false });
-const ResizerSection = dynamic(() => import("./tools/ResizerSection").then(m => m.ResizerSection), { ssr: false });
-const JSONDateConverterSection = dynamic(() => import("./tools/JSONDateConverterSection").then(m => m.JSONDateConverterSection), { ssr: false });
-const ImageToCssSection = dynamic(() => import("./tools/ImageToCssSection").then(m => m.ImageToCssSection), { ssr: false });
+const PresetsSection = dynamic(() => import("./tools/PresetsSection").then((m) => m.PresetsSection), { ssr: false });
+const CustomShapesSection = dynamic(() => import("./tools/CustomShapesSection").then((m) => m.CustomShapesSection), { ssr: false });
+const ShapeYourImageSection = dynamic(() => import("./tools/ShapeYourImageSection").then((m) => m.ShapeYourImageSection), { ssr: false });
+const ImageExtractorSection = dynamic(() => import("./tools/ImageExtractorSection").then((m) => m.ImageExtractorSection), { ssr: false });
+const OCRSection = dynamic(() => import("./tools/OCRSection").then((m) => m.OCRSection), { ssr: false });
+const PNGOverlaySection = dynamic(() => import("./tools/PNGOverlaySection").then((m) => m.PNGOverlaySection), { ssr: false });
+const PDFConverterSection = dynamic(() => import("./tools/PDFConverterSection").then((m) => m.PDFConverterSection), { ssr: false });
+const FormatConverterSection = dynamic(() => import("./tools/FormatConverterSection").then((m) => m.FormatConverterSection), { ssr: false });
+const MP4ToGIFSection = dynamic(() => import("./tools/MP4ToGIFSection").then((m) => m.MP4ToGIFSection), { ssr: false });
+const QRGeneratorSection = dynamic(() => import("./tools/QRGeneratorSection").then((m) => m.QRGeneratorSection), { ssr: false });
+const DataTransferSection = dynamic(() => import("./tools/DataTransferSection").then((m) => m.DataTransferSection), { ssr: false });
+const ColorPaletteSection = dynamic(() => import("./tools/ColorPaletteSection").then((m) => m.ColorPaletteSection), { ssr: false });
+const SVGOptimizerSection = dynamic(() => import("./tools/SVGOptimizerSection").then((m) => m.SVGOptimizerSection), { ssr: false });
+const ResizerSection = dynamic(() => import("./tools/ResizerSection").then((m) => m.ResizerSection), { ssr: false });
+const JSONDateConverterSection = dynamic(() => import("./tools/JSONDateConverterSection").then((m) => m.JSONDateConverterSection), { ssr: false });
+const ImageToCssSection = dynamic(() => import("./tools/ImageToCssSection").then((m) => m.ImageToCssSection), { ssr: false });
 
 const SectionRouter = () => {
   const { activeSection, openTabs } = useAppContext();
 
-  // Helper to check if a tab should be mounted (opened at least once)
   const isMounted = (id: string) => openTabs.includes(id) || activeSection === id;
 
   return (
@@ -52,13 +51,18 @@ const SectionRouter = () => {
   );
 };
 
-export const MainApplication = ({ onBackToHome }: { onBackToHome?: () => void }) => {
+export const MainApplication = ({
+  initialToolId = "home",
+  onBackToHome,
+}: {
+  initialToolId?: string;
+  onBackToHome?: () => void;
+}) => {
   return (
-    <AppProvider>
+    <AppProvider initialToolId={initialToolId}>
       <WorkspaceLayout onBackToHome={onBackToHome}>
         <SectionRouter />
       </WorkspaceLayout>
     </AppProvider>
   );
 };
-

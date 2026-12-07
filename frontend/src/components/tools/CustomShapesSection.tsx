@@ -211,7 +211,7 @@ export const CustomShapesSection = () => {
 
       <div className="panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h3>Custom Shapes</h3>
+          <h3>Custom Shape Generator</h3>
           <button className="chip" onClick={handleReset}>Reset</button>
         </div>
 

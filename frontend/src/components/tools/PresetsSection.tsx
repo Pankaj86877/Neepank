@@ -119,7 +119,7 @@ export const PresetsSection = () => {
   return (
     <div style={{ padding: 'clamp(18px, 3vw, 38px) clamp(16px, 3vw, 36px) 50px' }}>
       <div style={{ marginBottom: '32px' }}>
-        <h1 style={{ fontSize: '28px', margin: '0 0 6px', fontWeight: 800 }}>Shape Presets</h1>
+        <h2 style={{ fontSize: '28px', margin: '0 0 6px', fontWeight: 800 }}>Shape Presets</h2>
         <p className="sub">11 predefined geometries and standard aspect ratios for everyday design workflows.</p>
       </div>
 

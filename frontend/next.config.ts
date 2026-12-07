@@ -1,15 +1,22 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  async rewrites() {
+  async redirects() {
     return [
       {
-        source: "/neepank-toolbox",
-        destination: "/Neepank-toolbox",
+        source: "/pdf-ppt-doc-to-image",
+        destination: "/image-extractor",
+        permanent: true,
+      },
+      {
+        source: "/image-converter",
+        destination: "/image-format-converter",
+        permanent: true,
       },
       {
         source: "/toolbox",
         destination: "/Neepank-toolbox",
+        permanent: true,
       },
     ];
   },

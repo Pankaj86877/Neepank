@@ -204,7 +204,7 @@ export const QRGeneratorSection = () => {
 
       <div className="panel" style={{ flex: 1, borderLeft: '1px solid var(--line)' }}>
         <div style={{ marginBottom: '24px' }}>
-          <h3>QR Generator</h3>
+          <h3>QR Code Generator</h3>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', height: '100%' }}>
           <div>

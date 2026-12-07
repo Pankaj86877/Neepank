@@ -91,7 +91,7 @@ export const LivePreviewSection: React.FC<Props> = ({ globalPalette, savedPalett
             </div>
             
             <div style={{ padding: '64px 24px', textAlign: 'center', background: `linear-gradient(135deg, ${bg1} 0%, ${bg2} 100%)` }}>
-              <h1 style={{ margin: '0 0 16px 0', fontSize: '42px', color: primary, lineHeight: 1.2 }}>Build something amazing with this palette.</h1>
+              <div style={{ margin: '0 0 16px 0', fontSize: '42px', fontWeight: 800, color: primary, lineHeight: 1.2 }}>Build something amazing with this palette.</div>
               <p style={{ margin: '0 auto 32px auto', fontSize: '18px', color: secondary, maxWidth: '500px', lineHeight: 1.5 }}>
                 Your colors are dynamically mapped to this mockup. Try changing them in the editor above to see instant results!
               </p>
@@ -119,7 +119,7 @@ export const LivePreviewSection: React.FC<Props> = ({ globalPalette, savedPalett
                 <div style={{ width: '80px', height: '80px', border: `4px solid ${accent}`, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px' }}>
                   <span style={{ fontSize: '32px', color: accent }}>☕</span>
                 </div>
-                <h1 style={{ margin: '0 0 16px 0', fontSize: '36px', fontWeight: 400, letterSpacing: '2px', color: bg1 }}>THE ROASTERY</h1>
+                <div style={{ margin: '0 0 16px 0', fontSize: '36px', fontWeight: 400, letterSpacing: '2px', color: bg1 }}>THE ROASTERY</div>
                 <div style={{ width: '40px', height: '1px', background: accent, margin: '0 auto 16px auto' }}></div>
                 <p style={{ fontSize: '14px', letterSpacing: '1px', color: bg2, textTransform: 'uppercase' }}>Est. 2026</p>
              </div>

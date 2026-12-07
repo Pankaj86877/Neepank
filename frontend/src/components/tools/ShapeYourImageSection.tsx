@@ -204,7 +204,7 @@ export const ShapeYourImageSection = () => {
 
       <div className="panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h3>Shape Your Image</h3>
+          <h3>Image Shape Cropper</h3>
           <button className="chip" onClick={handleReset}>Reset</button>
         </div>
 
