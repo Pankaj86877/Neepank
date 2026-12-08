@@ -1,12 +1,15 @@
 "use client";
 
 import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
-import { HOMEPAGE_SEO, resolveToolByIdOrSlug, TOOLS_BY_ID } from "@/lib/toolsRegistry";
+import { resolveToolByIdOrSlug, TOOLS_BY_ID } from "@/lib/toolsRegistry";
+import { CONVERSION_PAGES_BY_SLUG } from "@/lib/conversionPages";
+import { trackEvent } from "@/lib/analytics";
 
 type AppState = {
   activeSection: string;
   setActiveSection: (section: string) => void;
   serviceSwitchSeq: number;
+  currentPathSlug: string | null;
   openTabs: string[];
   setOpenTabs: (tabs: string[]) => void;
   searchQuery: string;
@@ -30,9 +33,11 @@ const AppContext = createContext<AppState | undefined>(undefined);
 export const AppProvider = ({
   children,
   initialToolId = "home",
+  initialConversionSlug = null,
 }: {
   children: ReactNode;
   initialToolId?: string;
+  initialConversionSlug?: string | null;
 }) => {
   const validInitial =
     initialToolId && initialToolId !== "home" && TOOLS_BY_ID[initialToolId]
@@ -41,11 +46,14 @@ export const AppProvider = ({
 
   const [activeSection, setActiveSection] = useState(validInitial);
   const [serviceSwitchSeq, setServiceSwitchSeq] = useState(validInitial !== "home" ? 1 : 0);
+  const [currentPathSlug, setCurrentPathSlug] = useState<string | null>(
+    initialConversionSlug || (validInitial !== "home" ? TOOLS_BY_ID[validInitial]?.slug ?? null : null)
+  );
   const [openTabs, setOpenTabs] = useState<string[]>(
     validInitial !== "home" ? [validInitial] : []
   );
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState("All Tools");
   const [theme, setTheme] = useState("dark");
   const [isSidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -56,14 +64,24 @@ export const AppProvider = ({
     const savedRecent = localStorage.getItem("neepank_recent_tools");
     if (savedRecent) {
       try {
-        setRecentTools(JSON.parse(savedRecent));
-      } catch (e) {}
+        const parsedRecent = JSON.parse(savedRecent);
+        queueMicrotask(() => setRecentTools(parsedRecent));
+      } catch {}
     }
     const savedMyTools = localStorage.getItem("neepank_my_tools");
     if (savedMyTools) {
       try {
-        setMyTools(JSON.parse(savedMyTools));
-      } catch (e) {}
+        const parsedMy = JSON.parse(savedMyTools);
+        queueMicrotask(() => setMyTools(parsedMy));
+      } catch {}
+    }
+
+    if (validInitial !== "home" && TOOLS_BY_ID[validInitial]) {
+      trackEvent("tool_open", {
+        tool_name: TOOLS_BY_ID[validInitial].finalName,
+        tool_category: TOOLS_BY_ID[validInitial].category,
+        source_section: initialConversionSlug ? "conversion_landing" : "direct_route",
+      });
     }
 
     // Legacy deep linking: check ?tool=... or #...
@@ -73,23 +91,38 @@ export const AppProvider = ({
       if (rawParam) {
         const resolved = resolveToolByIdOrSlug(rawParam);
         if (resolved) {
-          setActiveSection(resolved.id);
-          setOpenTabs((prev) =>
-            prev.includes(resolved.id) ? prev : [...prev, resolved.id]
-          );
+          queueMicrotask(() => {
+            setActiveSection(resolved.id);
+            setCurrentPathSlug(resolved.slug);
+            setOpenTabs((prev) =>
+              prev.includes(resolved.id) ? prev : [...prev, resolved.id]
+            );
+          });
           window.history.replaceState({}, "", `/${resolved.slug}`);
           document.title = resolved.metaTitle;
         }
       }
-    } catch (e) {}
+    } catch {}
 
     // Handle popstate for browser back/forward
     const handlePopState = () => {
       try {
         const pathname = window.location.pathname.replace(/^\/+|\/+$/g, "");
+        const conv = pathname ? CONVERSION_PAGES_BY_SLUG[pathname] : undefined;
+        if (conv && TOOLS_BY_ID[conv.toolId]) {
+          setActiveSection(conv.toolId);
+          setCurrentPathSlug(conv.slug);
+          setOpenTabs((prev) =>
+            prev.includes(conv.toolId) ? prev : [...prev, conv.toolId]
+          );
+          document.title = conv.metaTitle;
+          return;
+        }
+
         const resolved = pathname ? resolveToolByIdOrSlug(pathname) : undefined;
         if (resolved) {
           setActiveSection(resolved.id);
+          setCurrentPathSlug(resolved.slug);
           setOpenTabs((prev) =>
             prev.includes(resolved.id) ? prev : [...prev, resolved.id]
           );
@@ -103,6 +136,7 @@ export const AppProvider = ({
           const fromParam = resolveToolByIdOrSlug(toolParam);
           if (fromParam) {
             setActiveSection(fromParam.id);
+            setCurrentPathSlug(fromParam.slug);
             setOpenTabs((prev) =>
               prev.includes(fromParam.id) ? prev : [...prev, fromParam.id]
             );
@@ -113,14 +147,15 @@ export const AppProvider = ({
 
         if (pathname.toLowerCase().includes("toolbox") || params.get("view") === "toolbox") {
           setActiveSection("home");
+          setCurrentPathSlug(null);
           document.title = "Neepank Toolbox — Your Digital Toolbox";
         }
-      } catch (e) {}
+      } catch {}
     };
 
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
+  }, [initialConversionSlug, validInitial]);
 
   useEffect(() => {
     localStorage.setItem("neepank_recent_tools", JSON.stringify(recentTools));
@@ -140,10 +175,17 @@ export const AppProvider = ({
       });
       const tool = TOOLS_BY_ID[section];
       if (tool && typeof window !== "undefined") {
+        setCurrentPathSlug(tool.slug);
         window.history.pushState({}, "", `/${tool.slug}`);
         document.title = tool.metaTitle;
+        trackEvent("tool_open", {
+          tool_name: tool.finalName,
+          tool_category: tool.category,
+          source_section: "workspace_tab",
+        });
       }
     } else if (section === "home") {
+      setCurrentPathSlug(null);
       if (typeof window !== "undefined") {
         window.history.pushState({}, "", "/Neepank-toolbox");
         document.title = "Neepank Toolbox — Your Digital Toolbox";
@@ -154,8 +196,9 @@ export const AppProvider = ({
   useEffect(() => {
     const isLight =
       window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-    if (isLight) setTheme("light");
-    void HOMEPAGE_SEO;
+    if (isLight) {
+      queueMicrotask(() => setTheme("light"));
+    }
   }, []);
 
   useEffect(() => {
@@ -168,6 +211,7 @@ export const AppProvider = ({
         activeSection,
         setActiveSection: handleSetActiveSection,
         serviceSwitchSeq,
+        currentPathSlug,
         openTabs,
         setOpenTabs,
         searchQuery,

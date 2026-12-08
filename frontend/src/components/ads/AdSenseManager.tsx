@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { TOOLS_BY_ID } from "@/lib/toolsRegistry";
+import { trackEvent } from "@/lib/analytics";
 
 export const ADSENSE_CLIENT_ID = "ca-pub-7410782710361997";
 export const ADSENSE_TAB_SLOT = process.env.NEXT_PUBLIC_ADSENSE_TAB_SLOT || "";
@@ -136,6 +137,12 @@ export const DownloadAdModal = ({ activeSection }: { activeSection: string }) =>
         fileName: cleanName,
         toolName: toolMeta ? toolMeta.finalName : "Neepank Toolbox",
         seq: seqRef.current,
+      });
+      trackEvent("download_complete", {
+        tool_name: toolMeta ? toolMeta.finalName : "Neepank Toolbox",
+        tool_category: toolMeta?.category,
+        source_section: "download_modal",
+        processing_status: "success",
       });
     },
     [activeSection]

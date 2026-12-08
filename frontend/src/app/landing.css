@@ -326,9 +326,14 @@
   position: relative;
   background-color: var(--bg-dark);
   color: #FFFFFF;
-  padding-top: clamp(72px, 9vw, 105px);
-  padding-bottom: clamp(70px, 10vw, 110px);
+  padding-top: clamp(110px, 14vw, 140px);
+  padding-bottom: clamp(64px, 8vw, 96px);
   overflow: hidden;
+}
+
+.nk-landing .nk-hero.nk-hero-bottom {
+  padding-top: clamp(56px, 7vw, 88px);
+  padding-bottom: clamp(56px, 7vw, 88px);
 }
 
 /* Glowing electric violet/blue light wave backdrop */
@@ -706,11 +711,17 @@
 }
 
 /* ==========================================================================
-   TRANSITION GRADIENT: LIGHT SECTION → DARK COVER SECTION
+   TRANSITION GRADIENT: DARK HERO → LIGHT CONTENT AREA
    ========================================================================== */
 .nk-landing .nk-section-transition {
-  height: 90px;
-  background: linear-gradient(180deg, var(--bg-light) 0%, #c4d0e2 15%, #0d0f1e 60%, var(--bg-dark) 100%);
+  height: 76px;
+  background: linear-gradient(180deg, var(--bg-dark) 0%, #0d0f1e 40%, #c4d0e2 85%, var(--bg-light) 100%);
+  margin-top: -1px;
+}
+
+.nk-landing .nk-section-transition.nk-section-transition-reverse {
+  height: 72px;
+  background: linear-gradient(180deg, var(--bg-light) 0%, #c4d0e2 20%, #0d0f1e 65%, var(--bg-dark) 100%);
   margin-bottom: -1px;
 }
 
@@ -720,7 +731,7 @@
 .nk-landing .nk-tools-section {
   background-color: var(--bg-light);
   color: var(--ink);
-  padding: clamp(92px, 11vw, 116px) 0 88px 0;
+  padding: 56px 0 88px 0;
   scroll-margin-top: 80px;
 }
 
@@ -1000,6 +1011,20 @@
   transform: translateY(-6px);
   border-color: rgba(var(--tool-rgb), 0.45);
   box-shadow: 0 20px 42px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.04), 0 0 25px rgba(var(--tool-rgb), 0.18);
+}
+
+.nk-landing .nk-tool-card:hover .nk-card-btn {
+  background-color: var(--green-cta-hover);
+  box-shadow: 0 6px 18px rgba(124, 235, 138, 0.4);
+}
+
+.nk-landing .nk-tool-card:hover .nk-card-btn .nk-arrow-icon {
+  transform: translateX(6px);
+}
+
+.nk-landing .nk-tool-card:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
 }
 
 .nk-landing .nk-tool-card:hover .nk-thumb-icon-box {
@@ -1595,7 +1620,11 @@
 }
 
 .nk-landing[data-theme="dark"] .nk-section-transition {
-  background: linear-gradient(180deg, var(--bg-light) 0%, #080814 55%, var(--bg-dark) 100%);
+  background: linear-gradient(180deg, var(--bg-dark) 0%, #080814 55%, var(--bg-light) 100%);
+}
+
+.nk-landing[data-theme="dark"] .nk-section-transition.nk-section-transition-reverse {
+  background: linear-gradient(180deg, var(--bg-light) 0%, #080814 45%, var(--bg-dark) 100%);
 }
 
 .nk-landing[data-theme="dark"] .nk-tools-section {
@@ -1709,4 +1738,264 @@
 .nk-landing[data-theme="dark"] .nk-empty-state {
   background: #121224;
   border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   J) NEW HOMEPAGE ARCHITECTURE SECTIONS (SEARCH BAND, POPULAR, SEO INFO, FAQ)
+   ========================================================================== */
+.nk-landing .nk-search-band {
+  background-color: var(--bg-light);
+  color: var(--ink);
+  padding: 80px 0 18px 0;
+  scroll-margin-top: 72px;
+}
+
+@media (max-width: 640px) {
+  .nk-landing .nk-search-band {
+    padding: 70px 0 14px 0;
+  }
+}
+
+.nk-landing .nk-search-band-inner {
+  background: var(--card);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 18px 22px;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.04);
+}
+
+@media (max-width: 640px) {
+  .nk-landing .nk-search-band-inner {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}
+
+.nk-landing .nk-search-band-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.nk-landing .nk-search-box-wide {
+  max-width: 100% !important;
+  height: 48px !important;
+  border-radius: 14px !important;
+}
+
+.nk-landing .nk-search-hints {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.nk-landing .nk-search-hint-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nk-landing .nk-search-hint-pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  color: var(--muted);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nk-landing .nk-search-hint-pill:hover {
+  color: var(--ink);
+  border-color: rgba(var(--tool-rgb, 255, 107, 44), 0.35);
+}
+
+.nk-landing .nk-search-results-wrap {
+  margin-top: 20px;
+}
+
+.nk-landing .nk-popular-section {
+  background-color: var(--bg-light);
+  color: var(--ink);
+  padding: 18px 0 48px 0;
+  scroll-margin-top: 76px;
+}
+
+.nk-landing .nk-popular-header {
+  margin-bottom: 24px;
+}
+
+.nk-landing .nk-section-heading {
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 6px 0 8px 0;
+}
+
+.nk-landing .nk-section-sub {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+  max-width: 720px;
+  line-height: 1.55;
+}
+
+.nk-landing .nk-popular-grid {
+  display: grid;
+}
+
+.nk-landing .nk-popular-card {
+  border-color: rgba(var(--tool-rgb), 0.28);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06), 0 0 18px rgba(var(--tool-rgb), 0.08);
+}
+
+.nk-landing .nk-seo-info-section {
+  background-color: var(--bg-light);
+  color: var(--ink);
+  padding: 20px 0 70px 0;
+}
+
+.nk-landing .nk-seo-info-card {
+  background: var(--card);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  padding: clamp(26px, 4vw, 44px);
+}
+
+.nk-landing .nk-seo-info-header {
+  margin-bottom: 28px;
+}
+
+.nk-landing .nk-seo-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 768px) {
+  .nk-landing .nk-seo-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.nk-landing .nk-seo-info-block {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+}
+
+.nk-landing .nk-seo-info-block h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+}
+
+.nk-landing .nk-seo-info-block p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.65;
+}
+
+.nk-landing .nk-seo-info-block a {
+  color: var(--orange);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.nk-landing .nk-faq-section {
+  background-color: var(--bg-light);
+  color: var(--ink);
+  padding: 10px 0 76px 0;
+  scroll-margin-top: 80px;
+}
+
+.nk-landing .nk-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.nk-landing .nk-faq-item {
+  background: var(--card);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 18px 22px;
+  transition: border-color 0.2s ease;
+}
+
+.nk-landing .nk-faq-item[open] {
+  border-color: rgba(255, 107, 44, 0.35);
+}
+
+.nk-landing .nk-faq-question {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nk-landing .nk-faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.nk-landing .nk-faq-question::after {
+  content: "+";
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--orange);
+  flex-shrink: 0;
+}
+
+.nk-landing .nk-faq-item[open] .nk-faq-question::after {
+  content: "−";
+}
+
+.nk-landing .nk-faq-answer {
+  margin: 12px 0 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.nk-landing[data-theme="dark"] .nk-search-band,
+.nk-landing[data-theme="dark"] .nk-popular-section,
+.nk-landing[data-theme="dark"] .nk-seo-info-section,
+.nk-landing[data-theme="dark"] .nk-faq-section {
+  background-color: var(--bg-light);
+}
+
+.nk-landing[data-theme="dark"] .nk-search-band-inner,
+.nk-landing[data-theme="dark"] .nk-seo-info-card,
+.nk-landing[data-theme="dark"] .nk-faq-item {
+  background-color: #121224;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.nk-landing[data-theme="dark"] .nk-seo-info-block,
+.nk-landing[data-theme="dark"] .nk-search-hint-pill {
+  background-color: #181830;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.nk-landing[data-theme="dark"] .nk-popular-card {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(var(--tool-rgb), 0.16);
 }

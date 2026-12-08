@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/jpeg-to-pdf",
+        destination: "/jpg-to-pdf",
+        permanent: true,
+      },
+      {
         source: "/toolbox",
         destination: "/Neepank-toolbox",
         permanent: true,

@@ -4,33 +4,17 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAppContext } from "@/store/AppContext";
 import { toolIcons } from "@/components/icons/toolIcons";
-import { TOOLS_BY_ID, TOOLS_REGISTRY } from "@/lib/toolsRegistry";
+import { CATEGORY_FILTERS, POPULAR_TOOL_IDS, TOOLS_BY_ID, TOOLS_REGISTRY } from "@/lib/toolsRegistry";
 
-const SIDEBAR_GROUPS: Array<{ title: string; ids: string[] }> = [
+const SIDEBAR_GROUPS = [
   {
-    title: "Formats",
-    ids: ["format-converter", "pdf-converter", "mp4-to-gif", "json-date", "extractor"],
+    title: "Popular Tools",
+    ids: [...POPULAR_TOOL_IDS],
   },
-  {
-    title: "Crop & Resize",
-    ids: ["photo-resizer", "shape-image", "presets", "custom"],
-  },
-  {
-    title: "Extraction",
-    ids: ["ocr"],
-  },
-  {
-    title: "Sharing",
-    ids: ["qr-generator", "data-transfer"],
-  },
-  {
-    title: "Colors",
-    ids: ["color-palette", "png-overlay"],
-  },
-  {
-    title: "Code",
-    ids: ["svg-optimizer", "image-to-css"],
-  },
+  ...CATEGORY_FILTERS.filter((c) => c !== "All Tools").map((category) => ({
+    title: category,
+    ids: TOOLS_REGISTRY.filter((t) => t.category === category).map((t) => t.id),
+  })),
 ];
 
 export const Sidebar = ({ onBackToHome }: { onBackToHome?: () => void }) => {
@@ -55,8 +39,11 @@ export const Sidebar = ({ onBackToHome }: { onBackToHome?: () => void }) => {
   useEffect(() => {
     try {
       const saved = localStorage.getItem("neepank-sidebar-collapsed");
-      if (saved) setCollapsedCategories(JSON.parse(saved));
-    } catch (e) {}
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        queueMicrotask(() => setCollapsedCategories(parsed));
+      }
+    } catch {}
   }, []);
 
   const toggleCategory = (cat: string) => {

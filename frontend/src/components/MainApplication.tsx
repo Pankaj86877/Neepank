@@ -5,6 +5,9 @@ import dynamic from "next/dynamic";
 import { AppProvider, useAppContext } from "@/store/AppContext";
 import { WorkspaceLayout } from "./layout/WorkspaceLayout";
 import { HomeView } from "./HomeView";
+import { TOOLS_BY_ID } from "@/lib/toolsRegistry";
+import { ConversionLandingEntry } from "@/lib/conversionPages";
+import { ToolSeoContent } from "./seo/ToolSeoContent";
 
 const PresetsSection = dynamic(() => import("./tools/PresetsSection").then((m) => m.PresetsSection), { ssr: false });
 const CustomShapesSection = dynamic(() => import("./tools/CustomShapesSection").then((m) => m.CustomShapesSection), { ssr: false });
@@ -23,45 +26,84 @@ const ResizerSection = dynamic(() => import("./tools/ResizerSection").then((m) =
 const JSONDateConverterSection = dynamic(() => import("./tools/JSONDateConverterSection").then((m) => m.JSONDateConverterSection), { ssr: false });
 const ImageToCssSection = dynamic(() => import("./tools/ImageToCssSection").then((m) => m.ImageToCssSection), { ssr: false });
 
-const SectionRouter = () => {
-  const { activeSection, openTabs } = useAppContext();
+const TOOL_COMPONENTS: Array<{ id: string; Component: React.ComponentType }> = [
+  { id: "pdf-converter", Component: PDFConverterSection },
+  { id: "format-converter", Component: FormatConverterSection },
+  { id: "ocr", Component: OCRSection },
+  { id: "photo-resizer", Component: ResizerSection },
+  { id: "qr-generator", Component: QRGeneratorSection },
+  { id: "shape-image", Component: ShapeYourImageSection },
+  { id: "json-date", Component: JSONDateConverterSection },
+  { id: "extractor", Component: ImageExtractorSection },
+  { id: "data-transfer", Component: DataTransferSection },
+  { id: "mp4-to-gif", Component: MP4ToGIFSection },
+  { id: "color-palette", Component: ColorPaletteSection },
+  { id: "presets", Component: PresetsSection },
+  { id: "svg-optimizer", Component: SVGOptimizerSection },
+  { id: "png-overlay", Component: PNGOverlaySection },
+  { id: "custom", Component: CustomShapesSection },
+  { id: "image-to-css", Component: ImageToCssSection },
+];
+
+const SectionRouter = ({
+  conversionPage,
+}: {
+  conversionPage?: ConversionLandingEntry;
+}) => {
+  const { activeSection, openTabs, setActiveSection, setOpenTabs } = useAppContext();
 
   const isMounted = (id: string) => openTabs.includes(id) || activeSection === id;
 
+  const handleSelectTool = (toolId: string) => {
+    if (!openTabs.includes(toolId)) {
+      setOpenTabs([...openTabs, toolId]);
+    }
+    setActiveSection(toolId);
+  };
+
   return (
     <>
-      <div className="pane" hidden={activeSection !== "home"}><HomeView /></div>
-      {isMounted("presets") && <div className="pane" hidden={activeSection !== "presets"}><PresetsSection /></div>}
-      {isMounted("custom") && <div className="pane" hidden={activeSection !== "custom"}><CustomShapesSection /></div>}
-      {isMounted("shape-image") && <div className="pane" hidden={activeSection !== "shape-image"}><ShapeYourImageSection /></div>}
-      {isMounted("extractor") && <div className="pane" hidden={activeSection !== "extractor"}><ImageExtractorSection /></div>}
-      {isMounted("ocr") && <div className="pane" hidden={activeSection !== "ocr"}><OCRSection /></div>}
-      {isMounted("png-overlay") && <div className="pane" hidden={activeSection !== "png-overlay"}><PNGOverlaySection /></div>}
-      {isMounted("pdf-converter") && <div className="pane" hidden={activeSection !== "pdf-converter"}><PDFConverterSection /></div>}
-      {isMounted("format-converter") && <div className="pane" hidden={activeSection !== "format-converter"}><FormatConverterSection /></div>}
-      {isMounted("mp4-to-gif") && <div className="pane" hidden={activeSection !== "mp4-to-gif"}><MP4ToGIFSection /></div>}
-      {isMounted("qr-generator") && <div className="pane" hidden={activeSection !== "qr-generator"}><QRGeneratorSection /></div>}
-      {isMounted("data-transfer") && <div className="pane" hidden={activeSection !== "data-transfer"}><DataTransferSection /></div>}
-      {isMounted("json-date") && <div className="pane" hidden={activeSection !== "json-date"}><JSONDateConverterSection /></div>}
-      {isMounted("image-to-css") && <div className="pane" hidden={activeSection !== "image-to-css"}><ImageToCssSection /></div>}
-      {isMounted("color-palette") && <div className="pane" hidden={activeSection !== "color-palette"}><ColorPaletteSection /></div>}
-      {isMounted("svg-optimizer") && <div className="pane" hidden={activeSection !== "svg-optimizer"}><SVGOptimizerSection /></div>}
-      {isMounted("photo-resizer") && <div className="pane" hidden={activeSection !== "photo-resizer"}><ResizerSection /></div>}
+      <div className="pane" hidden={activeSection !== "home"}>
+        <HomeView />
+      </div>
+      {TOOL_COMPONENTS.map(({ id, Component }) => {
+        if (!isMounted(id)) return null;
+        const toolMeta = TOOLS_BY_ID[id];
+        const activeConv =
+          conversionPage && conversionPage.toolId === id ? conversionPage : undefined;
+
+        return (
+          <div key={id} className="pane" hidden={activeSection !== id}>
+            <div className="pane-tool-stage">
+              <Component />
+            </div>
+            {activeSection === id && toolMeta && (
+              <ToolSeoContent
+                tool={toolMeta}
+                conversion={activeConv}
+                onSelectTool={handleSelectTool}
+              />
+            )}
+          </div>
+        );
+      })}
     </>
   );
 };
 
 export const MainApplication = ({
   initialToolId = "home",
+  conversionPage,
   onBackToHome,
 }: {
   initialToolId?: string;
+  conversionPage?: ConversionLandingEntry;
   onBackToHome?: () => void;
 }) => {
   return (
-    <AppProvider initialToolId={initialToolId}>
-      <WorkspaceLayout onBackToHome={onBackToHome}>
-        <SectionRouter />
+    <AppProvider initialToolId={initialToolId} initialConversionSlug={conversionPage?.slug}>
+      <WorkspaceLayout conversionPage={conversionPage} onBackToHome={onBackToHome}>
+        <SectionRouter conversionPage={conversionPage} />
       </WorkspaceLayout>
     </AppProvider>
   );
