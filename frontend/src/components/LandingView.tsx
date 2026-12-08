@@ -369,117 +369,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
       </header>
 
       <main>
-        {/* B) HERO SECTION */}
-        <section
-          className="nk-hero"
-          ref={heroRef}
-          onMouseMove={handleHeroMouseMove}
-          onMouseLeave={handleHeroMouseLeave}
-          aria-labelledby="hero-heading"
-        >
-          <div className="nk-hero-glow-wave" aria-hidden="true">
-            <div className="nk-glow-orb-1"></div>
-            <div className="nk-glow-orb-2"></div>
-            <svg className="nk-hero-wave-svg" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <path d="M-100 480C220 360 480 580 820 410C1160 240 1340 380 1540 320" stroke="url(#hero-wave-grad)" strokeWidth="4" strokeOpacity="0.6" />
-              <path d="M-100 520C280 410 540 600 880 440C1220 280 1380 400 1540 350" stroke="url(#hero-wave-grad)" strokeWidth="2" strokeOpacity="0.35" />
-              <defs>
-                <linearGradient id="hero-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#3B82F6" />
-                  <stop offset="50%" stopColor="#7C3AED" />
-                  <stop offset="100%" stopColor="#D946EF" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-
-          <div className="nk-container">
-            <div className="nk-hero-grid">
-              <div className="nk-hero-content">
-                <div className="nk-eyebrow">
-                  <span className="nk-eyebrow-dot" aria-hidden="true"></span>
-                  <span>Neepank Toolbox</span>
-                </div>
-                <h1 id="hero-heading" className="nk-hero-title">YOUR DIGITAL TOOLBOX</h1>
-                <p className="nk-hero-sub">Create, convert and manage digital content with ease.</p>
-
-                <div className="nk-hero-actions">
-                  <Link
-                    href="/Neepank-toolbox"
-                    onClick={(e) => {
-                      if (onOpenTool) {
-                        e.preventDefault();
-                        onOpenTool();
-                      }
-                    }}
-                    className="nk-btn nk-btn-primary"
-                  >
-                    Explore the tools <span className="nk-arrow-icon" aria-hidden="true">→</span>
-                  </Link>
-                  <a href="#tools" className="nk-btn nk-btn-ghost">
-                    See all tools <span className="nk-arrow-down-icon" aria-hidden="true">↓</span>
-                  </a>
-                </div>
-
-                {/* Trust Row */}
-                <div className="nk-trust-row" aria-label="Key Highlights">
-                  <div className="nk-trust-item">
-                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span>Runs in your browser</span>
-                  </div>
-                  <span className="nk-trust-dot" aria-hidden="true">·</span>
-                  <div className="nk-trust-item">
-                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span>Files stay on your device</span>
-                  </div>
-                  <span className="nk-trust-dot" aria-hidden="true">·</span>
-                  <div className="nk-trust-item">
-                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
-                    </svg>
-                    <span>Zero setup</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right: Hero Visual (Monitor Mockup with 3D Parallax & Floating Badges) */}
-              <div className="nk-hero-visual-wrap">
-                {/* Floating Pill 1 (Top-Left) */}
-                <div className="nk-hero-floating-badge nk-badge-top-left" aria-hidden="true">
-                  <span className="nk-badge-pulse-dot"></span>
-                  <span>100% Client-Side Engine</span>
-                </div>
-
-                {/* Floating Pill 2 (Bottom-Right) */}
-                <div className="nk-hero-floating-badge nk-badge-bottom-right" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" fill="currentColor" className="nk-badge-icon">
-                    <path fillRule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.351-.166-2.001A11.954 11.954 0 0110 1.944zM13.707 8.707a1 1 0 00-1.414-1.414L9 10.586 7.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <span>Zero Cloud Uploads · 100% Private</span>
-                </div>
-
-                <div className="nk-hero-mockup-container" ref={heroMockupRef}>
-                  <img
-                    src="/landing/assets/hero.webp"
-                    alt="Neepank Toolbox Interface Preview"
-                    className="nk-hero-mockup-img"
-                    width="1024"
-                    height="576"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Section Transition */}
-        <div className="nk-section-transition" aria-hidden="true"></div>
-
-        {/* C) TOOLS SECTION */}
+        {/* B) TOOLS SECTION (AT TOP) */}
         <section className="nk-tools-section" id="tools" aria-labelledby="tools-heading">
           <div className="nk-container">
             <div className="nk-section-header">
@@ -583,10 +473,21 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                   key={tool.id}
                   className="nk-tool-card"
                   onMouseMove={handleCardMouseMove}
+                  onClick={(e) => {
+                    if ((e.target as HTMLElement)?.closest("a")) return;
+                    if (onOpenTool) {
+                      onOpenTool(tool.id);
+                    } else if (e.metaKey || e.ctrlKey || e.shiftKey) {
+                      window.open(`/${tool.slug}`, "_blank", "noopener,noreferrer");
+                    } else {
+                      router.push(`/${tool.slug}`);
+                    }
+                  }}
                   style={
                     {
                       "--tool-color": tool.color,
                       "--tool-rgb": tool.rgb,
+                      cursor: "pointer",
                     } as React.CSSProperties
                   }
                 >
@@ -649,7 +550,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
           </div>
         </section>
 
-        {/* D) HOW IT WORKS */}
+        {/* C) HOW IT WORKS */}
         <section className="nk-how-section" id="how-it-works" aria-labelledby="how-heading">
           <div className="nk-container">
             <div className="nk-how-header">
@@ -679,7 +580,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
           </div>
         </section>
 
-        {/* E) FINAL CTA CONTAINER */}
+        {/* D) FINAL CTA CONTAINER */}
         <section className="nk-cta-section" aria-label="Call to Action">
           <div className="nk-container">
             <div className="nk-cta-box">
@@ -701,6 +602,116 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                 >
                   Explore the tools <span className="nk-arrow-icon" aria-hidden="true">→</span>
                 </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section Transition */}
+        <div className="nk-section-transition" aria-hidden="true"></div>
+
+        {/* E) COVER / HERO SECTION (AT BOTTOM) */}
+        <section
+          className="nk-hero"
+          ref={heroRef}
+          onMouseMove={handleHeroMouseMove}
+          onMouseLeave={handleHeroMouseLeave}
+          aria-labelledby="hero-heading"
+        >
+          <div className="nk-hero-glow-wave" aria-hidden="true">
+            <div className="nk-glow-orb-1"></div>
+            <div className="nk-glow-orb-2"></div>
+            <svg className="nk-hero-wave-svg" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <path d="M-100 480C220 360 480 580 820 410C1160 240 1340 380 1540 320" stroke="url(#hero-wave-grad)" strokeWidth="4" strokeOpacity="0.6" />
+              <path d="M-100 520C280 410 540 600 880 440C1220 280 1380 400 1540 350" stroke="url(#hero-wave-grad)" strokeWidth="2" strokeOpacity="0.35" />
+              <defs>
+                <linearGradient id="hero-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#3B82F6" />
+                  <stop offset="50%" stopColor="#7C3AED" />
+                  <stop offset="100%" stopColor="#D946EF" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div className="nk-container">
+            <div className="nk-hero-grid">
+              <div className="nk-hero-content">
+                <div className="nk-eyebrow">
+                  <span className="nk-eyebrow-dot" aria-hidden="true"></span>
+                  <span>Neepank Toolbox</span>
+                </div>
+                <h1 id="hero-heading" className="nk-hero-title">YOUR DIGITAL TOOLBOX</h1>
+                <p className="nk-hero-sub">Create, convert and manage digital content with ease.</p>
+
+                <div className="nk-hero-actions">
+                  <Link
+                    href="/Neepank-toolbox"
+                    onClick={(e) => {
+                      if (onOpenTool) {
+                        e.preventDefault();
+                        onOpenTool();
+                      }
+                    }}
+                    className="nk-btn nk-btn-primary"
+                  >
+                    Explore the tools <span className="nk-arrow-icon" aria-hidden="true">→</span>
+                  </Link>
+                  <a href="#tools" className="nk-btn nk-btn-ghost">
+                    See all tools <span className="nk-arrow-down-icon" aria-hidden="true">↑</span>
+                  </a>
+                </div>
+
+                {/* Trust Row */}
+                <div className="nk-trust-row" aria-label="Key Highlights">
+                  <div className="nk-trust-item">
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    <span>Runs in your browser</span>
+                  </div>
+                  <span className="nk-trust-dot" aria-hidden="true">·</span>
+                  <div className="nk-trust-item">
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    <span>Files stay on your device</span>
+                  </div>
+                  <span className="nk-trust-dot" aria-hidden="true">·</span>
+                  <div className="nk-trust-item">
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
+                    </svg>
+                    <span>Zero setup</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Hero Visual (Monitor Mockup with 3D Parallax & Floating Badges) */}
+              <div className="nk-hero-visual-wrap">
+                {/* Floating Pill 1 (Top-Left) */}
+                <div className="nk-hero-floating-badge nk-badge-top-left" aria-hidden="true">
+                  <span className="nk-badge-pulse-dot"></span>
+                  <span>100% Client-Side Engine</span>
+                </div>
+
+                {/* Floating Pill 2 (Bottom-Right) */}
+                <div className="nk-hero-floating-badge nk-badge-bottom-right" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor" className="nk-badge-icon">
+                    <path fillRule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.351-.166-2.001A11.954 11.954 0 0110 1.944zM13.707 8.707a1 1 0 00-1.414-1.414L9 10.586 7.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                  <span>Zero Cloud Uploads · 100% Private</span>
+                </div>
+
+                <div className="nk-hero-mockup-container" ref={heroMockupRef}>
+                  <img
+                    src="/landing/assets/hero.webp"
+                    alt="Neepank Toolbox Interface Preview"
+                    className="nk-hero-mockup-img"
+                    width="1024"
+                    height="576"
+                  />
+                </div>
               </div>
             </div>
           </div>

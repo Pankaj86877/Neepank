@@ -149,10 +149,11 @@
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 18px 0;
+  padding: 14px 0;
   transition: background-color 0.25s ease, padding 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  background-color: transparent;
-  border-bottom: 1px solid transparent;
+  background-color: rgba(7, 7, 15, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .nk-landing .nk-header.nk-scrolled {
@@ -325,7 +326,7 @@
   position: relative;
   background-color: var(--bg-dark);
   color: #FFFFFF;
-  padding-top: clamp(110px, 16vw, 150px);
+  padding-top: clamp(72px, 9vw, 105px);
   padding-bottom: clamp(70px, 10vw, 110px);
   overflow: hidden;
 }
@@ -705,12 +706,12 @@
 }
 
 /* ==========================================================================
-   TRANSITION GRADIENT: DARK HERO → LIGHT TOOLS SECTION
+   TRANSITION GRADIENT: LIGHT SECTION → DARK COVER SECTION
    ========================================================================== */
 .nk-landing .nk-section-transition {
   height: 90px;
-  background: linear-gradient(180deg, var(--bg-dark) 0%, #0d0f1e 40%, #c4d0e2 85%, var(--bg-light) 100%);
-  margin-top: -1px;
+  background: linear-gradient(180deg, var(--bg-light) 0%, #c4d0e2 15%, #0d0f1e 60%, var(--bg-dark) 100%);
+  margin-bottom: -1px;
 }
 
 /* ==========================================================================
@@ -719,7 +720,7 @@
 .nk-landing .nk-tools-section {
   background-color: var(--bg-light);
   color: var(--ink);
-  padding: 60px 0 100px 0;
+  padding: clamp(92px, 11vw, 116px) 0 88px 0;
   scroll-margin-top: 80px;
 }
 
@@ -1594,7 +1595,7 @@
 }
 
 .nk-landing[data-theme="dark"] .nk-section-transition {
-  background: linear-gradient(180deg, var(--bg-dark) 0%, #080814 50%, var(--bg-light) 100%);
+  background: linear-gradient(180deg, var(--bg-light) 0%, #080814 55%, var(--bg-dark) 100%);
 }
 
 .nk-landing[data-theme="dark"] .nk-tools-section {
