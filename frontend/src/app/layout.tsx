@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { HOMEPAGE_SEO, OG_IMAGE_URL, PRODUCTION_BASE_URL } from "@/lib/toolsRegistry";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./landing.css";
 
@@ -66,7 +67,10 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
