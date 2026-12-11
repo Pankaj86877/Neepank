@@ -25,6 +25,9 @@ export const metadata: Metadata = {
     "SVG optimizer",
   ],
   authors: [{ name: "Neepank" }],
+  verification: {
+    google: "q5bHCZOlzfJS8qgI-ItTBrU5JOh1M_gwOF4tZmPmdH0",
+  },
   openGraph: {
     title: HOMEPAGE_SEO.title,
     description: HOMEPAGE_SEO.description,
