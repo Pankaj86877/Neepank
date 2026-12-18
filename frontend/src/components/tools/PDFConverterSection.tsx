@@ -298,6 +298,15 @@ export const PDFConverterSection = () => {
     }
   };
 
+  const moveFile = (index: number, delta: -1 | 1) => {
+    const target = index + delta;
+    if (target < 0 || target >= files.length) return;
+    const newFiles = [...files];
+    const [moved] = newFiles.splice(index, 1);
+    newFiles.splice(target, 0, moved);
+    setFiles(newFiles);
+  };
+
   const handleDragStart = (e: React.DragEvent, index: number) => {
     setDraggedItemIndex(index);
     e.dataTransfer.effectAllowed = "move";
@@ -345,9 +354,9 @@ export const PDFConverterSection = () => {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '32px', flex: 1 }}>
+        <div className="pdf-stage-split" style={{ display: 'flex', gap: '32px', flex: 1, minWidth: 0 }}>
           {/* Left: Upload Zone */}
-          <div style={{ flex: '0 0 320px', display: 'flex', flexDirection: 'column' }}>
+          <div className="pdf-upload-col" style={{ flex: '0 0 320px', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
             <div
               className={`dz-upload-zone ${isDragOver ? "drag-over" : ""}`}
               onClick={() => fileInputRef.current?.click()}
@@ -390,7 +399,7 @@ export const PDFConverterSection = () => {
           </div>
 
           {/* Right: File List Preview */}
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', paddingRight: '8px' }}>
+          <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', paddingRight: '4px' }}>
             {files.length === 0 ? (
               <div style={{ 
                 textAlign: 'center', 
@@ -437,10 +446,34 @@ export const PDFConverterSection = () => {
                        <div style={{ width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.8)', color: '#fff', borderRadius: '6px', fontSize: '12px', fontWeight: 600 }}>
                          {idx + 1}
                        </div>
-                       <button onClick={(e) => { e.stopPropagation(); removeFile(idx); }} style={{ width: '24px', height: '24px', background: 'rgba(239, 68, 68, 0.9)', border: 'none', color: '#fff', cursor: 'pointer', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px' }}>
+                       <button onClick={(e) => { e.stopPropagation(); removeFile(idx); }} aria-label={`Remove page ${idx + 1}`} style={{ width: '28px', height: '28px', background: 'rgba(239, 68, 68, 0.92)', border: 'none', color: '#fff', cursor: 'pointer', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px' }}>
                          ✕
                        </button>
                     </div>
+
+                    {/* Touch-friendly Reorder Controls */}
+                    {files.length > 1 && (
+                      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '6px', display: 'flex', justifyContent: 'space-between', gap: '4px', background: 'linear-gradient(transparent, rgba(0,0,0,0.72))' }}>
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); moveFile(idx, -1); }}
+                          disabled={idx === 0}
+                          aria-label={`Move page ${idx + 1} earlier`}
+                          style={{ width: '28px', height: '28px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.28)', background: 'rgba(15,15,20,0.85)', color: '#fff', fontSize: '13px', opacity: idx === 0 ? 0.35 : 1, display: 'grid', placeItems: 'center' }}
+                        >
+                          ←
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); moveFile(idx, 1); }}
+                          disabled={idx === files.length - 1}
+                          aria-label={`Move page ${idx + 1} later`}
+                          style={{ width: '28px', height: '28px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.28)', background: 'rgba(15,15,20,0.85)', color: '#fff', fontSize: '13px', opacity: idx === files.length - 1 ? 0.35 : 1, display: 'grid', placeItems: 'center' }}
+                        >
+                          →
+                        </button>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

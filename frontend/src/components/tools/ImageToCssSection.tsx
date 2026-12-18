@@ -223,11 +223,11 @@ export const ImageToCssSection = () => {
   };
 
   return (
-    <div className="ws" style={{ display: 'flex', flexDirection: 'row', width: '100%', height: '100%' }}>
+    <div className="ws">
       {/* Left Stage */}
-      <div className="stage" style={{ flex: 2, padding: '24px', display: 'flex', flexDirection: 'column', overflowY: 'auto', background: 'var(--bg)', alignItems: 'stretch', justifyContent: 'flex-start' }}>
+      <div className="stage" style={{ flex: 2, padding: '24px', display: 'flex', flexDirection: 'column', overflowY: 'auto', background: 'var(--bg)', alignItems: 'center', justifyContent: 'flex-start' }}>
         {!uploadedImg ? (
-          <div style={{ width: '400px', height: '400px', maxWidth: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px dashed var(--line)', borderRadius: '16px', cursor: 'pointer' }} onClick={() => fileInputRef.current?.click()}>
+          <div style={{ width: '100%', maxWidth: '400px', minHeight: '240px', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px dashed var(--line)', borderRadius: '16px', cursor: 'pointer', padding: '20px' }} onClick={() => fileInputRef.current?.click()}>
             <div style={{ textAlign: 'center', color: 'var(--muted)' }}>
               <div style={{ fontSize: '32px', marginBottom: '12px' }}>✨</div>
               <div style={{ fontWeight: 600 }}>Click to Upload Shape Image</div>
@@ -235,23 +235,25 @@ export const ImageToCssSection = () => {
             </div>
           </div>
         ) : (
-          <div style={{ display: 'flex', gap: '24px', height: '100%', width: '100%', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', gap: '24px', height: '100%', width: '100%', flexDirection: 'column', minWidth: 0 }}>
             <h2 style={{ marginBottom: '0', fontWeight: 700, alignSelf: 'flex-start' }}>Live Preview</h2>
-            <div className="split-view" style={{ display: 'flex', gap: '24px', flex: 1, minHeight: 0 }}>
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div className="split-view" style={{ display: 'flex', gap: '24px', flex: 1, minHeight: 0, minWidth: 0 }}>
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div className="lb">Original Reference</div>
-              <div style={{ flex: 1, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: '12px', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ flex: 1, minHeight: '200px', background: 'var(--card)', border: '1px solid var(--line)', borderRadius: '12px', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <img src={imgDataUrl} alt="Original" style={{ maxWidth: '100%', maxHeight: '400px', objectFit: 'contain' }} />
               </div>
             </div>
             
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div className="lb">Generated CSS Result</div>
-              <div style={{ flex: 1, background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
+              <div style={{ flex: 1, minHeight: '200px', background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'auto', padding: '16px' }}>
                 {isProcessing && <div style={{ position: 'absolute', inset: 0, background: 'var(--bg)', opacity: 0.8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, zIndex: 10 }}>Processing...</div>}
                 <div style={{ 
                   width: `${shapeWidth}px`, 
+                  maxWidth: '100%',
                   height: `${shapeHeight}px`, 
+                  maxHeight: '360px',
                   background: shapeColor,
                   clipPath: outputMode.includes("polygon") || outputMode === "html-css" ? polygonStr : (outputMode.includes("path") ? svgPathStr : 'none'),
                   maskImage: outputMode === "css-mask" ? `url('${imgDataUrl}')` : 'none',

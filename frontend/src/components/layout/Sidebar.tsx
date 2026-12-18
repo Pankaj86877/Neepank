@@ -284,99 +284,133 @@ export const Sidebar = ({ onBackToHome }: { onBackToHome?: () => void }) => {
     );
   };
 
-  return (
-    <aside style={isMobileMenuOpen ? { position: "absolute", zIndex: 100, height: "100%" } : {}}>
-      <Link
-        href="/"
-        className="brand"
-        onClick={(e) => {
-          if (onBackToHome) {
-            e.preventDefault();
-            onBackToHome();
-          }
-        }}
-        title="Return to Neepank Home Page"
-        style={{
-          cursor: "pointer",
-          padding: "14px 18px",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: "4px",
-          textDecoration: "none",
-        }}
-      >
-        <img
-          src={
-            isSidebarCollapsed
-              ? "/neepank-mark.webp"
-              : theme === "dark"
-              ? "/neepank-toolbox-dark.png"
-              : "/neepank-toolbox-logo.png"
-          }
-          alt="Neepank Toolbox"
-          style={{
-            width: isSidebarCollapsed ? "28px" : "135px",
-            height: "auto",
-            transition: "width 0.2s",
-            objectFit: "contain",
-          }}
-        />
-        {!isSidebarCollapsed && (
-          <span style={{ fontSize: "11px", color: "var(--brand)", opacity: 0.9 }}>
-            ← Home Page
-          </span>
-        )}
-      </Link>
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobileMenuOpen, setMobileMenuOpen]);
 
-      <div className="nav-scroll" style={{ flex: 1, overflowY: "auto" }}>
-        <nav style={{ padding: "8px 12px 6px", display: "flex", flexDirection: "column" }}>
+  return (
+    <>
+      {isMobileMenuOpen && (
+        <div
+          className="mobile-drawer-backdrop"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+      <aside
+        id="toolbox-sidebar-drawer"
+        className={isMobileMenuOpen ? "mobile-open" : ""}
+        aria-label="Toolbox Sidebar Navigation"
+      >
+        <div className="aside-brand-row">
           <Link
-            href="/Neepank-toolbox"
-            aria-current={activeSection === "home" ? "page" : undefined}
+            href="/"
+            className="brand"
             onClick={(e) => {
-              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+              setMobileMenuOpen(false);
+              if (onBackToHome) {
                 e.preventDefault();
-                handleNavClick("home");
+                onBackToHome();
               }
             }}
-            title="Home Workspace — Browse and select all tools"
+            title="Return to Neepank Home Page"
             style={{
-              fontWeight: activeSection === "home" ? 700 : 500,
-              color: activeSection === "home" ? "var(--text)" : "var(--muted)",
-              background: activeSection === "home" ? "var(--c2)" : "none",
+              cursor: "pointer",
+              padding: "14px 18px",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: "4px",
+              textDecoration: "none",
+              flex: 1,
             }}
           >
-            <div
-              className="mini"
-              style={
-                {
-                  "--c": "#e8682f",
-                  "--tone": "#e8682f",
-                  borderColor: "#e8682f",
-                  color: "#e8682f",
-                  background: activeSection === "home" ? "rgba(232, 104, 47, 0.15)" : undefined,
-                } as React.CSSProperties
+            <img
+              src={
+                isSidebarCollapsed
+                  ? "/neepank-mark.webp"
+                  : theme === "dark"
+                  ? "/neepank-toolbox-dark.png"
+                  : "/neepank-toolbox-logo.png"
               }
-              dangerouslySetInnerHTML={{ __html: toolIcons["home"] || "⌂" }}
+              alt="Neepank Toolbox"
+              style={{
+                width: isSidebarCollapsed ? "28px" : "135px",
+                height: "auto",
+                transition: "width 0.2s",
+                objectFit: "contain",
+              }}
             />
-            <span>Home Workspace</span>
+            {!isSidebarCollapsed && (
+              <span style={{ fontSize: "11px", color: "var(--brand)", opacity: 0.9 }}>
+                ← Home Page
+              </span>
+            )}
           </Link>
-        </nav>
-        {renderCustomGroup("My Tools", myTools, true)}
-        {SIDEBAR_GROUPS.map((group) => renderGroup(group.title, group.ids))}
-      </div>
+          <button
+            type="button"
+            className="mobile-drawer-close"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Close toolbox navigation drawer"
+          >
+            ✕
+          </button>
+        </div>
 
-      <div id="col" style={{ display: "flex", alignItems: "center" }}>
-        <span>Collapse panel</span>
-        <button
-          className="mini"
-          style={{ "--c": "#6b7280", marginLeft: "auto", width: "22px", height: "22px" } as React.CSSProperties}
-          onClick={() => setSidebarCollapsed(!isSidebarCollapsed)}
-        >
-          {isSidebarCollapsed ? "→" : "←"}
-        </button>
-      </div>
-    </aside>
+        <div className="nav-scroll" style={{ flex: 1, overflowY: "auto" }}>
+          <nav style={{ padding: "8px 12px 6px", display: "flex", flexDirection: "column" }}>
+            <Link
+              href="/Neepank-toolbox"
+              aria-current={activeSection === "home" ? "page" : undefined}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  handleNavClick("home");
+                }
+              }}
+              title="Home Workspace — Browse and select all tools"
+              style={{
+                fontWeight: activeSection === "home" ? 700 : 500,
+                color: activeSection === "home" ? "var(--text)" : "var(--muted)",
+                background: activeSection === "home" ? "var(--c2)" : "none",
+              }}
+            >
+              <div
+                className="mini"
+                style={
+                  {
+                    "--c": "#e8682f",
+                    "--tone": "#e8682f",
+                    borderColor: "#e8682f",
+                    color: "#e8682f",
+                    background: activeSection === "home" ? "rgba(232, 104, 47, 0.15)" : undefined,
+                  } as React.CSSProperties
+                }
+                dangerouslySetInnerHTML={{ __html: toolIcons["home"] || "⌂" }}
+              />
+              <span>Home Workspace</span>
+            </Link>
+          </nav>
+          {renderCustomGroup("My Tools", myTools, true)}
+          {SIDEBAR_GROUPS.map((group) => renderGroup(group.title, group.ids))}
+        </div>
+
+        <div id="col" style={{ display: "flex", alignItems: "center" }}>
+          <span>Collapse panel</span>
+          <button
+            className="mini"
+            style={{ "--c": "#6b7280", marginLeft: "auto", width: "22px", height: "22px" } as React.CSSProperties}
+            onClick={() => setSidebarCollapsed(!isSidebarCollapsed)}
+          >
+            {isSidebarCollapsed ? "→" : "←"}
+          </button>
+        </div>
+      </aside>
+    </>
   );
 };

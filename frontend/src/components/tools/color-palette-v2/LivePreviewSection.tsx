@@ -15,7 +15,7 @@ export const LivePreviewSection: React.FC<Props> = ({ globalPalette, savedPalett
 
   if (!globalPalette.length || globalPalette.length < 3) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', background: 'var(--card)', padding: '32px', borderRadius: '16px', border: '1px solid var(--line)', textAlign: 'center' }}>
+      <div className="cpv2-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px', background: 'var(--card)', padding: '32px', borderRadius: '16px', border: '1px solid var(--line)', textAlign: 'center', minWidth: 0 }}>
         <h2 style={{ margin: '0 0 8px 0', fontSize: '24px' }}>Live Design Preview</h2>
         <p className="dim-badge" style={{ margin: '0 auto' }}>Need at least 3 colors in the palette to generate a preview.</p>
       </div>
@@ -30,7 +30,7 @@ export const LivePreviewSection: React.FC<Props> = ({ globalPalette, savedPalett
   const bg2 = globalPalette.length > 4 ? globalPalette[4] : "#F3F4F6";
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', background: 'var(--card)', padding: '32px', borderRadius: '16px', border: '1px solid var(--line)' }}>
+    <div className="cpv2-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px', background: 'var(--card)', padding: '32px', borderRadius: '16px', border: '1px solid var(--line)', minWidth: 0 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <h2 style={{ margin: '0 0 8px 0', fontSize: '24px' }}>Live Design Preview</h2>
@@ -73,16 +73,16 @@ export const LivePreviewSection: React.FC<Props> = ({ globalPalette, savedPalett
         </div>
       )}
 
-      <div style={{ padding: '32px', background: 'var(--bg)', borderRadius: '12px', border: '1px solid var(--line)', display: 'flex', justifyContent: 'center' }}>
+      <div className="cpv2-card" style={{ padding: '24px', background: 'var(--bg)', borderRadius: '12px', border: '1px solid var(--line)', display: 'flex', justifyContent: 'center', minWidth: 0 }}>
         
         {template === "website" && (
-          <div style={{ width: '100%', maxWidth: '800px', background: bg1, borderRadius: '8px', overflow: 'hidden', boxShadow: '0 12px 32px rgba(0,0,0,0.1)', fontFamily: 'var(--font-body)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 24px', borderBottom: `1px solid ${bg2}` }}>
+          <div style={{ width: '100%', maxWidth: '800px', background: bg1, borderRadius: '8px', overflow: 'hidden', boxShadow: '0 12px 32px rgba(0,0,0,0.1)', fontFamily: 'var(--font-body)', minWidth: 0 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', padding: '16px 20px', borderBottom: `1px solid ${bg2}` }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <div style={{ width: '24px', height: '24px', borderRadius: '4px', background: primary }}></div>
                 <span style={{ fontWeight: 700, color: primary }}>BrandName</span>
               </div>
-              <div style={{ display: 'flex', gap: '16px', fontSize: '14px', color: secondary, fontWeight: 500 }}>
+              <div style={{ display: 'flex', gap: '16px', fontSize: '14px', color: secondary, fontWeight: 500, flexWrap: 'wrap' }}>
                 <span>Features</span>
                 <span>Pricing</span>
                 <span>About</span>
@@ -90,20 +90,20 @@ export const LivePreviewSection: React.FC<Props> = ({ globalPalette, savedPalett
               <button style={{ background: accent, color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '4px', fontWeight: 600, cursor: 'pointer' }}>Get Started</button>
             </div>
             
-            <div style={{ padding: '64px 24px', textAlign: 'center', background: `linear-gradient(135deg, ${bg1} 0%, ${bg2} 100%)` }}>
-              <div style={{ margin: '0 0 16px 0', fontSize: '42px', fontWeight: 800, color: primary, lineHeight: 1.2 }}>Build something amazing with this palette.</div>
-              <p style={{ margin: '0 auto 32px auto', fontSize: '18px', color: secondary, maxWidth: '500px', lineHeight: 1.5 }}>
+            <div style={{ padding: 'clamp(28px, 6vw, 64px) 20px', textAlign: 'center', background: `linear-gradient(135deg, ${bg1} 0%, ${bg2} 100%)` }}>
+              <div style={{ margin: '0 0 16px 0', fontSize: 'clamp(24px, 5vw, 42px)', fontWeight: 800, color: primary, lineHeight: 1.2 }}>Build something amazing with this palette.</div>
+              <p style={{ margin: '0 auto 24px auto', fontSize: 'clamp(14px, 2vw, 18px)', color: secondary, maxWidth: '500px', lineHeight: 1.5 }}>
                 Your colors are dynamically mapped to this mockup. Try changing them in the editor above to see instant results!
               </p>
-              <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
-                <button style={{ background: primary, color: bg1, border: 'none', padding: '12px 24px', borderRadius: '6px', fontSize: '16px', fontWeight: 600, cursor: 'pointer' }}>Primary Action</button>
-                <button style={{ background: 'transparent', color: primary, border: `2px solid ${primary}`, padding: '12px 24px', borderRadius: '6px', fontSize: '16px', fontWeight: 600, cursor: 'pointer' }}>Secondary Action</button>
+              <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                <button style={{ background: primary, color: bg1, border: 'none', padding: '12px 24px', borderRadius: '6px', fontSize: '15px', fontWeight: 600, cursor: 'pointer' }}>Primary Action</button>
+                <button style={{ background: 'transparent', color: primary, border: `2px solid ${primary}`, padding: '12px 24px', borderRadius: '6px', fontSize: '15px', fontWeight: 600, cursor: 'pointer' }}>Secondary Action</button>
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '24px', padding: '48px 24px', background: bg1 }}>
+            <div style={{ display: 'flex', gap: '16px', padding: 'clamp(20px, 5vw, 48px) 20px', background: bg1, flexWrap: 'wrap' }}>
               {[1, 2, 3].map(i => (
-                <div key={i} style={{ flex: 1, padding: '24px', background: bg2, borderRadius: '8px', border: `1px solid ${secondary}22` }}>
+                <div key={i} style={{ flex: '1 1 min(180px, 100%)', minWidth: 0, padding: '20px', background: bg2, borderRadius: '8px', border: `1px solid ${secondary}22` }}>
                   <div style={{ width: '40px', height: '40px', borderRadius: '8px', background: accent, marginBottom: '16px', opacity: 0.8 }}></div>
                   <h3 style={{ margin: '0 0 8px 0', fontSize: '18px', color: primary }}>Feature {i}</h3>
                   <p style={{ margin: 0, fontSize: '14px', color: secondary, lineHeight: 1.6 }}>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -114,8 +114,8 @@ export const LivePreviewSection: React.FC<Props> = ({ globalPalette, savedPalett
         )}
 
         {template === "cafe" && (
-          <div style={{ width: '100%', maxWidth: '800px', display: 'flex', gap: '24px', fontFamily: 'var(--font-body)' }}>
-             <div style={{ flex: 1, background: primary, color: bg1, padding: '48px', borderRadius: '8px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', boxShadow: '0 12px 32px rgba(0,0,0,0.1)' }}>
+          <div style={{ width: '100%', maxWidth: '800px', display: 'flex', gap: '20px', fontFamily: 'var(--font-body)', flexWrap: 'wrap' }}>
+             <div style={{ flex: '1 1 min(260px, 100%)', minWidth: 0, background: primary, color: bg1, padding: '32px', borderRadius: '8px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', boxShadow: '0 12px 32px rgba(0,0,0,0.1)' }}>
                 <div style={{ width: '80px', height: '80px', border: `4px solid ${accent}`, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px' }}>
                   <span style={{ fontSize: '32px', color: accent }}>☕</span>
                 </div>
@@ -124,7 +124,7 @@ export const LivePreviewSection: React.FC<Props> = ({ globalPalette, savedPalett
                 <p style={{ fontSize: '14px', letterSpacing: '1px', color: bg2, textTransform: 'uppercase' }}>Est. 2026</p>
              </div>
 
-             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '24px' }}>
+             <div style={{ flex: '1 1 min(260px, 100%)', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px' }}>
                 <div style={{ background: bg1, padding: '24px', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', border: `1px solid ${bg2}` }}>
                   <h3 style={{ margin: '0 0 16px 0', color: primary, fontSize: '20px', borderBottom: `1px solid ${bg2}`, paddingBottom: '8px' }}>Menu</h3>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', color: secondary }}>

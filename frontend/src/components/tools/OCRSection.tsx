@@ -122,14 +122,14 @@ export const OCRSection = () => {
   return (
     <div className="ws">
       <div className="stage checkered-bg" style={{ display: 'flex', flexDirection: 'column', padding: '24px', position: 'relative' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-          <div className="two" style={{ gap: '8px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
+          <div className="two" style={{ gap: '8px', flex: '1 1 220px' }}>
             <button className="pb" style={mode === "direct" ? { background: 'var(--brand)', color: '#fff', borderColor: 'var(--brand)' } : {}} onClick={() => { setMode("direct"); resetState(); }}>① Direct Scan</button>
             <button className="pb" style={mode === "crop" ? { background: 'var(--brand)', color: '#fff', borderColor: 'var(--brand)' } : {}} onClick={() => { setMode("crop"); resetState(); }}>② Crop & Scan</button>
           </div>
           
           {mode === "crop" && imageSrc && (
-            <div className="two" style={{ gap: '8px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               <button className="chip" onClick={zoomIn}>➕ Zoom In</button>
               <button className="chip" onClick={zoomOut}>➖ Zoom Out</button>
               <button className="chip" onClick={recenter}>🔄 Reset</button>
@@ -137,7 +137,7 @@ export const OCRSection = () => {
           )}
         </div>
 
-        <div style={{ flex: 1, position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--line)', borderRadius: '12px', background: 'var(--bg)', overflow: 'hidden' }}>
+        <div style={{ flex: 1, minHeight: '260px', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--line)', borderRadius: '12px', background: 'var(--bg)', overflow: 'hidden' }}>
           {!imageSrc && <div style={{ color: 'var(--muted)' }}>Awaiting Document Upload...</div>}
           
           {imageSrc && mode === "direct" && (

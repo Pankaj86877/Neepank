@@ -186,6 +186,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
   const [activeCategory, setActiveCategory] = useState<string>("All Tools");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [scrolled, setScrolled] = useState<boolean>(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState<boolean>(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const heroMockupRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -457,6 +458,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
               <Link
                 href="/Neepank-toolbox"
                 onClick={(e) => {
+                  setMobileNavOpen(false);
                   trackEvent("explore_tools_click", { source_section: "header" });
                   if (onOpenTool) {
                     e.preventDefault();
@@ -465,10 +467,92 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                 }}
                 className="nk-nav-cta"
               >
-                Explore All Tools <span className="nk-arrow-icon" aria-hidden="true">→</span>
+                <span className="nk-nav-cta-full">Explore All Tools</span>
+                <span className="nk-nav-cta-short">Toolbox</span>
+                <span className="nk-arrow-icon" aria-hidden="true">→</span>
               </Link>
+
+              <button
+                type="button"
+                className="nk-mobile-menu-btn"
+                onClick={() => setMobileNavOpen((v) => !v)}
+                aria-expanded={mobileNavOpen}
+                aria-controls="nk-mobile-drawer"
+                aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
+              >
+                {mobileNavOpen ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                  </svg>
+                )}
+              </button>
             </nav>
           </div>
+
+          {mobileNavOpen && (
+            <nav
+              id="nk-mobile-drawer"
+              className="nk-mobile-drawer"
+              aria-label="Mobile Navigation"
+            >
+              <a
+                href="#tool-search"
+                className="nk-mobile-drawer-link"
+                onClick={() => setMobileNavOpen(false)}
+              >
+                Quick Tool Finder
+              </a>
+              <a
+                href="#popular-tools"
+                className="nk-mobile-drawer-link"
+                onClick={() => setMobileNavOpen(false)}
+              >
+                Popular Tools
+              </a>
+              <a
+                href="#tools"
+                className="nk-mobile-drawer-link"
+                onClick={() => setMobileNavOpen(false)}
+              >
+                Explore All Tools
+              </a>
+              <a
+                href="#how-it-works"
+                className="nk-mobile-drawer-link"
+                onClick={() => setMobileNavOpen(false)}
+              >
+                How It Works
+              </a>
+              <a
+                href="#faq"
+                className="nk-mobile-drawer-link"
+                onClick={() => setMobileNavOpen(false)}
+              >
+                FAQ
+              </a>
+              <Link
+                href="/Neepank-toolbox"
+                className="nk-mobile-drawer-cta"
+                onClick={(e) => {
+                  setMobileNavOpen(false);
+                  trackEvent("explore_tools_click", { source_section: "mobile_drawer" });
+                  if (onOpenTool) {
+                    e.preventDefault();
+                    onOpenTool();
+                  }
+                }}
+              >
+                Open Toolbox Workspace →
+              </Link>
+            </nav>
+          )}
         </div>
       </header>
 

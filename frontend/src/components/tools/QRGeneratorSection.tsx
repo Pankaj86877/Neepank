@@ -154,7 +154,7 @@ export const QRGeneratorSection = () => {
   };
 
   return (
-    <div className="ws" style={{ display: 'flex', flexDirection: 'row', width: '100%', height: '100%' }}>
+    <div className="ws">
       <div className="stage" style={{ 
         flex: 2,
         padding: '24px', 
@@ -172,14 +172,17 @@ export const QRGeneratorSection = () => {
         )}
         <div style={{ 
           background: '#ffffff', 
-          padding: isGenerated ? '0' : '40px', 
+          padding: isGenerated ? '0' : '24px', 
           borderRadius: '16px', 
           boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          minWidth: '320px',
-          minHeight: '320px',
+          width: '100%',
+          maxWidth: '320px',
+          minWidth: 0,
+          aspectRatio: '1 / 1',
+          minHeight: '220px',
           overflow: 'hidden',
           marginBottom: '16px'
         }}>
@@ -237,29 +240,29 @@ export const QRGeneratorSection = () => {
           </div>
           <div>
             <label className="lb">Center Logo</label>
-            <div style={{ display: 'flex', gap: '12px' }}>
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <button 
                 onClick={() => iconUploadRef.current?.click()} 
-                style={{ flex: 1, padding: '12px', background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '8px', color: 'var(--text)', cursor: 'pointer', fontSize: '13px', fontWeight: 600, transition: '0.2s' }}
+                style={{ flex: '1 1 120px', minHeight: '44px', padding: '12px', background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '8px', color: 'var(--text)', cursor: 'pointer', fontSize: '13px', fontWeight: 600, transition: '0.2s' }}
               >
                 Center Logo…
               </button>
               <button 
                 onClick={removeIcon} 
                 disabled={!iconFile}
-                style={{ flex: 1, padding: '12px', background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '8px', color: iconFile ? 'var(--brand)' : 'var(--muted)', cursor: iconFile ? 'pointer' : 'not-allowed', fontSize: '13px', fontWeight: 600, transition: '0.2s' }}
+                style={{ flex: '1 1 120px', minHeight: '44px', padding: '12px', background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '8px', color: iconFile ? 'var(--brand)' : 'var(--muted)', cursor: iconFile ? 'pointer' : 'not-allowed', fontSize: '13px', fontWeight: 600, transition: '0.2s' }}
               >
                 Remove Logo
               </button>
             </div>
             <input type="file" ref={iconUploadRef} accept="image/png, image/jpeg, image/svg+xml" style={{ display: "none" }} onChange={handleIconUpload} />
           </div>
-          <div style={{ marginTop: 'auto', display: 'flex', gap: '12px' }}>
+          <div style={{ marginTop: 'auto', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <button 
               className="dl" 
               onClick={() => download('png')} 
               disabled={!isGenerated}
-              style={{ flex: 1, padding: '14px', background: isGenerated ? 'var(--brand)' : 'var(--bg)', color: isGenerated ? '#fff' : 'var(--muted)', border: isGenerated ? 'none' : '1px solid var(--line)', borderRadius: '12px', cursor: isGenerated ? 'pointer' : 'not-allowed', fontWeight: 800, fontSize: '13px', transition: '0.2s' }}
+              style={{ flex: '1 1 120px', padding: '14px', background: isGenerated ? 'var(--brand)' : 'var(--bg)', color: isGenerated ? '#fff' : 'var(--muted)', border: isGenerated ? 'none' : '1px solid var(--line)', borderRadius: '12px', cursor: isGenerated ? 'pointer' : 'not-allowed', fontWeight: 800, fontSize: '13px', transition: '0.2s' }}
             >
               ↓ PNG
             </button>
@@ -267,7 +270,7 @@ export const QRGeneratorSection = () => {
               className="dl" 
               onClick={() => download('jpeg')} 
               disabled={!isGenerated}
-              style={{ flex: 1, padding: '14px', background: isGenerated ? 'var(--brand)' : 'var(--bg)', color: isGenerated ? '#fff' : 'var(--muted)', border: isGenerated ? 'none' : '1px solid var(--line)', borderRadius: '12px', cursor: isGenerated ? 'pointer' : 'not-allowed', fontWeight: 800, fontSize: '13px', transition: '0.2s' }}
+              style={{ flex: '1 1 120px', padding: '14px', background: isGenerated ? 'var(--brand)' : 'var(--bg)', color: isGenerated ? '#fff' : 'var(--muted)', border: isGenerated ? 'none' : '1px solid var(--line)', borderRadius: '12px', cursor: isGenerated ? 'pointer' : 'not-allowed', fontWeight: 800, fontSize: '13px', transition: '0.2s' }}
             >
               ↓ JPG
             </button>

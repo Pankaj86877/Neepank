@@ -37,7 +37,7 @@ export const CustomPaletteEditor: React.FC<Props> = ({ globalPalette, setGlobalP
 
   if (!globalPalette.length) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', background: 'var(--bg)', padding: '32px', borderRadius: '16px', border: '1px solid var(--line)', textAlign: 'center' }}>
+      <div className="cpv2-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px', background: 'var(--bg)', padding: '32px', borderRadius: '16px', border: '1px solid var(--line)', textAlign: 'center', minWidth: 0 }}>
         <h2 style={{ margin: '0 0 8px 0', fontSize: '24px' }}>Custom Palette Editor</h2>
         <p className="dim-badge" style={{ margin: '0 auto' }}>Upload an image or apply a palette from the library to start editing.</p>
       </div>
@@ -45,7 +45,7 @@ export const CustomPaletteEditor: React.FC<Props> = ({ globalPalette, setGlobalP
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', background: 'var(--bg)', padding: '32px', borderRadius: '16px', border: '1px solid var(--line)' }}>
+    <div className="cpv2-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px', background: 'var(--bg)', padding: '32px', borderRadius: '16px', border: '1px solid var(--line)', minWidth: 0 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <h2 style={{ margin: '0 0 8px 0', fontSize: '24px' }}>Custom Palette Editor</h2>
@@ -59,13 +59,13 @@ export const CustomPaletteEditor: React.FC<Props> = ({ globalPalette, setGlobalP
       
       {onSavePalette && (
         <div style={{ display: 'flex', gap: '12px', alignItems: 'center', background: 'var(--card)', padding: '16px', borderRadius: '12px', border: '1px solid var(--line)', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: '1 1 160px', minWidth: 0 }}>
             <label style={{ fontSize: '13px', color: 'var(--muted)', fontWeight: 600 }}>Name:</label>
-            <input type="text" value={saveName} onChange={(e) => setSaveName(e.target.value)} style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--line)', background: 'var(--bg)', color: 'var(--text)', fontSize: '13px', width: '160px' }} />
+            <input type="text" value={saveName} onChange={(e) => setSaveName(e.target.value)} style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--line)', background: 'var(--bg)', color: 'var(--text)', fontSize: '16px', width: '100%', minWidth: 0, maxWidth: '180px' }} />
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: '1 1 150px', minWidth: 0 }}>
             <label style={{ fontSize: '13px', color: 'var(--muted)', fontWeight: 600 }}>Group:</label>
-            <input type="text" value={saveGroup} onChange={(e) => setSaveGroup(e.target.value)} style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--line)', background: 'var(--bg)', color: 'var(--text)', fontSize: '13px', width: '140px' }} placeholder="e.g. Project X" />
+            <input type="text" value={saveGroup} onChange={(e) => setSaveGroup(e.target.value)} style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--line)', background: 'var(--bg)', color: 'var(--text)', fontSize: '16px', width: '100%', minWidth: 0, maxWidth: '160px' }} placeholder="e.g. Project X" />
           </div>
           <button className="chip" style={{ background: 'var(--brand)', color: '#fff', borderColor: 'var(--brand)' }} onClick={() => { onSavePalette(saveName, saveGroup, globalPalette); alert("Saved to " + saveGroup + "!"); }}>Save Palette</button>
         </div>

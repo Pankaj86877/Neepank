@@ -6,7 +6,16 @@ import { toolIcons } from "@/components/icons/toolIcons";
 import { TOOLS_BY_ID } from "@/lib/toolsRegistry";
 
 export const TopBar = ({ onBackToHome }: { onBackToHome?: () => void }) => {
-  const { activeSection, setActiveSection, openTabs, setOpenTabs, theme, setTheme } = useAppContext();
+  const {
+    activeSection,
+    setActiveSection,
+    openTabs,
+    setOpenTabs,
+    theme,
+    setTheme,
+    isMobileMenuOpen,
+    setMobileMenuOpen,
+  } = useAppContext();
   const [isOnline, setIsOnline] = useState(true);
 
   useEffect(() => {
@@ -39,28 +48,26 @@ export const TopBar = ({ onBackToHome }: { onBackToHome?: () => void }) => {
   void onBackToHome;
 
   return (
-    <div
-      className="bar"
-      style={{
-        overflowX: "hidden",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "flex-end",
-        paddingRight: "16px",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          flex: 1,
-          overflowX: "auto",
-          alignItems: "flex-end",
-          gap: "4px",
-          paddingBottom: "0",
-        }}
+    <div className="bar">
+      <button
+        type="button"
+        className="mobile-menu-toggle"
+        onClick={() => setMobileMenuOpen(!isMobileMenuOpen)}
+        aria-expanded={isMobileMenuOpen}
+        aria-controls="toolbox-sidebar-drawer"
+        aria-label={isMobileMenuOpen ? "Close toolbox menu" : "Open toolbox menu"}
       >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <div className="bar-tabs" role="tablist" aria-label="Workspace Tabs">
         <button
           className="tab"
+          role="tab"
           aria-selected={activeSection === "home"}
           onClick={() => setActiveSection("home")}
           title="Home Workspace — Browse and select all tools"
@@ -97,6 +104,7 @@ export const TopBar = ({ onBackToHome }: { onBackToHome?: () => void }) => {
             <button
               key={tabId}
               className="tab"
+              role="tab"
               aria-selected={activeSection === tabId}
               onClick={() => setActiveSection(tabId)}
               style={{ flexShrink: 0, "--tone": data.color } as React.CSSProperties}
@@ -111,8 +119,20 @@ export const TopBar = ({ onBackToHome }: { onBackToHome?: () => void }) => {
                 }
                 dangerouslySetInnerHTML={{ __html: toolIcons[data.icon] || data.icon }}
               />
-              {data.finalName}
-              <span className="x" onClick={(e) => closeTab(e, tabId)}>
+              <span>{data.finalName}</span>
+              <span
+                className="x"
+                role="button"
+                tabIndex={0}
+                aria-label={`Close ${data.finalName} tab`}
+                onClick={(e) => closeTab(e, tabId)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    closeTab(e as unknown as React.MouseEvent, tabId);
+                  }
+                }}
+              >
                 ×
               </span>
             </button>
@@ -120,14 +140,21 @@ export const TopBar = ({ onBackToHome }: { onBackToHome?: () => void }) => {
         })}
       </div>
 
-      <div className="sp" style={{ flexShrink: 0, marginLeft: "16px", paddingBottom: "8px" }}>
+      <div className="sp">
         <div
           className="pill"
+          title={isOnline ? "Online" : "Offline"}
           style={!isOnline ? { background: "#2a1515", borderColor: "#7f1d1d", color: "#f87171" } : {}}
         >
-          <i style={!isOnline ? { background: "#f87171" } : {}}></i> {isOnline ? "Online" : "Offline"}
+          <i style={!isOnline ? { background: "#f87171" } : {}}></i>
+          <span className="pill-label">{isOnline ? "Online" : "Offline"}</span>
         </div>
-        <button className="chip" onClick={toggleTheme} title="Toggle Theme" style={{ padding: "4px 10px" }}>
+        <button
+          className="chip topbar-theme-btn"
+          onClick={toggleTheme}
+          title="Toggle Theme"
+          aria-label="Toggle color theme"
+        >
           {theme === "dark" ? "◐" : "◑"}
         </button>
       </div>

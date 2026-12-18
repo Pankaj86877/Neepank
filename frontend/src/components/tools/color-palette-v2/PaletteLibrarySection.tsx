@@ -38,10 +38,10 @@ export const PaletteLibrarySection: React.FC<Props> = ({ setGlobalPalette }) => 
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(270px, 100%), 1fr))', gap: '18px' }}>
         {STYLE_CATEGORIES.find(c => c.id === activeCategory)?.palettes.map((palette: Palette, idx: number) => (
-          <div key={idx} style={{ background: 'var(--card)', border: '1px solid var(--line)', padding: '16px', borderRadius: '16px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+          <div key={idx} style={{ background: 'var(--card)', border: '1px solid var(--line)', padding: '16px', borderRadius: '16px', minWidth: 0 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
               <h4 style={{ margin: 0, fontSize: '15px' }}>{palette.name}</h4>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button className="pb" style={{ padding: '4px 8px', fontSize: '12px' }} onClick={() => copyToClipboard(palette.colors)}>Copy</button>
@@ -54,7 +54,7 @@ export const PaletteLibrarySection: React.FC<Props> = ({ setGlobalPalette }) => 
                 <div key={i} style={{ background: c, flex: 1 }} title={c.toUpperCase()}></div>
               ))}
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '12px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px', marginTop: '12px' }}>
               {palette.colors.map((c, i) => (
                 <span key={i} style={{ fontSize: '11px', color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>{c.toUpperCase()}</span>
               ))}

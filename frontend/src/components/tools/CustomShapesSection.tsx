@@ -29,6 +29,7 @@ export const CustomShapesSection = () => {
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [showUploadOverlay, setShowUploadOverlay] = useState(false);
   const hasDragged = useRef(false);
+  const pinchStateRef = useRef<{ dist: number; scale: number } | null>(null);
 
   const handleReset = () => {
     if (window.confirm("Are you sure you want to reset this tool? All unsaved work will be lost.")) {
@@ -164,6 +165,54 @@ export const CustomShapesSection = () => {
     setScale(newScale);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (!uploadedImage || !canvasRef.current) return;
+    hasDragged.current = false;
+    if (e.touches.length === 2) {
+      pinchStateRef.current = {
+        dist: Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        ),
+        scale,
+      };
+      setIsDragging(false);
+    } else if (e.touches.length === 1) {
+      pinchStateRef.current = null;
+      const rect = canvasRef.current.getBoundingClientRect();
+      setIsDragging(true);
+      setDragStart({
+        x: e.touches[0].clientX * (w / rect.width) - offsetX,
+        y: e.touches[0].clientY * (h / rect.height) - offsetY,
+      });
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!uploadedImage || !canvasRef.current) return;
+    if (e.touches.length === 2 && pinchStateRef.current) {
+      hasDragged.current = true;
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      if (pinchStateRef.current.dist > 0) {
+        const next = Math.max(0.05, Math.min(pinchStateRef.current.scale * (dist / pinchStateRef.current.dist), 15));
+        setScale(next);
+      }
+    } else if (e.touches.length === 1 && isDragging) {
+      hasDragged.current = true;
+      const rect = canvasRef.current.getBoundingClientRect();
+      setOffsetX(e.touches[0].clientX * (w / rect.width) - dragStart.x);
+      setOffsetY(e.touches[0].clientY * (h / rect.height) - dragStart.y);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+    pinchStateRef.current = null;
+  };
+
   const exportImage = () => {
     if (!canvasRef.current) return;
     const link = document.createElement("a");
@@ -185,6 +234,10 @@ export const CustomShapesSection = () => {
         className="stage"
         ref={containerRef}
         onMouseDown={handleMouseDown}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
         onWheel={handleWheel}
         onClick={handleContainerClick}
         onDragOver={(e) => e.preventDefault()}
@@ -204,8 +257,8 @@ export const CustomShapesSection = () => {
           style={{ display: 'none' }} 
         />
         <canvas ref={canvasRef} width={w} height={h}></canvas>
-        <div className="hint" style={{ position: 'absolute', bottom: '20px', left: '50%', transform: 'translateX(-50%)', background: 'var(--card)', padding: '8px 16px', borderRadius: '20px', border: '1px solid var(--line)', pointerEvents: 'none' }}>
-          💡 Drag to reposition · Scroll to zoom
+        <div className="hint" style={{ position: 'absolute', bottom: '12px', left: '50%', transform: 'translateX(-50%)', background: 'var(--card)', padding: '6px 14px', borderRadius: '20px', border: '1px solid var(--line)', pointerEvents: 'none', width: 'max-content', maxWidth: 'calc(100% - 24px)', textAlign: 'center' }}>
+          💡 Drag to reposition · Scroll or pinch to zoom
         </div>
       </div>
 

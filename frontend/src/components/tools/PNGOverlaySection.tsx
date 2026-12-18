@@ -33,6 +33,7 @@ export const PNGOverlaySection = () => {
   const [progress, setProgress] = useState({ current: 0, total: 0 });
   
   const hasDragged = useRef(false);
+  const pinchStateRef = useRef<{ dist: number; scale: number } | null>(null);
 
   const uploadedImage = activeIndex >= 0 && files[activeIndex]?.imgElement ? files[activeIndex].imgElement : null;
 
@@ -163,6 +164,54 @@ export const PNGOverlaySection = () => {
     setScale(newScale);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (!uploadedImage || !previewCanvasRef.current) return;
+    hasDragged.current = false;
+    if (e.touches.length === 2) {
+      pinchStateRef.current = {
+        dist: Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        ),
+        scale,
+      };
+      setIsDragging(false);
+    } else if (e.touches.length === 1) {
+      pinchStateRef.current = null;
+      const rect = previewCanvasRef.current.getBoundingClientRect();
+      setIsDragging(true);
+      setDragStart({
+        x: e.touches[0].clientX * (previewCanvasRef.current.width / rect.width) - offsetX,
+        y: e.touches[0].clientY * (previewCanvasRef.current.height / rect.height) - offsetY,
+      });
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!uploadedImage || !previewCanvasRef.current) return;
+    if (e.touches.length === 2 && pinchStateRef.current) {
+      hasDragged.current = true;
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      if (pinchStateRef.current.dist > 0) {
+        const next = Math.max(0.05, Math.min(pinchStateRef.current.scale * (dist / pinchStateRef.current.dist), 15));
+        setScale(next);
+      }
+    } else if (e.touches.length === 1 && isDragging) {
+      hasDragged.current = true;
+      const rect = previewCanvasRef.current.getBoundingClientRect();
+      setOffsetX(e.touches[0].clientX * (previewCanvasRef.current.width / rect.width) - dragStart.x);
+      setOffsetY(e.touches[0].clientY * (previewCanvasRef.current.height / rect.height) - dragStart.y);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+    pinchStateRef.current = null;
+  };
+
   const downloadPreview = () => {
     if (!uploadedImage || !previewCanvasRef.current || activeIndex < 0) return;
     const a = document.createElement("a");
@@ -262,6 +311,10 @@ export const PNGOverlaySection = () => {
           ref={containerRef}
           onClick={handleContainerClick}
           onMouseDown={handleMouseDown}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
           onWheel={handleWheel}
           onDragEnter={(e) => { e.preventDefault(); setIsDropzoneHover(true); }}
           onDragOver={(e) => { e.preventDefault(); setIsDropzoneHover(true); }}

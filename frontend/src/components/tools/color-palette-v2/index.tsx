@@ -42,8 +42,8 @@ export const ColorPaletteV2: React.FC = () => {
   };
 
   return (
-    <div className="ws" style={{ display: 'block', overflowY: 'auto', padding: '32px' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '48px' }}>
+    <div className="ws cpv2-ws" style={{ display: 'block', overflowY: 'auto', padding: '32px' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '28px', minWidth: 0 }}>
         
         {/* 1. Image Upload & Extracted Color Palette (Priority) */}
         <ImageExtractorSection globalPalette={globalPalette} setGlobalPalette={setGlobalPalette} />

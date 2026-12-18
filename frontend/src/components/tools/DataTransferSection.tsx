@@ -239,8 +239,8 @@ export const DataTransferSection = () => {
   return (
     <div className="ws">
       <div className="stage" style={{ padding: '24px', overflowY: 'auto', justifyContent: 'flex-start', alignItems: 'stretch' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-          <div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
+          <div style={{ minWidth: 0 }}>
             <h2 style={{ margin: '0 0 8px 0' }}>P2P File Transfer (Sender)</h2>
             <p className="dim-badge" style={{ margin: 0 }}>Transfer large files directly over WebRTC</p>
           </div>
@@ -270,9 +270,9 @@ export const DataTransferSection = () => {
                 </div>
                 
                 {filesToSend.length > 0 && (
-                  <div style={{ padding: "16px", borderRadius: "8px", background: 'var(--bg)', border: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div>
-                      <div style={{ fontWeight: 600, marginBottom: "4px" }}>{filesToSend.length === 1 ? filesToSend[0].name : `${filesToSend.length} files`}</div>
+                  <div style={{ padding: "16px", borderRadius: "8px", background: 'var(--bg)', border: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+                    <div style={{ minWidth: 0, flex: '1 1 180px' }}>
+                      <div style={{ fontWeight: 600, marginBottom: "4px", wordBreak: 'break-word' }}>{filesToSend.length === 1 ? filesToSend[0].name : `${filesToSend.length} files`}</div>
                       <div style={{ fontSize: "12px", color: 'var(--muted)' }}>{formatSize(totalSize)}</div>
                     </div>
                     <button className="dl" onClick={startSendFlow} style={{ background: "var(--brand)", color: '#fff', border: 'none' }}>Create Transfer</button>
@@ -280,8 +280,8 @@ export const DataTransferSection = () => {
                 )}
               </div>
             ) : (
-              <div style={{ display: 'flex', gap: '32px' }}>
-                <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
+                <div style={{ flex: '1 1 min(260px, 100%)', minWidth: 0 }}>
                   <div style={{ padding: "16px", borderRadius: "8px", background: 'var(--bg)', border: '1px solid var(--line)', marginBottom: "20px" }}>
                     <div className="lb" style={{ marginBottom: "8px" }}>Transfer Info</div>
                     <div style={{ fontWeight: 600, marginBottom: "8px", fontSize: "16px", color: "var(--brand)" }}>{transferName || "File Transfer"}</div>
@@ -330,7 +330,7 @@ export const DataTransferSection = () => {
                   <button className="pb" onClick={cancelTransfer} style={{ marginTop: "24px", color: '#ff3b30', borderColor: 'rgba(255, 59, 48, 0.5)' }}>Cancel Transfer</button>
                 </div>
 
-                <div style={{ width: '200px', textAlign: "center", background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '12px', padding: '24px', alignSelf: 'flex-start' }}>
+                <div style={{ width: '100%', maxWidth: '220px', textAlign: "center", background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '12px', padding: '20px', alignSelf: 'flex-start', margin: '0 auto' }}>
                   <div style={{ fontSize: "12px", marginBottom: "12px", color: 'var(--muted)' }}>Transfer Code</div>
                   <div style={{ fontFamily: "var(--font-mono)", fontSize: "28px", letterSpacing: "2px", fontWeight: 700, marginBottom: '20px' }}>{transferId}</div>
                   <canvas ref={qrCanvasRef} style={{ borderRadius: "8px", background: "white", padding: "8px", width: "120px", height: "120px", margin: "0 auto", display: "block" }}></canvas>
@@ -394,9 +394,9 @@ export const DataTransferSection = () => {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                     <div style={{ color: '#43E098', fontWeight: 600, marginBottom: '8px' }}>✓ Transfer Complete</div>
                     {receivedFiles.map((file, i) => (
-                      <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px', background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '8px' }}>
-                        <span style={{ fontSize: '13px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '200px' }}>{file.name}</span>
-                        <a href={file.url} download={file.name} className="dl" style={{ textDecoration: 'none', background: 'var(--line)', padding: '6px 12px', color: 'var(--text)', border: 'none' }}>Download</a>
+                      <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', padding: '12px', background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '8px', minWidth: 0 }}>
+                        <span style={{ fontSize: '13px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', flex: 1, minWidth: 0 }}>{file.name}</span>
+                        <a href={file.url} download={file.name} className="dl" style={{ textDecoration: 'none', background: 'var(--line)', padding: '8px 12px', color: 'var(--text)', border: 'none', flexShrink: 0, marginTop: 0 }}>Download</a>
                       </div>
                     ))}
                   </div>

@@ -151,8 +151,8 @@ export const SVGOptimizerSection = () => {
         </div>
 
         {originalSvg && optimizedSvg && (
-          <div style={{ display: 'flex', gap: '24px' }}>
-            <div style={{ flex: 1, minWidth: 0, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: '12px', padding: '16px' }}>
+          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+            <div style={{ flex: '1 1 min(260px, 100%)', minWidth: 0, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: '12px', padding: '16px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', borderBottom: '1px solid var(--line)', paddingBottom: '12px' }}>
                 <span className="lb">Original ({formatSize(originalSize)})</span>
               </div>
@@ -161,7 +161,7 @@ export const SVGOptimizerSection = () => {
               </div>
             </div>
 
-            <div style={{ flex: 1, minWidth: 0, background: 'var(--card)', border: '1px solid var(--brand)', borderRadius: '12px', padding: '16px', position: 'relative' }}>
+            <div style={{ flex: '1 1 min(260px, 100%)', minWidth: 0, background: 'var(--card)', border: '1px solid var(--brand)', borderRadius: '12px', padding: '16px', position: 'relative' }}>
               <div style={{ position: 'absolute', top: '-12px', left: '50%', transform: 'translateX(-50%)', background: 'var(--brand)', color: 'white', padding: '4px 12px', borderRadius: '12px', fontSize: '11px', fontWeight: 600, boxShadow: '0 4px 12px rgba(67, 224, 152, 0.3)' }}>
                 {savedPercent}% Smaller
               </div>

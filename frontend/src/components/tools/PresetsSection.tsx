@@ -123,7 +123,7 @@ export const PresetsSection = () => {
         <p className="sub">11 predefined geometries and standard aspect ratios for everyday design workflows.</p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '28px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '20px' }}>
         {shapeConfigs.map((config) => (
           <ShapeStudioCard key={config.id} config={config} />
         ))}

@@ -306,14 +306,14 @@ export const FormatConverterSection = () => {
             <div style={{ padding: "40px 20px", textAlign: "center", color: "var(--muted)", fontSize: "14px" }}>No images uploaded</div>
           ) : (
             files.map((fileObj, idx) => (
-              <div key={fileObj.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'var(--card)', border: '1px solid var(--line)', padding: '12px', borderRadius: '8px' }}>
-                <div style={{ fontSize: '12px', color: 'var(--muted)', width: '20px' }}>{idx + 1}</div>
-                <img src={fileObj.url} alt={fileObj.file.name} style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '4px', border: '1px solid var(--line)' }} />
-                <div style={{ flex: 1, overflow: 'hidden' }}>
+              <div key={fileObj.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'var(--card)', border: '1px solid var(--line)', padding: '12px', borderRadius: '8px', minWidth: 0 }}>
+                <div style={{ fontSize: '12px', color: 'var(--muted)', width: '20px', flexShrink: 0 }}>{idx + 1}</div>
+                <img src={fileObj.url} alt={fileObj.file.name} style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '4px', border: '1px solid var(--line)', flexShrink: 0 }} />
+                <div style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
                   <div style={{ fontWeight: 600, fontSize: '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{fileObj.file.name}</div>
                   <div style={{ fontSize: '11px', color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>{(fileObj.file.size / 1024).toFixed(1)} KB • {fileObj.width}×{fileObj.height}</div>
                 </div>
-                <button onClick={() => removeFile(fileObj.id)} style={{ background: 'transparent', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: '16px', padding: '4px 8px' }}>✕</button>
+                <button onClick={() => removeFile(fileObj.id)} aria-label={`Remove ${fileObj.file.name}`} style={{ background: 'transparent', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: '16px', minWidth: '36px', minHeight: '36px', display: 'grid', placeItems: 'center', flexShrink: 0 }}>✕</button>
               </div>
             ))
           )}

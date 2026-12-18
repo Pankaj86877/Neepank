@@ -170,15 +170,15 @@ export const ImageExtractorSection = () => {
             <div>Extracted media and rendered pages will populate here.</div>
           </div>
         ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "24px", paddingBottom: '24px' }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(260px, 100%), 1fr))", gap: "18px", paddingBottom: '24px' }}>
             {extractedAssets.map((asset, idx) => (
-              <div key={idx} style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: '8px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+              <div key={idx} style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: '8px', overflow: 'hidden', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                 <div style={{ height: '260px', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)' }}>
                   <img src={asset.url} alt={asset.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                 </div>
-                <div style={{ padding: '16px', borderTop: '1px solid var(--line)', background: 'var(--card)' }}>
+                <div style={{ padding: '16px', borderTop: '1px solid var(--line)', background: 'var(--card)', minWidth: 0 }}>
                   <div style={{ fontSize: '11px', color: 'var(--text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginBottom: '12px', fontFamily: 'var(--font-mono)' }} title={asset.name}>{asset.name}</div>
-                  <a href={asset.url} download={asset.name} style={{ display: 'block', textAlign: 'center', fontSize: '12px', background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '4px', padding: '8px', color: 'var(--text)', textDecoration: 'none' }}>⬇ Download</a>
+                  <a href={asset.url} download={asset.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '40px', textAlign: 'center', fontSize: '12px', background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: '4px', padding: '8px', color: 'var(--text)', textDecoration: 'none' }}>⬇ Download</a>
                 </div>
               </div>
             ))}

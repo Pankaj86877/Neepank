@@ -129,7 +129,7 @@ export const ImageExtractorSection: React.FC<Props> = ({ globalPalette, setGloba
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', background: 'var(--bg)', padding: '32px', borderRadius: '16px', border: '1px solid var(--line)' }}>
+    <div className="cpv2-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px', background: 'var(--bg)', padding: '32px', borderRadius: '16px', border: '1px solid var(--line)', minWidth: 0 }}>
       <div>
         <h2 style={{ margin: '0 0 8px 0', fontSize: '28px' }}>Image Extractor</h2>
         <p className="dim-badge" style={{ margin: 0 }}>Upload an image to extract its dominant colors.</p>
@@ -156,27 +156,27 @@ export const ImageExtractorSection: React.FC<Props> = ({ globalPalette, setGloba
         </div>
       ) : (
         <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
-          <div style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div style={{ flex: '1 1 min(300px, 100%)', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
              <img src={imageSrc} alt="Uploaded" style={{ width: '100%', maxHeight: '350px', objectFit: 'contain', borderRadius: '12px', background: 'var(--card)', border: '1px solid var(--line)' }} />
-             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-               <span style={{ fontWeight: 600, fontSize: '14px' }}>{fileName}</span>
+             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+               <span style={{ fontWeight: 600, fontSize: '14px', wordBreak: 'break-all' }}>{fileName}</span>
                <button className="pb" onClick={() => setImageSrc(null)}>Remove Image</button>
              </div>
           </div>
           
-          <div style={{ flex: '2 1 400px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div style={{ flex: '2 1 min(340px, 100%)', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '20px' }}>
              {isProcessing ? (
                 <div style={{ padding: '40px', textAlign: 'center', background: 'var(--card)', borderRadius: '12px', border: '1px solid var(--line)', color: 'var(--brand)' }}>
                   Analyzing colors...
                 </div>
              ) : (
                 <>
-                  <div style={{ display: 'grid', gridTemplateColumns: `repeat(${globalPalette.length}, 1fr)`, height: '180px', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', border: '1px solid var(--line)' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(72px, 1fr))', minHeight: '140px', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', border: '1px solid var(--line)' }}>
                     {globalPalette.map((hex, i) => (
-                      <div key={i} style={{ background: hex, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
-                        <div style={{ background: 'rgba(0,0,0,0.8)', color: '#fff', padding: '12px', textAlign: 'center' }}>
-                          <div style={{ fontWeight: 700, fontFamily: 'var(--font-mono)' }}>{hex.toUpperCase()}</div>
-                          <button id={`btn-img-${hex}`} onClick={() => copyToClipboard(hex)} style={{ background: 'rgba(255,255,255,0.2)', border: 'none', color: '#fff', padding: '4px 8px', borderRadius: '4px', fontSize: '11px', marginTop: '4px', cursor: 'pointer', width: '100%' }}>Copy</button>
+                      <div key={i} style={{ background: hex, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', minHeight: '120px' }}>
+                        <div style={{ background: 'rgba(0,0,0,0.8)', color: '#fff', padding: '8px 6px', textAlign: 'center' }}>
+                          <div style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', fontSize: '11px' }}>{hex.toUpperCase()}</div>
+                          <button id={`btn-img-${hex}`} onClick={() => copyToClipboard(hex)} style={{ background: 'rgba(255,255,255,0.2)', border: 'none', color: '#fff', padding: '4px 6px', borderRadius: '4px', fontSize: '11px', marginTop: '4px', cursor: 'pointer', width: '100%' }}>Copy</button>
                         </div>
                       </div>
                     ))}

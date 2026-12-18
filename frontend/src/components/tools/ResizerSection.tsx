@@ -323,15 +323,16 @@ export const ResizerSection = () => {
       <div className="stage" style={{ display: 'flex', flexDirection: 'column', gap: '24px', padding: '24px', overflowY: 'auto', justifyContent: 'flex-start', alignItems: 'stretch' }}>
         
         {!fileData ? (
-          <div style={{ display: 'flex', gap: '32px', height: '100%', minHeight: '400px', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '20px', height: '100%', minHeight: '320px', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' }}>
             <div
               className={`dz-upload-zone ${isDragOver === 'photo' ? "drag-over" : ""}`}
               style={{
-                width: '320px',
+                width: '100%',
+                maxWidth: '320px',
                 aspectRatio: '1 / 1',
                 border: '2px dashed var(--line)',
                 borderRadius: '12px',
-                padding: '30px',
+                padding: '24px',
                 textAlign: 'center',
                 cursor: 'pointer',
                 background: 'var(--card)',
@@ -361,11 +362,12 @@ export const ResizerSection = () => {
             <div
               className={`dz-upload-zone ${isDragOver === 'signature' ? "drag-over" : ""}`}
               style={{
-                width: '320px',
+                width: '100%',
+                maxWidth: '320px',
                 aspectRatio: '1 / 1',
                 border: '2px dashed var(--line)',
                 borderRadius: '12px',
-                padding: '30px',
+                padding: '24px',
                 textAlign: 'center',
                 cursor: 'pointer',
                 background: 'var(--card)',
@@ -406,17 +408,17 @@ export const ResizerSection = () => {
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '24px' }}>
-              <div style={{ flex: '1 1 300px', minWidth: 0, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: '12px', padding: '16px' }}>
+            <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+              <div style={{ flex: '1 1 min(300px, 100%)', minWidth: 0, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: '12px', padding: '16px' }}>
                 <div style={{ marginBottom: '12px', paddingBottom: '12px', borderBottom: '1px solid var(--line)', color: 'var(--muted)', fontSize: '12px', fontWeight: 600, textTransform: 'uppercase' }}>
                   Original
                 </div>
-                <div className="checkered-bg" style={{ height: '300px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', overflow: 'hidden' }}>
+                <div className="checkered-bg" style={{ height: '240px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', overflow: 'hidden' }}>
                   <img src={fileData.url} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} alt="Original" />
                 </div>
               </div>
 
-              <div style={{ flex: '1 1 300px', minWidth: 0, background: 'var(--card)', border: resultData && !warningMsg ? '1px solid var(--brand)' : '1px solid var(--line)', borderRadius: '12px', padding: '16px', position: 'relative' }}>
+              <div style={{ flex: '1 1 min(300px, 100%)', minWidth: 0, background: 'var(--card)', border: resultData && !warningMsg ? '1px solid var(--brand)' : '1px solid var(--line)', borderRadius: '12px', padding: '16px', position: 'relative' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', paddingBottom: '12px', borderBottom: '1px solid var(--line)', color: 'var(--text)', fontSize: '12px', fontWeight: 600, textTransform: 'uppercase' }}>
                   <span>Compressed Result</span>
                   {resultData && (
@@ -425,7 +427,7 @@ export const ResizerSection = () => {
                     </span>
                   )}
                 </div>
-                <div className="checkered-bg" style={{ height: '300px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', overflow: 'hidden' }}>
+                <div className="checkered-bg" style={{ height: '240px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', overflow: 'hidden' }}>
                   {resultData ? (
                     <img src={resultData.url} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} alt="Result" />
                   ) : (

@@ -396,9 +396,12 @@ export const JSONDateConverterSection = () => {
 
   return (
     <div className="ws">
-      <div className="stage" style={{ padding: '20px', display: 'flex', flexDirection: 'column', background: 'var(--bg)', alignItems: 'stretch', justifyContent: 'flex-start' }}>
+      <div className="stage" style={{ padding: '20px', display: 'flex', flexDirection: 'column', background: 'var(--bg)', alignItems: 'stretch', justifyContent: 'flex-start', minWidth: 0 }}>
         <pre style={{
           flex: 1,
+          minHeight: '220px',
+          minWidth: 0,
+          maxWidth: '100%',
           margin: 0,
           background: 'var(--card)',
           border: '1px solid var(--line)',

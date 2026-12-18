@@ -35,6 +35,7 @@ export const ShapeStudioCard = ({ config }: { config: ShapeConfig }) => {
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [showUploadOverlay, setShowUploadOverlay] = useState(false);
   const hasDragged = useRef(false);
+  const pinchStateRef = useRef<{ dist: number; scale: number } | null>(null);
 
   const handleReset = () => {
     if (window.confirm("Are you sure you want to reset this tool? All unsaved work will be lost.")) {
@@ -206,6 +207,54 @@ export const ShapeStudioCard = ({ config }: { config: ShapeConfig }) => {
     setScale(newScale);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (!uploadedImage || !canvasRef.current) return;
+    hasDragged.current = false;
+    if (e.touches.length === 2) {
+      pinchStateRef.current = {
+        dist: Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        ),
+        scale,
+      };
+      setIsDragging(false);
+    } else if (e.touches.length === 1) {
+      pinchStateRef.current = null;
+      const rect = canvasRef.current.getBoundingClientRect();
+      setIsDragging(true);
+      setDragStart({
+        x: e.touches[0].clientX * (config.w / rect.width) - offsetX,
+        y: e.touches[0].clientY * (config.h / rect.height) - offsetY,
+      });
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!uploadedImage || !canvasRef.current) return;
+    if (e.touches.length === 2 && pinchStateRef.current) {
+      hasDragged.current = true;
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      if (pinchStateRef.current.dist > 0) {
+        const next = Math.max(0.05, Math.min(pinchStateRef.current.scale * (dist / pinchStateRef.current.dist), 15));
+        setScale(next);
+      }
+    } else if (e.touches.length === 1 && isDragging) {
+      hasDragged.current = true;
+      const rect = canvasRef.current.getBoundingClientRect();
+      setOffsetX(e.touches[0].clientX * (config.w / rect.width) - dragStart.x);
+      setOffsetY(e.touches[0].clientY * (config.h / rect.height) - dragStart.y);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+    pinchStateRef.current = null;
+  };
+
   const exportImage = () => {
     if (!canvasRef.current) return;
     const link = document.createElement("a");
@@ -216,13 +265,13 @@ export const ShapeStudioCard = ({ config }: { config: ShapeConfig }) => {
   };
 
   return (
-    <div style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: '16px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }} id={config.id}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: '1px solid var(--line)', paddingBottom: '14px' }}>
-        <div>
+    <div style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: '16px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }} id={config.id}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: '1px solid var(--line)', paddingBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', minWidth: 0 }}>
           <span style={{ color: shapeColor, fontSize: '16px', fontWeight: 700 }}>
             {config.title}
           </span>
-          <span style={{ fontSize: '11px', background: 'var(--bg)', border: '1px solid var(--line)', padding: '5px 10px', borderRadius: '7px', marginLeft: '10px', fontFamily: 'var(--font-mono)' }}>
+          <span style={{ fontSize: '11px', background: 'var(--bg)', border: '1px solid var(--line)', padding: '5px 10px', borderRadius: '7px', fontFamily: 'var(--font-mono)' }}>
             {config.w} × {config.h} px
           </span>
         </div>
@@ -233,6 +282,10 @@ export const ShapeStudioCard = ({ config }: { config: ShapeConfig }) => {
         className="stage" 
         ref={containerRef}
         onMouseDown={handleMouseDown}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
         onWheel={handleWheel}
         onClick={handleContainerClick}
         onDragOver={(e) => e.preventDefault()}
