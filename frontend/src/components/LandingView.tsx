@@ -141,13 +141,22 @@ const TOOL_ICON_NODES: Record<string, React.ReactNode> = {
       <path d="M13.5 6l-3 12" />
     </svg>
   ),
+  pdfToExcel: (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18" />
+      <path d="M3 15h18" />
+      <path d="M9 3v18" />
+      <path d="M15 9v12" />
+    </svg>
+  ),
 };
 
 const HOMEPAGE_FAQS: ToolFaqItem[] = [
   {
     question: "Are the tools on Neepank free to use without installation?",
     answer:
-      "Yes. All 16 tools on Neepank run directly in your web browser without requiring software downloads, browser extensions, or account creation.",
+      `Yes. All ${TOOLS_REGISTRY.length} tools on Neepank run directly in your web browser without requiring software downloads, browser extensions, or account creation.`,
   },
   {
     question: "Which file formats can I convert with Image to PDF and Image Format Converter?",
@@ -809,7 +818,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                     No matching tools in {activeCategory}
                   </h3>
                   <p className="nk-empty-sub">
-                    Reset filters or clear your search query to see all 16 browser tools.
+                    Reset filters or clear your search query to see all {TOOLS_REGISTRY.length} browser tools.
                   </p>
                   <button
                     type="button"
@@ -876,7 +885,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                   Practical Online Tools for Students, Professionals, Designers &amp; Developers
                 </h2>
                 <p className="nk-section-sub">
-                  Neepank brings together 16 focused utilities in one clean workspace so you can handle everyday file tasks directly from desktop or mobile browsers.
+                  Neepank brings together {TOOLS_REGISTRY.length} focused utilities in one clean workspace so you can handle everyday file tasks directly from desktop or mobile browsers.
                 </p>
               </div>
 
@@ -897,7 +906,8 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                   <h3>For Professionals &amp; Businesses</h3>
                   <p>
                     Convert PDF pages using <Link href="/pdf-to-jpg">PDF to JPG</Link> or{" "}
-                    <Link href="/pdf-to-png">PDF to PNG</Link>, extract embedded assets with{" "}
+                    <Link href="/pdf-to-png">PDF to PNG</Link>, convert tables with{" "}
+                    <Link href="/pdf-to-excel">PDF to Excel</Link>, extract embedded assets with{" "}
                     <Link href="/extract-images-from-ppt">Extract Images from PPT</Link> or{" "}
                     <Link href="/extract-images-from-word">Extract Images from Word</Link>, convert{" "}
                     <Link href="/heic-to-jpg">HEIC to JPG</Link>, create branded{" "}

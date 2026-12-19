@@ -25,9 +25,11 @@ const SVGOptimizerSection = dynamic(() => import("./tools/SVGOptimizerSection").
 const ResizerSection = dynamic(() => import("./tools/ResizerSection").then((m) => m.ResizerSection), { ssr: false });
 const JSONDateConverterSection = dynamic(() => import("./tools/JSONDateConverterSection").then((m) => m.JSONDateConverterSection), { ssr: false });
 const ImageToCssSection = dynamic(() => import("./tools/ImageToCssSection").then((m) => m.ImageToCssSection), { ssr: false });
+const PDFToExcelSection = dynamic(() => import("./tools/PDFToExcelSection").then((m) => m.PDFToExcelSection), { ssr: false });
 
 const TOOL_COMPONENTS: Array<{ id: string; Component: React.ComponentType }> = [
   { id: "pdf-converter", Component: PDFConverterSection },
+  { id: "pdf-to-excel", Component: PDFToExcelSection },
   { id: "format-converter", Component: FormatConverterSection },
   { id: "ocr", Component: OCRSection },
   { id: "photo-resizer", Component: ResizerSection },

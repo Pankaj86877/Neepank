@@ -128,7 +128,7 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
       "Job applicants bundling certificates, IDs, and photographs for online forms",
       "Professionals sharing receipt scans, invoices, or presentation snapshots",
     ],
-    relatedToolIds: ["extractor", "format-converter", "photo-resizer"],
+    relatedToolIds: ["extractor", "format-converter", "photo-resizer", "pdf-to-excel"],
     faqs: [
       {
         question: "Which image formats can I convert to PDF?",
@@ -219,7 +219,7 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
       "Recovering original slide photos and graphics embedded inside PowerPoint (.pptx) presentations",
       "Pulling embedded diagrams, charts, and figures out of Word (.docx) documents into one ZIP archive",
     ],
-    relatedToolIds: ["pdf-converter", "format-converter", "ocr"],
+    relatedToolIds: ["pdf-converter", "format-converter", "ocr", "pdf-to-excel"],
     faqs: [
       {
         question: "How does Image Extractor handle PDF vs. PowerPoint and Word files?",
@@ -356,7 +356,7 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
       "Digitizing printed notes, book pages, receipts, or physical documents",
       "Extracting specific paragraphs from dense screenshots using Crop Mode",
     ],
-    relatedToolIds: ["extractor", "pdf-converter", "format-converter"],
+    relatedToolIds: ["extractor", "pdf-converter", "format-converter", "pdf-to-excel"],
     faqs: [
       {
         question: "Can I extract text from only part of a screenshot?",
@@ -609,7 +609,7 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
       "Data analysts normalizing mixed Unix timestamps and date strings across reports",
       "Product and QA teams exporting structured JSON logs into shareable spreadsheets",
     ],
-    relatedToolIds: ["svg-optimizer", "data-transfer", "qr-generator"],
+    relatedToolIds: ["svg-optimizer", "data-transfer", "qr-generator", "pdf-to-excel"],
     faqs: [
       {
         question: "What date formats does the converter detect automatically?",
@@ -1072,6 +1072,87 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
         question: "What CSS output formats does Image to CSS generate?",
         answer:
           "It generates CSS clip-path polygon(), CSS clip-path path(), CSS mask-image templates, SVG markup, and combined HTML+CSS code.",
+      },
+    ],
+  },
+  {
+    priority: 17,
+    id: "pdf-to-excel",
+    num: "17",
+    slug: "pdf-to-excel",
+    finalName: "PDF to Excel",
+    h1Title: "Free Online PDF to Excel Converter",
+    shortDesc: "Convert PDF tables into Excel (.xlsx) & CSV sheets",
+    landingDesc:
+      "Extract text and table structures from PDF files by row and column position into multi-sheet Excel (.xlsx) or CSV files right in your browser.",
+    icon: "pdfToExcel",
+    color: "#22c55e",
+    light: "#16a34a",
+    rgb: "34, 197, 94",
+    category: "PDF",
+    canonicalUrl: `${PRODUCTION_BASE_URL}/pdf-to-excel`,
+    metaTitle: "PDF to Excel Converter – Convert PDF Tables to Excel Free | Neepank",
+    metaDescription:
+      "Convert PDF tables to Excel (.xlsx) and CSV files free online. Preview one sheet per PDF page, select page ranges, and convert 100% locally in your browser.",
+    primaryKeyword: "PDF to Excel Converter",
+    alternativeNames: [
+      "PDF to XLSX",
+      "PDF Table Extractor",
+      "PDF to Spreadsheet",
+      "PDF to CSV",
+    ],
+    searchKeywords: [
+      "PDF to Excel",
+      "PDF to XLSX",
+      "PDF to CSV",
+      "Convert PDF table to Excel",
+      "Extract table from PDF",
+      "PDF spreadsheet converter",
+      "PDF table to spreadsheet",
+    ],
+    howToSteps: [
+      "Upload or drop one PDF (.pdf) file into the upload zone. Processed in your browser — your PDF is not uploaded anywhere.",
+      "Review the live spreadsheet preview tabs (one sheet per PDF page) detected by row and column coordinates.",
+      "Optionally choose Specific Pages (e.g. 1-3, 5) under Page Selection and toggle plain numeric cell formatting.",
+      "Click Download Excel (.xlsx) for a multi-sheet Excel workbook or Download CSV (.csv) for the active sheet.",
+    ],
+    keyFeatures: [
+      "100% browser-based extraction — files never leave your device or touch a server",
+      "Row and column coordinate clustering keeps blank cells aligned under their matching columns",
+      "Interactive sheet preview tabs before download with one Excel sheet per selected PDF page",
+      "All-pages or custom page range selection (e.g. 1-3, 5) plus .xlsx and .csv export",
+      "Detects scanned or image-only PDFs and guides you to Image to Text (OCR) instead of exporting an empty file",
+    ],
+    supportedFormats: {
+      input: ["PDF (.pdf) with selectable text/tables"],
+      output: ["Excel (.xlsx)", "CSV (.csv)"],
+    },
+    useCases: [
+      "Accountants and businesses converting invoices, statements, and expense reports into Excel spreadsheets",
+      "Students and researchers extracting published data tables from PDF reports for analysis",
+      "Operations teams pulling structured lists and schedules out of multi-page PDF documents",
+    ],
+    relatedToolIds: ["pdf-converter", "extractor", "ocr", "json-date"],
+    faqs: [
+      {
+        question: "Is my PDF uploaded to any server during conversion?",
+        answer:
+          "No. Everything runs 100% locally in your web browser using PDF.js and SheetJS. Your PDF file is never uploaded to any server or third-party API.",
+      },
+      {
+        question: "Does PDF to Excel create separate sheets for multi-page PDFs?",
+        answer:
+          "Yes. When downloading an Excel (.xlsx) workbook, each selected PDF page becomes its own named worksheet (Page 1, Page 2, and so on) matching the preview tabs.",
+      },
+      {
+        question: "What happens if I upload a scanned or image-only PDF?",
+        answer:
+          "If a PDF contains only scanned images with no selectable text, the converter blocks empty downloads and provides a direct link to Neepank's Image to Text (OCR) tool.",
+      },
+      {
+        question: "Can I convert only specific pages of a PDF?",
+        answer:
+          "Yes. After loading your PDF, switch Page Selection to Specific Pages, enter page numbers or ranges such as 1-3, 5, and click Apply.",
       },
     ],
   },
