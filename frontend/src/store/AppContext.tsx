@@ -187,7 +187,7 @@ export const AppProvider = ({
     } else if (section === "home") {
       setCurrentPathSlug(null);
       if (typeof window !== "undefined") {
-        window.history.pushState({}, "", "/Neepank-toolbox");
+        window.history.pushState({}, "", "/neepank-toolbox");
         document.title = "Neepank Toolbox — Your Digital Toolbox";
       }
     }

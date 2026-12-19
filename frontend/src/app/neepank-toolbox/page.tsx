@@ -3,7 +3,7 @@ import { MainApplication } from "@/components/MainApplication";
 import { HOMEPAGE_SEO, OG_IMAGE_URL, PRODUCTION_BASE_URL } from "@/lib/toolsRegistry";
 
 const WORKSPACE_TITLE = "Neepank Toolbox — Your Digital Toolbox";
-const WORKSPACE_CANONICAL = `${PRODUCTION_BASE_URL}/Neepank-toolbox`;
+const WORKSPACE_CANONICAL = `${PRODUCTION_BASE_URL}/neepank-toolbox`;
 
 export const metadata: Metadata = {
   title: {

@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { HOMEPAGE_SEO, TOOLS_REGISTRY } from "@/lib/toolsRegistry";
+import { HOMEPAGE_SEO, PRODUCTION_BASE_URL, TOOLS_REGISTRY } from "@/lib/toolsRegistry";
 import { CONVERSION_PAGES } from "@/lib/conversionPages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,6 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: `${PRODUCTION_BASE_URL}/neepank-toolbox`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
     },
     ...TOOLS_REGISTRY.map((tool) => ({
       url: tool.canonicalUrl,

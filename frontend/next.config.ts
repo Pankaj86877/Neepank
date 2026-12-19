@@ -20,8 +20,8 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/toolbox",
-        destination: "/Neepank-toolbox",
-        permanent: true,
+        destination: "/neepank-toolbox",
+        statusCode: 301,
       },
     ];
   },

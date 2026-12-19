@@ -208,7 +208,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
         }
       }
       if (viewParam === "toolbox" || appParam === "true") {
-        router.replace("/Neepank-toolbox");
+        router.replace("/neepank-toolbox");
       }
     } catch {}
   }, [router]);
@@ -456,7 +456,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
               </button>
 
               <Link
-                href="/Neepank-toolbox"
+                href="/neepank-toolbox"
                 onClick={(e) => {
                   setMobileNavOpen(false);
                   trackEvent("explore_tools_click", { source_section: "header" });
@@ -538,7 +538,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                 FAQ
               </a>
               <Link
-                href="/Neepank-toolbox"
+                href="/neepank-toolbox"
                 className="nk-mobile-drawer-cta"
                 onClick={(e) => {
                   setMobileNavOpen(false);
@@ -1011,7 +1011,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
 
                 <div className="nk-hero-actions">
                   <Link
-                    href="/Neepank-toolbox"
+                    href="/neepank-toolbox"
                     onClick={(e) => {
                       trackEvent("explore_tools_click", { source_section: "hero" });
                       if (onOpenTool) {

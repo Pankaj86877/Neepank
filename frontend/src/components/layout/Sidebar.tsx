@@ -365,7 +365,7 @@ export const Sidebar = ({ onBackToHome }: { onBackToHome?: () => void }) => {
         <div className="nav-scroll" style={{ flex: 1, overflowY: "auto" }}>
           <nav style={{ padding: "8px 12px 6px", display: "flex", flexDirection: "column" }}>
             <Link
-              href="/Neepank-toolbox"
+              href="/neepank-toolbox"
               aria-current={activeSection === "home" ? "page" : undefined}
               onClick={(e) => {
                 if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
