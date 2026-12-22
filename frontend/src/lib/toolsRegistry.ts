@@ -316,9 +316,9 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
     slug: "image-to-text-ocr",
     finalName: "Image to Text (OCR)",
     h1Title: "Image to Text Converter – Online OCR Tool",
-    shortDesc: "Extract editable text from images & scans",
+    shortDesc: "Extract text from PDF, JPG & PNG images (OCR)",
     landingDesc:
-      "Turn photos, screenshots, and scanned pages into copyable text in your browser using full-scan or crop OCR.",
+      "Turn PDF documents, JPG/PNG photos, screenshots, and scanned pages into copyable text in your browser using full-scan or crop OCR.",
     icon: "ocr",
     color: "#6366f1",
     rgb: "99, 102, 241",
@@ -326,9 +326,9 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
     canonicalUrl: `${PRODUCTION_BASE_URL}/image-to-text-ocr`,
     metaTitle: "Image to Text Converter – Online OCR Tool | Neepank",
     metaDescription:
-      "Extract text from images, screenshots and supported scanned documents using Neepank's online OCR tool.",
+      "Extract text from PDF files, JPG, PNG images, screenshots and scanned documents using Neepank's online OCR tool.",
     primaryKeyword: "Image to Text Converter",
-    alternativeNames: ["OCR Online", "Text Extractor", "Image to Text / OCR"],
+    alternativeNames: ["OCR Online", "Text Extractor", "Image to Text / OCR", "PDF OCR"],
     searchKeywords: [
       "Image to text",
       "Screenshot to text",
@@ -336,39 +336,47 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
       "OCR online",
       "photo to text",
       "scan to text",
+      "PDF OCR",
+      "PDF to text",
+      "scanned PDF to text",
     ],
     howToSteps: [
       "Choose Full Image direct scan mode or Crop Selection mode in the panel.",
-      "Upload a photo, screenshot, or scanned image file.",
-      "If using Crop Mode, draw a box around the exact region containing the text and click Extract From Selected Area.",
+      "Upload a PDF (.pdf), JPG, PNG, screenshot, or scanned image file.",
+      "If using Crop Mode, pick a PDF page (if multi-page), draw a box around the exact region containing the text, and click Extract From Selected Area.",
       "Review and edit the recognized text output, then copy it to your clipboard.",
     ],
     keyFeatures: [
+      "Supports PDF documents (including multi-page scanned PDFs) plus JPG, PNG, WebP, BMP, and GIF images",
       "Two capture modes: full-image automatic scan and precision region crop",
-      "Interactive zoomable canvas for selecting small text blocks in screenshots",
-      "Editable output box so you can review text and copy with one click",
-      "Browser-based OCR processing with no file installation required",
+      "Interactive zoomable canvas for selecting small text blocks in screenshots or PDF pages",
+      "Browser-based OCR processing with zero file uploads or installation required",
     ],
     supportedFormats: {
-      input: ["PNG", "JPG", "JPEG", "WebP", "BMP", "GIF"],
+      input: ["PDF (.pdf)", "JPG", "JPEG", "PNG", "WebP", "BMP", "GIF"],
       output: ["Editable Plain Text (Clipboard Copy)"],
     },
     useCases: [
+      "Extracting text from scanned PDF documents, forms, and invoices",
       "Copying text from screenshots, slides, or video frames without retyping",
       "Digitizing printed notes, book pages, receipts, or physical documents",
-      "Extracting specific paragraphs from dense screenshots using Crop Mode",
     ],
     relatedToolIds: ["extractor", "pdf-converter", "format-converter", "pdf-to-excel", "pdf-to-word"],
     faqs: [
       {
-        question: "Can I extract text from only part of a screenshot?",
+        question: "Can I upload a PDF file to extract text with OCR?",
+        answer:
+          "Yes. You can upload PDF files alongside JPG and PNG images. PDF pages are rendered locally in your browser and scanned with OCR automatically in Direct Scan mode, or page-by-page in Crop Mode.",
+      },
+      {
+        question: "Can I extract text from only part of a screenshot or PDF page?",
         answer:
           "Yes. Switch to Crop Mode, draw a selection rectangle around the paragraph or table you need, and run OCR on that cropped selection.",
       },
       {
         question: "What image types work best for OCR?",
         answer:
-          "Clear, high-contrast PNG, JPG, and WebP images or crisp screenshots provide the most accurate text recognition.",
+          "Clear, high-contrast PDF, PNG, JPG, and WebP files provide the most accurate text recognition.",
       },
     ],
   },

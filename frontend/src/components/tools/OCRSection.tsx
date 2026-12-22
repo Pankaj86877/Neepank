@@ -1,25 +1,34 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 
 import Cropper from "react-cropper";
 import "cropperjs/dist/cropper.css";
+import { classifyPdfError } from "@/lib/pdfTableExtractor";
 
 type OCRMode = "direct" | "crop";
 
 export const OCRSection = () => {
   const cropperRef = useRef<HTMLImageElement>(null);
-  
+
   const [mode, setMode] = useState<OCRMode>("direct");
   const [imageSrc, setImageSrc] = useState<string | null>(null);
+  const [pdfPages, setPdfPages] = useState<string[]>([]);
+  const [activePdfPage, setActivePdfPage] = useState(1);
+  const [pdfFileName, setPdfFileName] = useState("");
   const [extractedText, setExtractedText] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
   const [progressLabel, setProgressLabel] = useState("Initializing...");
+  const [errorMsg, setErrorMsg] = useState("");
   const [buttonText, setButtonText] = useState("📋 Copy Extracted Text");
 
   const resetState = () => {
     setImageSrc(null);
+    setPdfPages([]);
+    setActivePdfPage(1);
+    setPdfFileName("");
     setExtractedText("");
+    setErrorMsg("");
     setIsProcessing(false);
   };
 
@@ -32,12 +41,26 @@ export const OCRSection = () => {
     }
   };
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
 
     resetState();
-    
+
+    const isPdf =
+      file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+
+    if (isPdf) {
+      await handlePdfUpload(file);
+      return;
+    }
+
+    if (!file.type.startsWith("image/") && !/\.(jpg|jpeg|png|webp|bmp|gif)$/i.test(file.name)) {
+      setErrorMsg("Please upload a valid PDF, JPG, PNG, WebP, BMP, or GIF file.");
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = (ev) => {
       const result = ev.target?.result as string;
@@ -47,26 +70,96 @@ export const OCRSection = () => {
       }
     };
     reader.readAsDataURL(file);
-    e.target.value = "";
+  };
+
+  const handlePdfUpload = async (file: File) => {
+    if (file.size === 0) {
+      setErrorMsg("The selected PDF file is empty (0 bytes).");
+      return;
+    }
+
+    setIsProcessing(true);
+    setProgressLabel("Loading PDF in your browser...");
+    setPdfFileName(file.name);
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let pdfDoc: any = null;
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdfjsLib = await import("pdfjs-dist");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.js";
+
+      pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const total = pdfDoc.numPages;
+      const renderedUrls: string[] = [];
+
+      for (let pageNum = 1; pageNum <= total; pageNum++) {
+        setProgressLabel(`Rendering PDF page ${pageNum} of ${total}...`);
+        const page = await pdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 2.0 });
+
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        if (!ctx) continue;
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        await page.render({ canvasContext: ctx, viewport } as any).promise;
+
+        renderedUrls.push(canvas.toDataURL("image/png"));
+      }
+
+      if (renderedUrls.length === 0) {
+        setErrorMsg("Could not render any pages from this PDF.");
+        setIsProcessing(false);
+        return;
+      }
+
+      setPdfPages(renderedUrls);
+      setActivePdfPage(1);
+      setImageSrc(renderedUrls[0]);
+
+      if (mode === "direct") {
+        await executeMultiPageOCR(renderedUrls);
+      } else {
+        setIsProcessing(false);
+      }
+    } catch (err) {
+      const readable = classifyPdfError(err);
+      console.warn("OCR PDF load notice:", readable);
+      setErrorMsg(readable);
+      setIsProcessing(false);
+    } finally {
+      try {
+        if (pdfDoc && typeof pdfDoc.destroy === "function") {
+          pdfDoc.destroy();
+        }
+      } catch {
+        // Ignore cleanup errors
+      }
+    }
   };
 
   const executeOCR = async (src: string) => {
     setIsProcessing(true);
     setProgressLabel("Initializing Engine...");
     setExtractedText("");
+    setErrorMsg("");
 
     try {
       // Dynamically import Tesseract to keep it out of the main bundle
       const Tesseract = (await import("tesseract.js")).default;
-      
+
       const result = await Tesseract.recognize(src, "eng", {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         logger: (m: any) => {
           if (m.status === "recognizing text") {
             setProgressLabel(`Extracting... (${Math.floor(m.progress * 100)}%)`);
           }
         },
       });
-      
+
       setExtractedText(result.data.text.trim() || "[No text identified in image.]");
     } catch (err) {
       console.error(err);
@@ -74,6 +167,62 @@ export const OCRSection = () => {
     } finally {
       setIsProcessing(false);
     }
+  };
+
+  const executeMultiPageOCR = async (pageDataUrls: string[]) => {
+    setIsProcessing(true);
+    setProgressLabel("Initializing Engine...");
+    setExtractedText("");
+    setErrorMsg("");
+
+    try {
+      const Tesseract = (await import("tesseract.js")).default;
+      const total = pageDataUrls.length;
+      const pageTexts: string[] = [];
+
+      for (let i = 0; i < total; i++) {
+        const pageNum = i + 1;
+        setActivePdfPage(pageNum);
+        setImageSrc(pageDataUrls[i]);
+        setProgressLabel(
+          total > 1 ? `Scanning PDF page ${pageNum} of ${total}...` : "Extracting... (0%)"
+        );
+
+        const result = await Tesseract.recognize(pageDataUrls[i], "eng", {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          logger: (m: any) => {
+            if (m.status === "recognizing text") {
+              const pct = Math.floor(m.progress * 100);
+              setProgressLabel(
+                total > 1
+                  ? `Scanning PDF page ${pageNum} of ${total} (${pct}%)`
+                  : `Extracting... (${pct}%)`
+              );
+            }
+          },
+        });
+
+        const text = result.data.text.trim();
+        if (total > 1) {
+          pageTexts.push(`--- Page ${pageNum} ---\n${text || "[No text identified on this page.]"}`);
+        } else {
+          pageTexts.push(text || "[No text identified in PDF.]");
+        }
+      }
+
+      setExtractedText(pageTexts.join("\n\n"));
+    } catch (err) {
+      console.error(err);
+      setExtractedText("Error during PDF scan.");
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleSelectPdfPage = (pageNum: number) => {
+    if (pageNum < 1 || pageNum > pdfPages.length) return;
+    setActivePdfPage(pageNum);
+    setImageSrc(pdfPages[pageNum - 1]);
   };
 
   const handleCropExtract = () => {
@@ -127,7 +276,7 @@ export const OCRSection = () => {
             <button className="pb" style={mode === "direct" ? { background: 'var(--brand)', color: '#fff', borderColor: 'var(--brand)' } : {}} onClick={() => { setMode("direct"); resetState(); }}>① Direct Scan</button>
             <button className="pb" style={mode === "crop" ? { background: 'var(--brand)', color: '#fff', borderColor: 'var(--brand)' } : {}} onClick={() => { setMode("crop"); resetState(); }}>② Crop & Scan</button>
           </div>
-          
+
           {mode === "crop" && imageSrc && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               <button className="chip" onClick={zoomIn}>➕ Zoom In</button>
@@ -137,9 +286,52 @@ export const OCRSection = () => {
           )}
         </div>
 
+        {pdfPages.length > 1 && (
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '12px', padding: '8px 12px', borderRadius: '10px', background: 'var(--card)', border: '1px solid var(--line)' }}>
+            <span style={{ fontSize: '12px', color: 'var(--text)', fontWeight: 600 }}>
+              {pdfFileName ? `${pdfFileName} · ` : ""}Page {activePdfPage} of {pdfPages.length}
+            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <button
+                type="button"
+                className="chip"
+                disabled={activePdfPage <= 1 || isProcessing}
+                onClick={() => handleSelectPdfPage(activePdfPage - 1)}
+              >
+                ← Prev
+              </button>
+              <button
+                type="button"
+                className="chip"
+                disabled={activePdfPage >= pdfPages.length || isProcessing}
+                onClick={() => handleSelectPdfPage(activePdfPage + 1)}
+              >
+                Next →
+              </button>
+              {mode === "direct" && (
+                <button
+                  type="button"
+                  className="chip"
+                  disabled={isProcessing}
+                  onClick={() => executeOCR(pdfPages[activePdfPage - 1])}
+                >
+                  Scan Page {activePdfPage} Only
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {errorMsg && (
+          <div className="pte-alert pte-alert-error" role="alert" style={{ marginBottom: '12px' }}>
+            <div className="pte-alert-title">Unable to Read File</div>
+            <p>{errorMsg}</p>
+          </div>
+        )}
+
         <div style={{ flex: 1, minHeight: '260px', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--line)', borderRadius: '12px', background: 'var(--bg)', overflow: 'hidden' }}>
-          {!imageSrc && <div style={{ color: 'var(--muted)' }}>Awaiting Document Upload...</div>}
-          
+          {!imageSrc && <div style={{ color: 'var(--muted)' }}>Awaiting PDF or Image Upload (PDF, JPG, PNG)...</div>}
+
           {imageSrc && mode === "direct" && (
             <img src={imageSrc} alt="OCR Workspace" style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />
           )}
@@ -147,6 +339,7 @@ export const OCRSection = () => {
           {imageSrc && mode === "crop" && (
             <div style={{ width: '100%', height: '100%' }}>
               <Cropper
+                key={imageSrc}
                 src={imageSrc}
                 style={{ height: '100%', width: "100%" }}
                 initialAspectRatio={NaN}
@@ -163,14 +356,14 @@ export const OCRSection = () => {
 
           {isProcessing && (
             <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 10 }}>
-              <div style={{ width: '40px', height: '40px', border: '3px solid var(--line)', borderTopColor: 'var(--brand)', borderRadius: '50%', animation: 'spin 1s linear infinite', marginBottom: '16px' }}></div>
+              <div style={{ width: '40px', height: '40px', border: '3px solid var(--line)', borderTopColor: 'var(--brand)', borderRadius: '50%', animation: 'pte-spin 1s linear infinite', marginBottom: '16px' }}></div>
               <div style={{ color: '#fff', fontWeight: 600 }}>{progressLabel}</div>
             </div>
           )}
         </div>
-        
+
         <div className="hint" style={{ marginTop: '16px', textAlign: 'center' }}>
-          {mode === "direct" ? "💡 Full image direct scan mode active" : "💡 Draw a selection box · scroll to zoom"}
+          {mode === "direct" ? "💡 Supports PDF, JPG, PNG & screenshots · Full scan mode active" : "💡 Draw a selection box · scroll to zoom"}
         </div>
       </div>
 
@@ -181,21 +374,21 @@ export const OCRSection = () => {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', flex: 1 }}>
-          
+
           {mode === "direct" ? (
             <div>
-              <div className="lb">Upload (Full Scan)</div>
+              <div className="lb">Upload PDF, JPG, or PNG (Full Scan)</div>
               <div style={{ position: 'relative' }}>
-                <div className="pb" style={{ textAlign: 'center', cursor: 'pointer', borderStyle: 'dashed' }}>Upload Image File...</div>
-                <input type="file" accept="image/*" onChange={handleImageUpload} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }} />
+                <div className="pb" style={{ textAlign: 'center', cursor: 'pointer', borderStyle: 'dashed' }}>Upload PDF, JPG, PNG...</div>
+                <input type="file" accept="image/*,.pdf,application/pdf" onChange={handleFileUpload} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }} />
               </div>
             </div>
           ) : (
             <div>
-              <div className="lb">Upload (Crop Mode)</div>
+              <div className="lb">Upload PDF, JPG, or PNG (Crop Mode)</div>
               <div style={{ position: 'relative', marginBottom: '12px' }}>
-                <div className="pb" style={{ textAlign: 'center', cursor: 'pointer', borderStyle: 'dashed' }}>Upload for Crop Selection...</div>
-                <input type="file" accept="image/*" onChange={handleImageUpload} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }} />
+                <div className="pb" style={{ textAlign: 'center', cursor: 'pointer', borderStyle: 'dashed' }}>Upload PDF, JPG, PNG for Crop...</div>
+                <input type="file" accept="image/*,.pdf,application/pdf" onChange={handleFileUpload} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }} />
               </div>
               <button
                 className="dl"
@@ -207,7 +400,7 @@ export const OCRSection = () => {
               </button>
             </div>
           )}
-          
+
           <div style={{ height: '1px', background: 'var(--line)' }}></div>
 
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
@@ -217,7 +410,7 @@ export const OCRSection = () => {
                 {mode === "direct" ? "Direct Mode" : "Crop Mode"}
               </span>
             </div>
-            
+
             <textarea
               value={extractedText}
               readOnly
@@ -237,7 +430,7 @@ export const OCRSection = () => {
                 marginBottom: '16px'
               }}
             ></textarea>
-            
+
             <div className="two" style={{ gap: '12px' }}>
               <button
                 className="dl"
