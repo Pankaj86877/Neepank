@@ -1884,16 +1884,25 @@
 /* ==========================================================================
    J) NEW HOMEPAGE ARCHITECTURE SECTIONS (SEARCH BAND, POPULAR, SEO INFO, FAQ)
    ========================================================================== */
+.nk-landing .nk-cover-band {
+  background-color: var(--bg-light);
+  padding: calc(74px + env(safe-area-inset-top, 0px)) 0 14px 0;
+  scroll-margin-top: 72px;
+}
+
 .nk-landing .nk-search-band {
   background-color: var(--bg-light);
   color: var(--ink);
-  padding: calc(74px + env(safe-area-inset-top, 0px)) 0 18px 0;
+  padding: 6px 0 24px 0;
   scroll-margin-top: 72px;
 }
 
 @media (max-width: 767px) {
+  .nk-landing .nk-cover-band {
+    padding: calc(66px + env(safe-area-inset-top, 0px)) 0 10px 0;
+  }
   .nk-landing .nk-search-band {
-    padding: calc(68px + env(safe-area-inset-top, 0px)) 0 12px 0;
+    padding: 4px 0 18px 0;
   }
   .nk-landing .nk-popular-section {
     padding: 14px 0 36px 0;
@@ -2154,4 +2163,200 @@
 
 .nk-landing[data-theme="dark"] .nk-popular-card {
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(var(--tool-rgb), 0.16);
+}
+
+/* ==========================================================================
+   K) ANIMATED HERO COVER BANNER (.np-cover)
+   ========================================================================== */
+.nk-landing[data-theme="dark"] .nk-cover-band {
+  background-color: var(--bg-light);
+}
+
+.nk-landing .np-cover {
+  container-type: inline-size;
+  background: radial-gradient(ellipse at 84% 100%, #30347288, transparent 54%),
+    linear-gradient(110deg, #111221 30%, #121d34);
+  border: 1px solid #303348;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #ffffff;
+  font: 16px/1.5 "Inter", system-ui, sans-serif;
+  position: relative;
+  margin: 0 auto;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+}
+
+.nk-landing[data-theme="dark"] .np-cover {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.48);
+}
+
+.nk-landing .np-cover .np-inner {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  padding: 2% 4%;
+  gap: 12px;
+}
+
+.nk-landing .np-cover h1 {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(30px, 4.1cqw, 52px);
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.nk-landing .np-cover h1 span {
+  color: #04b0fc;
+  background: linear-gradient(
+    95deg,
+    #02f5fb 0%,
+    #04b0fc 32%,
+    #06c898 64%,
+    #fd8401 86%,
+    #fe680a 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nk-landing .np-cover p {
+  color: #cad2e6;
+  margin: 16px 0 0;
+  font-size: clamp(15px, 1.5cqw, 18px);
+  max-width: 46ch;
+}
+
+.nk-landing .np-cover a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #7792b3;
+  text-underline-offset: 4px;
+}
+
+.nk-landing .np-cover a:hover {
+  color: #78edff;
+}
+
+.nk-landing .np-demo {
+  position: relative;
+  background: radial-gradient(#9eb1ef30 1px, transparent 1.2px) center / 16px 16px;
+}
+
+.nk-landing .np-demo svg {
+  display: block;
+  width: 100%;
+  max-width: 410px;
+  margin: auto;
+  overflow: visible;
+  font: bold 22px "Inter", system-ui, sans-serif;
+}
+
+.nk-landing .np-demo .np-slide {
+  display: none;
+  font-size: 20px;
+}
+
+.nk-landing .np-demo .np-active {
+  display: block;
+  animation: np-enter 0.4s ease-out;
+}
+
+@keyframes np-enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+
+.nk-landing .np-demo .np-flow {
+  animation: np-flow 2s linear infinite;
+}
+
+@keyframes np-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.nk-landing .np-cover .np-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.nk-landing .np-cover button {
+  border: 1px solid #ffffff40;
+  background: #ffffff08;
+  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font: 18px system-ui, sans-serif;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.nk-landing .np-cover button:hover {
+  background: #ffffff28;
+}
+
+.nk-landing .np-controls a {
+  font: 600 clamp(13px, 1.45cqw, 16px) "Inter", system-ui, sans-serif;
+  text-align: center;
+  width: min(52%, 210px);
+  color: #88eee5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nk-landing .np-cover .np-paused .np-flow {
+  animation-play-state: paused;
+}
+
+@container (max-width: 720px) {
+  .nk-landing .np-cover .np-inner {
+    grid-template-columns: 100%;
+    padding: 25px 6% 14px;
+    gap: 10px;
+  }
+  .nk-landing .np-cover .np-demo {
+    width: min(100%, 370px);
+    margin: auto;
+  }
+  .nk-landing .np-cover p {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 720px) {
+  .nk-landing .np-cover .np-inner {
+    grid-template-columns: 100%;
+    padding: 22px 5% 14px;
+    gap: 10px;
+  }
+  .nk-landing .np-cover .np-demo {
+    width: min(100%, 370px);
+    margin: auto;
+  }
+  .nk-landing .np-cover p {
+    margin-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nk-landing .np-cover .np-demo svg * {
+    animation: none;
+  }
 }

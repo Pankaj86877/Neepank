@@ -14,6 +14,7 @@ import {
 } from "@/lib/toolsRegistry";
 import { trackEvent } from "@/lib/analytics";
 import { JsonLdScript, buildHomepageJsonLd } from "@/components/seo/StructuredData";
+import { NeepankCoverBanner } from "./NeepankCoverBanner";
 
 const TOOL_ICON_NODES: Record<string, React.ReactNode> = {
   pdfConverter: (
@@ -204,8 +205,6 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [mobileNavOpen, setMobileNavOpen] = useState<boolean>(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const heroMockupRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLDivElement>(null);
   const searchEventTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Support legacy query parameter deep links (?tool=..., ?view=toolbox, ?app=true)
@@ -327,26 +326,6 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
     const y = ((e.clientY - rect.top) / rect.height) * 100;
     e.currentTarget.style.setProperty("--mouse-x", `${x.toFixed(1)}%`);
     e.currentTarget.style.setProperty("--mouse-y", `${y.toFixed(1)}%`);
-  };
-
-  // Hero parallax tilt
-  const handleHeroMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!heroMockupRef.current || !heroRef.current) return;
-    const rect = heroRef.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    const normX = (e.clientX - centerX) / (rect.width / 2);
-    const normY = (e.clientY - centerY) / (rect.height / 2);
-
-    const rotY = (normX * 5.5).toFixed(2);
-    const rotX = (-normY * 4).toFixed(2);
-    heroMockupRef.current.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-  };
-
-  const handleHeroMouseLeave = () => {
-    if (heroMockupRef.current) {
-      heroMockupRef.current.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
-    }
   };
 
   const renderToolCard = (
@@ -573,7 +552,35 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
       </header>
 
       <main>
-        {/* 2) QUICK TOOL FINDER (IMMEDIATELY BELOW HEADER) */}
+        {/* 1) ANIMATED HERO COVER BANNER */}
+        <NeepankCoverBanner />
+
+        {/* 2) POPULAR TOOLS SECTION */}
+        <section
+          className="nk-popular-section"
+          id="popular-tools"
+          aria-labelledby="popular-tools-heading"
+        >
+          <div className="nk-container">
+            <div className="nk-section-header nk-popular-header">
+              <div>
+                <span className="nk-section-label">RECOMMENDED STARTING POINTS</span>
+                <h2 id="popular-tools-heading" className="nk-section-heading">
+                  Popular Tools
+                </h2>
+                <p className="nk-section-sub">
+                  Frequently used utilities for PDF to Excel, PDF to Word, Image to PDF, document image extraction, format conversion, OCR text extraction, exam photos, QR codes, and shape cropping.
+                </p>
+              </div>
+            </div>
+
+            <div className="nk-tools-grid nk-popular-grid">
+              {POPULAR_TOOLS.map((tool) => renderToolCard(tool, "popular_tools", true))}
+            </div>
+          </div>
+        </section>
+
+        {/* 3) QUICK TOOL FINDER (AFTER POPULAR TOOLS) */}
         <section className="nk-search-band" id="tool-search" aria-label="Quick Tool Finder">
           <div className="nk-container">
             <div className="nk-search-band-inner">
@@ -745,31 +752,6 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                 )}
               </div>
             )}
-          </div>
-        </section>
-
-        {/* 3) POPULAR TOOLS SECTION */}
-        <section
-          className="nk-popular-section"
-          id="popular-tools"
-          aria-labelledby="popular-tools-heading"
-        >
-          <div className="nk-container">
-            <div className="nk-section-header nk-popular-header">
-              <div>
-                <span className="nk-section-label">RECOMMENDED STARTING POINTS</span>
-                <h2 id="popular-tools-heading" className="nk-section-heading">
-                  Popular Tools
-                </h2>
-                <p className="nk-section-sub">
-                  Frequently used utilities for PDF to Excel, PDF to Word, Image to PDF, document image extraction, format conversion, OCR text extraction, exam photos, QR codes, and shape cropping.
-                </p>
-              </div>
-            </div>
-
-            <div className="nk-tools-grid nk-popular-grid">
-              {POPULAR_TOOLS.map((tool) => renderToolCard(tool, "popular_tools", true))}
-            </div>
           </div>
         </section>
 
@@ -966,151 +948,6 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                   <p className="nk-faq-answer">{faq.answer}</p>
                 </details>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Smooth transition from light FAQ section into dark cover section */}
-        <div className="nk-section-transition nk-section-transition-reverse" aria-hidden="true"></div>
-
-        {/* 7) EXISTING COVER SECTION (BOTTOM OF HOMEPAGE) */}
-        <section
-          className="nk-hero nk-hero-bottom"
-          ref={heroRef}
-          onMouseMove={handleHeroMouseMove}
-          onMouseLeave={handleHeroMouseLeave}
-          aria-labelledby="hero-heading"
-        >
-          <div className="nk-hero-glow-wave" aria-hidden="true">
-            <div className="nk-glow-orb-1"></div>
-            <div className="nk-glow-orb-2"></div>
-            <svg
-              className="nk-hero-wave-svg"
-              viewBox="0 0 1440 600"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M-100 480C220 360 480 580 820 410C1160 240 1340 380 1540 320"
-                stroke="url(#hero-wave-grad)"
-                strokeWidth="4"
-                strokeOpacity="0.6"
-              />
-              <path
-                d="M-100 520C280 410 540 600 880 440C1220 280 1380 400 1540 350"
-                stroke="url(#hero-wave-grad)"
-                strokeWidth="2"
-                strokeOpacity="0.35"
-              />
-              <defs>
-                <linearGradient id="hero-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#3B82F6" />
-                  <stop offset="50%" stopColor="#7C3AED" />
-                  <stop offset="100%" stopColor="#D946EF" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-
-          <div className="nk-container">
-            <div className="nk-hero-grid">
-              <div className="nk-hero-content">
-                <div className="nk-eyebrow">
-                  <span className="nk-eyebrow-dot" aria-hidden="true"></span>
-                  <span>Neepank Toolbox</span>
-                </div>
-                <h1 id="hero-heading" className="nk-hero-title">
-                  Your Everyday Digital Toolbox
-                </h1>
-                <p className="nk-hero-sub">
-                  Convert, create, edit, extract and share with free online tools — all in one place.
-                </p>
-
-                <div className="nk-hero-actions">
-                  <Link
-                    href="/neepank-toolbox"
-                    onClick={(e) => {
-                      trackEvent("explore_tools_click", { source_section: "hero" });
-                      if (onOpenTool) {
-                        e.preventDefault();
-                        onOpenTool();
-                      }
-                    }}
-                    className="nk-btn nk-btn-primary"
-                  >
-                    Explore All Tools <span className="nk-arrow-icon" aria-hidden="true">→</span>
-                  </Link>
-                  <a href="#popular-tools" className="nk-btn nk-btn-ghost">
-                    Popular Tools <span className="nk-arrow-down-icon" aria-hidden="true">↑</span>
-                  </a>
-                </div>
-
-                {/* Verified Benefits Row */}
-                <div className="nk-trust-row" aria-label="Key Highlights">
-                  <div className="nk-trust-item">
-                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path
-                        fillRule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    <span>Free online tools</span>
-                  </div>
-                  <span className="nk-trust-dot" aria-hidden="true">·</span>
-                  <div className="nk-trust-item">
-                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path
-                        fillRule="evenodd"
-                        d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    <span>Browser-based processing</span>
-                  </div>
-                  <span className="nk-trust-dot" aria-hidden="true">·</span>
-                  <div className="nk-trust-item">
-                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path
-                        fillRule="evenodd"
-                        d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    <span>No installation required</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right: Hero Visual Preview */}
-              <div className="nk-hero-visual-wrap">
-                <div className="nk-hero-floating-badge nk-badge-top-left" aria-hidden="true">
-                  <span className="nk-badge-pulse-dot"></span>
-                  <span>Runs in Your Browser</span>
-                </div>
-
-                <div className="nk-hero-floating-badge nk-badge-bottom-right" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" fill="currentColor" className="nk-badge-icon">
-                    <path
-                      fillRule="evenodd"
-                      d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.351-.166-2.001A11.954 11.954 0 0110 1.944zM13.707 8.707a1 1 0 00-1.414-1.414L9 10.586 7.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  <span>Accessible Across Devices</span>
-                </div>
-
-                <div className="nk-hero-mockup-container" ref={heroMockupRef}>
-                  <img
-                    src="/landing/assets/hero.webp"
-                    alt="Neepank Toolbox Interface Preview showing 16 browser tools"
-                    className="nk-hero-mockup-img"
-                    width="1024"
-                    height="576"
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </section>
