@@ -150,6 +150,13 @@ const TOOL_ICON_NODES: Record<string, React.ReactNode> = {
       <path d="M15 9v12" />
     </svg>
   ),
+  pdfToWord: (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5" />
+      <path d="M8.5 12.5l1.2 4.5 1.3-3 1.3 3 1.2-4.5" />
+    </svg>
+  ),
 };
 
 const HOMEPAGE_FAQS: ToolFaqItem[] = [
@@ -755,7 +762,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                   Popular Tools
                 </h2>
                 <p className="nk-section-sub">
-                  Frequently used utilities for PDF documents, PDF/PPT/Word image extraction, format conversion, OCR text extraction, exam photos, QR codes, and shape cropping.
+                  Frequently used utilities for PDF to Excel, PDF to Word, Image to PDF, document image extraction, format conversion, OCR text extraction, exam photos, QR codes, and shape cropping.
                 </p>
               </div>
             </div>
@@ -906,8 +913,9 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                   <h3>For Professionals &amp; Businesses</h3>
                   <p>
                     Convert PDF pages using <Link href="/pdf-to-jpg">PDF to JPG</Link> or{" "}
-                    <Link href="/pdf-to-png">PDF to PNG</Link>, convert tables with{" "}
-                    <Link href="/pdf-to-excel">PDF to Excel</Link>, extract embedded assets with{" "}
+                    <Link href="/pdf-to-png">PDF to PNG</Link>, convert files with{" "}
+                    <Link href="/pdf-to-excel">PDF to Excel</Link> and{" "}
+                    <Link href="/pdf-to-word">PDF to Word</Link>, extract embedded assets with{" "}
                     <Link href="/extract-images-from-ppt">Extract Images from PPT</Link> or{" "}
                     <Link href="/extract-images-from-word">Extract Images from Word</Link>, convert{" "}
                     <Link href="/heic-to-jpg">HEIC to JPG</Link>, create branded{" "}

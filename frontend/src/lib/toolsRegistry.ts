@@ -31,6 +31,8 @@ export const CATEGORY_FILTERS: ReadonlyArray<"All Tools" | ToolCategory> = [
 
 export const POPULAR_TOOL_IDS = [
   "pdf-converter",
+  "pdf-to-excel",
+  "pdf-to-word",
   "extractor",
   "format-converter",
   "ocr",
@@ -128,7 +130,7 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
       "Job applicants bundling certificates, IDs, and photographs for online forms",
       "Professionals sharing receipt scans, invoices, or presentation snapshots",
     ],
-    relatedToolIds: ["extractor", "format-converter", "photo-resizer", "pdf-to-excel"],
+    relatedToolIds: ["extractor", "format-converter", "photo-resizer", "pdf-to-excel", "pdf-to-word"],
     faqs: [
       {
         question: "Which image formats can I convert to PDF?",
@@ -356,7 +358,7 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
       "Digitizing printed notes, book pages, receipts, or physical documents",
       "Extracting specific paragraphs from dense screenshots using Crop Mode",
     ],
-    relatedToolIds: ["extractor", "pdf-converter", "format-converter", "pdf-to-excel"],
+    relatedToolIds: ["extractor", "pdf-converter", "format-converter", "pdf-to-excel", "pdf-to-word"],
     faqs: [
       {
         question: "Can I extract text from only part of a screenshot?",
@@ -1132,7 +1134,7 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
       "Students and researchers extracting published data tables from PDF reports for analysis",
       "Operations teams pulling structured lists and schedules out of multi-page PDF documents",
     ],
-    relatedToolIds: ["pdf-converter", "extractor", "ocr", "json-date"],
+    relatedToolIds: ["pdf-converter", "extractor", "ocr", "json-date", "pdf-to-word"],
     faqs: [
       {
         question: "Is my PDF uploaded to any server during conversion?",
@@ -1153,6 +1155,86 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
         question: "Can I convert only specific pages of a PDF?",
         answer:
           "Yes. After loading your PDF, switch Page Selection to Specific Pages, enter page numbers or ranges such as 1-3, 5, and click Apply.",
+      },
+    ],
+  },
+  {
+    priority: 18,
+    id: "pdf-to-word",
+    num: "18",
+    slug: "pdf-to-word",
+    finalName: "PDF to Word",
+    h1Title: "Free Online PDF to Word Converter",
+    shortDesc: "Convert PDF files into editable Word (.docx) documents",
+    landingDesc:
+      "Convert PDF pages into editable Word (.docx) files in your browser while preserving headings, paragraphs, lists, tables, and two-column reading order.",
+    icon: "pdfToWord",
+    color: "#3b82f6",
+    light: "#2563eb",
+    rgb: "59, 130, 246",
+    category: "PDF",
+    canonicalUrl: `${PRODUCTION_BASE_URL}/pdf-to-word`,
+    metaTitle: "PDF to Word Converter – Convert PDF to Editable Word Free | Neepank",
+    metaDescription:
+      "Convert PDF to editable Word (.docx) files free online in your browser. Preserves headings, lists, tables, and two-column reading order with zero file uploads.",
+    primaryKeyword: "PDF to Word Converter",
+    alternativeNames: [
+      "PDF to DOCX",
+      "Convert PDF to Editable Word",
+      "PDF to DOC",
+      "Free PDF to Word Converter",
+    ],
+    searchKeywords: [
+      "PDF to Word",
+      "PDF to DOCX",
+      "Convert PDF to Word",
+      "PDF to editable Word",
+      "PDF to Word free",
+      "PDF document converter",
+    ],
+    howToSteps: [
+      "Drop a PDF (.pdf) file or click Choose PDF File to open it locally. Processed in your browser — your PDF is not uploaded anywhere.",
+      "Review the reconstructed document preview (headings, paragraphs, bold/italic text, lists, tables, and two-column reading order).",
+      "Optionally switch Page Range to Select Pages (e.g. 1-3, 5) or toggle page breaks between PDF pages.",
+      "Click Download Word (.docx) to save the editable Word document directly to your device.",
+    ],
+    keyFeatures: [
+      "100% browser-based conversion — works offline once loaded and never uploads your PDF",
+      "Reconstructs headings, paragraphs, bold/italic styling, and bullet or numbered lists",
+      "Detects two-column layouts by X-coordinates so left and right columns stay in clean reading order",
+      "Converts detected structured PDF tables into editable Word (.docx) tables",
+      "Supports all-pages or custom page ranges plus explicit scanned-PDF OCR guidance",
+    ],
+    supportedFormats: {
+      input: ["PDF (.pdf) with selectable text layer"],
+      output: ["Word Document (.docx)"],
+    },
+    useCases: [
+      "Students and researchers editing text, notes, and references from digital PDF papers",
+      "Professionals updating contracts, proposals, reports, and resumes into Word (.docx)",
+      "Businesses converting two-column articles and PDF data tables for Word or Google Docs editing",
+    ],
+    relatedToolIds: ["pdf-to-excel", "pdf-converter", "ocr"],
+    faqs: [
+      {
+        question: "Is PDF to Word Converter free to use?",
+        answer:
+          "Yes. PDF to Word runs completely free in your browser with no account, watermark, or daily conversion limits.",
+      },
+      {
+        question: "Is my PDF file uploaded to any server?",
+        answer:
+          "No. Everything runs 100% locally in your web browser using PDF.js and docx. Your PDF never leaves your device, and conversion keeps working even if your internet disconnects after the page loads.",
+      },
+      {
+        question: "What happens if I upload a scanned or image-only PDF?",
+        answer:
+          "If a PDF has no selectable text layer, the tool detects that immediately, blocks empty exports, and directs you to Neepank's Image to Text (OCR) tool (/image-to-text-ocr) first.",
+      },
+      {
+        question: "What are the formatting limits of PDF to Word conversion?",
+        answer:
+          "Complex magazine layouts, exact custom fonts, and images-in-place may not reproduce perfectly; the output is editable text with structure (headings, paragraphs, lists, two-column order, and detected tables), not a pixel-perfect visual replica.",
       },
     ],
   },
