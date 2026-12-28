@@ -1,0 +1,11 @@
+# OS metadata
+.DS_Store
+**/.DS_Store
+
+# Large AI model hosted externally on Vercel Blob (preserve local copy, exclude from Git)
+*.onnx
+frontend/public/audio-assets/model.onnx
+
+# Standalone upstream reference folders (already integrated into frontend/)
+Neepank-Audio-Toolbox-NextJS/
+Neepank-Exam-Prep/

@@ -1,0 +1,756 @@
+// Standalone PCM processing engine; no network access.
+export const clamp = (x: number, a: number, b: number) =>
+  Math.max(a, Math.min(b, x));
+export const db = (x: number) => 20 * Math.log10(Math.max(1e-12, x));
+export const amp = (x: number) => 10 ** (x / 20);
+export const bands = [
+  31.25, 62.5, 125, 250, 500, 1000, 2000, 4000, 8000, 16000,
+];
+export const defaults = {
+  noise: 85,
+  engine: "spectral",
+  hp: 80,
+  hum: 0,
+  harmonics: true,
+  humStrength: 90,
+  declick: true,
+  sensitivity: 40,
+  largeClick: false,
+  deess: true,
+  dsFreq: 6500,
+  dsThreshold: -28,
+  dsAmount: 6,
+  dsAttack: 3,
+  dsRelease: 70,
+  leveler: true,
+  compress: true,
+  threshold: -20,
+  ratio: 3,
+  attack: 10,
+  release: 120,
+  knee: 6,
+  makeup: 0,
+  range: 70,
+  wet: 100,
+  soft: false,
+  autoRelease: false,
+  limitThreshold: 0,
+  limitRelease: 80,
+  arc: false,
+  warmth: 0,
+  clarity: 0,
+  air: 0,
+  eqOn: true,
+  eq: Array<number>(10).fill(0),
+  sat: false,
+  drive: 3,
+  mix: 20,
+  target: -16,
+  normalize: true,
+  ceiling: -1,
+  limiter: true,
+  smoothing: 65,
+  temporal: 70,
+  profile: null as [number, number] | null,
+  edits: [] as { a: number; b: number; kind: string }[],
+  effects: [] as {
+    a: number;
+    b: number;
+    mix: number;
+    kind: string;
+    time: number;
+    tone: number;
+    repeats: number;
+    feedback: number;
+  }[],
+};
+export const presets = {
+  Natural: [0, 0, 0],
+  Flat: [0, 0, 0],
+  "Warm Voice": [3, -1, -1],
+  "Deep Voice": [5, -1, -2],
+  "Clear Voice": [-2, 4, 1],
+  "Bright / YouTube": [-1, 3, 4],
+  Podcast: [2, 2, 1],
+  Radio: [-2, 4, -2],
+  Telephone: [-6, 5, -6],
+  "Remove Boom": [-6, 2, 0],
+  "Vocal Presence": [0, 5, 2],
+  Voiceover: [2, 3, 1],
+};
+export function fft(r: Float64Array, i: Float64Array, inverse = false) {
+  const n = r.length;
+  for (let j = 1, k = 0; j < n; j++) {
+    let b = n >> 1;
+    while (k & b) {
+      k ^= b;
+      b >>= 1;
+    }
+    k ^= b;
+    if (j < k) {
+      [r[j], r[k]] = [r[k], r[j]];
+      [i[j], i[k]] = [i[k], i[j]];
+    }
+  }
+  for (let l = 2; l <= n; l *= 2) {
+    const a = ((inverse ? 2 : -2) * Math.PI) / l,
+      cr = Math.cos(a),
+      ci = Math.sin(a);
+    for (let s = 0; s < n; s += l) {
+      let wr = 1,
+        wi = 0;
+      for (let j = 0; j < l / 2; j++) {
+        let u = s + j,
+          v = u + l / 2,
+          tr = r[v] * wr - i[v] * wi,
+          ti = r[v] * wi + i[v] * wr;
+        r[v] = r[u] - tr;
+        i[v] = i[u] - ti;
+        r[u] += tr;
+        i[u] += ti;
+        let t = wr * cr - wi * ci;
+        wi = wr * ci + wi * cr;
+        wr = t;
+      }
+    }
+  }
+  if (inverse)
+    for (let j = 0; j < n; j++) {
+      r[j] /= n;
+      i[j] /= n;
+    }
+}
+export function coeff(
+  type: string,
+  f: number,
+  sr: number,
+  gain = 0,
+  q = 0.707,
+) {
+  f = clamp(f, 10, sr * 0.48);
+  const w = (2 * Math.PI * f) / sr,
+    c = Math.cos(w),
+    s = Math.sin(w),
+    a = s / (2 * q),
+    A = 10 ** (gain / 40);
+  let b0, b1, b2, a0, a1, a2;
+  if (type === "hp") {
+    b0 = (1 + c) / 2;
+    b1 = -(1 + c);
+    b2 = b0;
+    a0 = 1 + a;
+    a1 = -2 * c;
+    a2 = 1 - a;
+  } else if (type === "lp") {
+    b0 = (1 - c) / 2;
+    b1 = 1 - c;
+    b2 = b0;
+    a0 = 1 + a;
+    a1 = -2 * c;
+    a2 = 1 - a;
+  } else if (type === "notch") {
+    b0 = 1;
+    b1 = -2 * c;
+    b2 = 1;
+    a0 = 1 + a;
+    a1 = -2 * c;
+    a2 = 1 - a;
+  } else if (type === "shelf") {
+    let t = 2 * Math.sqrt(A) * a;
+    b0 = A * (A + 1 + (A - 1) * c + t);
+    b1 = -2 * A * (A - 1 + (A + 1) * c);
+    b2 = A * (A + 1 + (A - 1) * c - t);
+    a0 = A + 1 - (A - 1) * c + t;
+    a1 = 2 * (A - 1 - (A + 1) * c);
+    a2 = A + 1 - (A - 1) * c - t;
+  } else {
+    b0 = 1 + a * A;
+    b1 = -2 * c;
+    b2 = 1 - a * A;
+    a0 = 1 + a / A;
+    a1 = -2 * c;
+    a2 = 1 - a / A;
+  }
+  return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
+}
+export function filter(x: Float32Array, c: number[], state = { z1: 0, z2: 0 }) {
+  const [b0, b1, b2, a1, a2] = c;
+  let { z1, z2 } = state;
+  for (let j = 0; j < x.length; j++) {
+    let v = x[j],
+      y = b0 * v + z1;
+    z1 = b1 * v - a1 * y + z2;
+    z2 = b2 * v - a2 * y;
+    x[j] = y;
+  }
+  state.z1 = z1;
+  state.z2 = z2;
+  return x;
+}
+export function resample(x: Float32Array, from: number, to: number) {
+  if (from === to) return x.slice();
+  let a = from,
+    b = to;
+  while (b) [a, b] = [b, a % b];
+  const phases = to / a,
+    step = from / a,
+    cut = Math.min(1, to / from);
+  const table = new Map<number, Float64Array>(),
+    y = new Float32Array(Math.round((x.length * to) / from));
+  for (let j = 0; j < y.length; j++) {
+    const k = Math.floor((j * step) / phases),
+      r = (j * step) % phases;
+    let taps = table.get(r);
+    if (!taps) {
+      taps = new Float64Array(25);
+      for (let l = -12; l <= 12; l++) {
+        let d = r / phases - l,
+          z = Math.PI * d * cut;
+        if (Math.abs(d) <= 12)
+          taps[l + 12] =
+            (z ? Math.sin(z) / z : 1) *
+            (0.5 + 0.5 * Math.cos((Math.PI * d) / 12)) *
+            cut;
+      }
+      table.set(r, taps);
+    }
+    let v = 0,
+      w = 0;
+    for (let i = Math.max(-12, -k); i <= Math.min(12, x.length - 1 - k); i++) {
+      v += x[k + i] * taps[i + 12];
+      w += taps[i + 12];
+    }
+    y[j] = w ? v / w : 0;
+  }
+  return y;
+}
+export const N = 1024,
+  H = 256,
+  win = Float64Array.from({ length: N }, (_, j) =>
+    Math.sqrt(0.5 - 0.5 * Math.cos((2 * Math.PI * j) / N)),
+  );
+export function spectrum(
+  x: Float32Array,
+  start: number,
+  r: Float64Array,
+  i: Float64Array,
+) {
+  for (let j = 0; j < N; j++) {
+    r[j] = (x[start + j] || 0) * win[j];
+    i[j] = 0;
+  }
+  fft(r, i);
+}
+export function suppressFrame(
+  s: typeof defaults,
+  r: Float64Array,
+  i: Float64Array,
+  p: Float64Array,
+  old: Float64Array,
+  g: Float64Array,
+) {
+  let a = s.noise / 100,
+    t = s.temporal / 100,
+    fs = s.smoothing / 100;
+  for (let b = 0; b < p.length; b++) {
+    let power = r[b] ** 2 + i[b] ** 2;
+    g[b] = Math.max(
+      0.035,
+      Math.sqrt(Math.max(0, 1 - (1.7 * p[b]) / (power + 1e-12))),
+    );
+  }
+  for (let b = 0; b < p.length; b++) {
+    let v =
+      g[b] * (1 - fs) +
+      (g[Math.max(0, b - 1)] + g[Math.min(p.length - 1, b + 1)]) * 0.5 * fs;
+    old[b] = old[b] * t + v * (1 - t);
+    let gain = 1 - a + a * old[b];
+    r[b] *= gain;
+    i[b] *= gain;
+    if (b && b < N / 2) {
+      r[N - b] *= gain;
+      i[N - b] *= gain;
+    }
+  }
+  fft(r, i, true);
+}
+export function spectral(
+  x: Float32Array,
+  s: typeof defaults,
+  sr: number,
+  progress: (fraction: number) => void = () => {},
+) {
+  if (!s.noise) return x;
+  let r = new Float64Array(N),
+    i = new Float64Array(N),
+    p = new Float64Array(N / 2 + 1),
+    out = new Float32Array(x.length),
+    weights = new Float32Array(x.length),
+    frames = [];
+  let start = s.profile ? Math.floor(s.profile[0] * sr) : 0,
+    end = s.profile
+      ? Math.min(x.length, Math.ceil(s.profile[1] * sr))
+      : x.length;
+  let step = Math.max(H, Math.floor((end - start) / 240 / H) * H);
+  for (let k = start; k < end; k += step) {
+    let e = 0;
+    for (let j = 0; j < N && k + j < end; j++) e += x[k + j] ** 2;
+    frames.push([e, k]);
+  }
+  if (!frames.length) return x;
+  frames.sort((a, b) => a[0] - b[0]);
+  let chosen = s.profile
+    ? frames
+    : frames.slice(0, Math.max(1, Math.ceil(frames.length * 0.15)));
+  for (const [, k] of chosen) {
+    spectrum(x, k, r, i);
+    for (let b = 0; b < p.length; b++)
+      p[b] += (r[b] ** 2 + i[b] ** 2) / chosen.length;
+  }
+  let old = new Float64Array(p.length).fill(1),
+    g = new Float64Array(p.length);
+  for (let k = -N + H; k < x.length; k += H) {
+    spectrum(x, k, r, i);
+    suppressFrame(s, r, i, p, old, g);
+    for (let j = 0; j < N; j++) {
+      let n = k + j;
+      if (n >= 0 && n < x.length) {
+        out[n] += r[j] * win[j];
+        weights[n] += win[j] ** 2;
+      }
+    }
+    if (k % (H * 128) === 0) progress(clamp(k / x.length, 0, 1));
+  }
+  for (let j = 0; j < x.length; j++) out[j] /= weights[j] || 1;
+  return out;
+}
+export function declick(x: Float32Array, s: typeof defaults, sr: number) {
+  let hits: number[] = [];
+  if (!s.declick) return hits;
+  const factor = 12 - (8 * s.sensitivity) / 100;
+  for (let j = 12; j < x.length - 12; j++) {
+    let base = 0;
+    for (let k = 3; k < 11; k++)
+      base +=
+        Math.abs(x[j - k] - x[j - k - 1]) + Math.abs(x[j + k] - x[j + k + 1]);
+    base = base / 16 + 0.002;
+    let a = x[j] - x[j - 1],
+      b = x[j] - x[j + 1];
+    if (
+      a * b > 0 &&
+      Math.min(Math.abs(a), Math.abs(b)) > factor * base &&
+      Math.abs(x[j - 1] - x[j + 1]) < Math.abs(a) * 0.5
+    ) {
+      let n = s.largeClick ? Math.min(3, Math.floor(sr * 0.0001)) : 1;
+      for (let k = 0; k < n; k++)
+        x[j + k] = x[j - 1] + ((x[j + n] - x[j - 1]) * (k + 1)) / (n + 1);
+      hits.push(j / sr);
+      j += n;
+    }
+  }
+  return hits;
+}
+function edit(x: Float32Array, e: (typeof defaults.edits)[number], sr: number) {
+  let a = clamp(Math.round(e.a * sr), 0, x.length),
+    b = clamp(Math.round(e.b * sr), a, x.length),
+    f = Math.min(Math.floor(sr * 0.008), Math.floor((b - a) / 2));
+  for (let j = a; j < b; j++) {
+    let w = f ? Math.min(1, (j - a) / f, (b - 1 - j) / f) : 1;
+    let v =
+      e.kind === "repair" && b - a < sr * 0.025
+        ? (x[a - 1] || 0) +
+          (((x[b] || 0) - (x[a - 1] || 0)) * (j - a + 1)) / (b - a + 1)
+        : x[j] * amp(-36);
+    x[j] = x[j] * (1 - w) + v * w;
+  }
+}
+export function dynamics(
+  x: Float32Array,
+  s: typeof defaults,
+  sr: number,
+  meter: { clipped: boolean },
+  state = { env: 0, g: 1, level: 1 },
+) {
+  let { env, g, level } = state;
+  let maxGR = 0;
+  let at = Math.exp(-1 / ((sr * s.attack) / 1000)),
+    re = Math.exp(-1 / ((sr * s.release) / 1000)),
+    la = Math.exp(-1 / (sr * 0.25));
+  for (let j = 0; j < x.length; j++) {
+    let v = Math.abs(x[j]);
+    if (s.compress && s.autoRelease)
+      re = Math.exp(-1 / (sr * (0.08 + 0.7 * (1 - g))));
+    env = (v > env ? at : re) * env + (1 - (v > env ? at : re)) * v;
+    if (s.leveler) {
+      let target = env > 0.003 ? clamp(0.1 / Math.max(env, 0.005), 0.4, 3) : 1;
+      level = la * level + (1 - la) * target;
+      x[j] *= level;
+    }
+    if (s.compress) {
+      let over = db(env * level) - s.threshold,
+        k = s.knee,
+        red =
+          over <= -k / 2
+            ? 0
+            : over >= k / 2
+              ? over * (1 - 1 / s.ratio)
+              : ((over + k / 2) ** 2 / (2 * k)) * (1 - 1 / s.ratio);
+      let want = amp(-Math.min(red, s.range));
+      let smooth = want < g ? at : re;
+      g = smooth * g + (1 - smooth) * want;
+      let wet = x[j] * g * amp(s.makeup);
+      if (s.soft && Math.abs(wet) > 0.8) {
+        meter.clipped = true;
+        wet =
+          Math.sign(wet) * (0.8 + 0.2 * Math.tanh((Math.abs(wet) - 0.8) * 5));
+      }
+      x[j] += (wet - x[j]) * (s.wet / 100);
+      maxGR = Math.max(maxGR, -db(g));
+    }
+  }
+  state.env = env;
+  state.g = s.compress ? g : 1;
+  state.level = s.leveler ? level : 1;
+  return maxGR;
+}
+export function deess(
+  x: Float32Array,
+  s: typeof defaults,
+  sr: number,
+  state = { g: 1, e: 0, z1: 0, z2: 0 },
+  scratch?: Float32Array,
+  high = coeff("hp", s.dsFreq * 0.75, sr),
+) {
+  if (!s.deess) return 0;
+  scratch ??= new Float32Array(x.length);
+  scratch.set(x);
+  let h = filter(scratch, high, state),
+    g = state.g,
+    e = state.e,
+    m = 0,
+    at = Math.exp(-1 / ((sr * s.dsAttack) / 1000)),
+    re = Math.exp(-1 / ((sr * s.dsRelease) / 1000));
+  for (let j = 0; j < x.length; j++) {
+    let v = Math.abs(h[j]),
+      a = v > e ? at : re;
+    e = a * e + (1 - a) * v;
+    let want = amp(-clamp(db(e) - s.dsThreshold, 0, s.dsAmount)),
+      k = want < g ? at : re;
+    g = k * g + (1 - k) * want;
+    x[j] -= h[j] * (1 - g);
+    m = Math.max(m, -db(g));
+  }
+  state.g = g;
+  state.e = e;
+  return m;
+}
+export function eqCoeffs(s: typeof defaults, sr: number) {
+  let c: number[][] = [];
+  if (!s.eqOn) return c;
+  for (let j = 0; j < bands.length; j++)
+    if (bands[j] < sr * 0.48 && s.eq[j])
+      c.push(coeff("peak", bands[j], sr, s.eq[j], 1.4));
+  for (const [f, g] of [
+    [180, s.warmth],
+    [3000, s.clarity],
+    [11000, s.air],
+  ])
+    if (g) c.push(coeff(f === 11000 ? "shelf" : "peak", f, sr, g, 0.7));
+  return c;
+}
+function effects(x: Float32Array, s: typeof defaults, sr: number) {
+  for (const e of s.effects) {
+    let a = Math.floor(e.a * sr),
+      b = Math.min(x.length, Math.ceil(e.b * sr));
+    if (b <= a) continue;
+    let source = x.slice(a, b),
+      wet = e.mix / 100;
+    if (e.kind === "echo") {
+      let delay = Math.max(1, Math.round((e.time * sr) / 1000)),
+        tone = filter(source.slice(), coeff("lp", e.tone, sr));
+      for (let k = 1; k <= e.repeats; k++) {
+        let g = wet * (e.feedback / 100) ** (k - 1);
+        for (let j = 0; j < tone.length && a + j + k * delay < x.length; j++)
+          x[a + j + k * delay] += tone[j] * g;
+      }
+    } else {
+      let n = Math.round((e.time * sr) / 1000),
+        start = Math.max(0, a - n),
+        tone = filter(source.slice().reverse(), coeff("lp", e.tone, sr));
+      for (let j = start; j < a; j++) {
+        let u = (j - start) / Math.max(1, a - start),
+          p = Math.floor(u * (tone.length - 1));
+        x[j] += tone[p] * wet * u * u;
+      }
+    }
+  }
+}
+// BS.1770-style K-weighted gated integrated loudness. Coefficients are fixed at 48 kHz.
+export function loudness(ch: Float32Array[], sr: number) {
+  let xs = ch.map((x) => {
+    let y = sr === 48000 ? x.slice() : resample(x, sr, 48000);
+    filter(
+      y,
+      [
+        1.53512485958697, -2.69169618940638, 1.19839281085285,
+        -1.69065929318241, 0.73248077421585,
+      ],
+    );
+    filter(y, [1, -2, 1, -1.99004745483398, 0.99007225036621]);
+    return y;
+  });
+  let n = xs[0].length,
+    block = 19200,
+    hop = 4800,
+    es = [],
+    sum = 0,
+    ring = new Float64Array(block);
+  for (let j = 0; j < n; j++) {
+    let v = 0;
+    for (let c = 0; c < xs.length; c++) v += xs[c][j] ** 2;
+    sum += v - ring[j % block];
+    ring[j % block] = v;
+    if (j >= block - 1 && (j - block + 1) % hop === 0) es.push(sum / block);
+  }
+  if (n < block && n) es.push(sum / block);
+  let gate = es.filter((v) => v > 10 ** ((-70 + 0.691) / 10));
+  if (!gate.length) return -Infinity;
+  let mean = gate.reduce((a, b) => a + b, 0) / gate.length;
+  gate = gate.filter((v) => v >= mean * 0.1);
+  return (
+    -0.691 + 10 * Math.log10(gate.reduce((a, b) => a + b, 0) / gate.length)
+  );
+}
+// Four-phase windowed sinc interpolation estimate (not a certified true-peak meter).
+export function peaks(ch: Float32Array[]) {
+  let peak = 0,
+    tp = 0,
+    ss = 0,
+    n = 0;
+  for (const x of ch) {
+    for (let j = 0; j < x.length; j++) {
+      let v = Math.abs(x[j]);
+      peak = Math.max(peak, v);
+      ss += v * v;
+      n++;
+      if (v < peak * 0.35 && Math.abs(x[j + 1] || 0) < peak * 0.35) continue;
+      for (let f = 1; f < 4; f++) {
+        let p = f / 4,
+          y = 0,
+          w = 0;
+        for (let k = -3; k <= 4; k++) {
+          let d = p - k,
+            co =
+              (Math.sin(Math.PI * d) / (Math.PI * d)) *
+              (0.5 + 0.5 * Math.cos((Math.PI * d) / 4));
+          y += (x[j + k] || 0) * co;
+          w += co;
+        }
+        tp = Math.max(tp, Math.abs(y / (w || 1)));
+      }
+    }
+  }
+  return {
+    peak: db(peak),
+    truePeak: db(Math.max(tp, peak)),
+    rms: db(Math.sqrt(ss / Math.max(n, 1))),
+  };
+}
+export function metrics(ch: Float32Array[], sr: number) {
+  return { ...peaks(ch), lufs: loudness(ch, sr) };
+}
+export function limit(
+  ch: Float32Array[],
+  sr: number,
+  ceil: number,
+  ms = 80,
+  arc = false,
+) {
+  let n = ch[0].length,
+    look = Math.max(1, Math.floor(sr * 0.005)),
+    cap = amp(ceil - 0.4),
+    p = new Float32Array(n),
+    q = new Int32Array(n),
+    head = 0,
+    tail = 0,
+    g = 1,
+    min = 1,
+    release = Math.exp(-1000 / (sr * ms));
+  for (let j = 0; j < n; j++)
+    for (const x of ch) p[j] = Math.max(p[j], Math.abs(x[j]));
+  for (let j = 0, k = 0; j < n; j++) {
+    while (k < n && k <= j + look) {
+      while (tail > head && p[q[tail - 1]] <= p[k]) tail--;
+      q[tail++] = k++;
+    }
+    while (tail > head && q[head] < j) head++;
+    let want = Math.min(1, cap / (p[q[head]] || 1e-12));
+    if (arc) release = Math.exp(-1000 / (sr * ms * (0.5 + 4 * (1 - g))));
+    g = want < g ? want : release * g + (1 - release) * want;
+    min = Math.min(min, g);
+    for (const x of ch) x[j] *= g;
+  }
+  let t = peaks(ch).truePeak,
+    correction = t > ceil ? amp(ceil - t - 0.05) : 1;
+  if (correction < 1)
+    for (const x of ch) for (let j = 0; j < n; j++) x[j] *= correction;
+  return -db(min * correction);
+}
+export async function processPCM(
+  input: Float32Array[],
+  sr: number,
+  s: typeof defaults,
+  progress: (fraction: number) => void = () => {},
+  neural:
+    | ((
+        x: Float32Array,
+        sr: number,
+        amount: number,
+        p: (v: number) => void,
+      ) => Promise<Float32Array>)
+    | null = null,
+) {
+  const meter = { clipped: false };
+  let markers = [],
+    gr = 0,
+    ds = 0;
+  let ch = [];
+  for (let c = 0; c < input.length; c++) {
+    let x: Float32Array = input[c].slice();
+    if (s.hp) filter(x, coeff("hp", s.hp, sr));
+    if (s.hum) {
+      let h = x.slice();
+      for (let j = 1; j <= (s.harmonics ? 5 : 1); j++)
+        filter(h, coeff("notch", s.hum * j, sr, 0, 25));
+      for (let j = 0; j < x.length; j++)
+        x[j] += ((h[j] - x[j]) * s.humStrength) / 100;
+    }
+    if (s.noise) {
+      if (s.engine === "rnnoise") {
+        if (!neural)
+          throw Error(
+            "RNNoise is not installed. Choose spectral mode or install optional model assets.",
+          );
+        x = await neural(x, sr, s.noise / 100, (p) =>
+          progress(((c + p) * 65) / input.length),
+        );
+      } else
+        x = spectral(x, s, sr, (p) => progress(((c + p) * 65) / input.length));
+    }
+    markers.push(...declick(x, s, sr));
+    for (const e of s.edits) edit(x, e, sr);
+    for (const co of eqCoeffs(s, sr)) filter(x, co);
+    ds = Math.max(ds, deess(x, s, sr));
+    gr = Math.max(gr, dynamics(x, s, sr, meter));
+    if (s.sat) {
+      let d = amp(s.drive),
+        mix = s.mix / 100;
+      for (let j = 0; j < x.length; j++)
+        x[j] = x[j] * (1 - mix) + (Math.tanh(x[j] * d) / d) * mix;
+    }
+    effects(x, s, sr);
+    ch.push(x);
+  }
+  progress(70);
+  let l = loudness(ch, sr),
+    gain = s.normalize && Number.isFinite(l) ? clamp(s.target - l, -30, 30) : 0;
+  for (const x of ch) for (let j = 0; j < x.length; j++) x[j] *= amp(gain);
+  function channelPeak(x: Float32Array) {
+    let peak = 0;
+    for (let j = 0; j < x.length; j++) peak = Math.max(peak, Math.abs(x[j]));
+    return db(peak);
+  }
+  const inputPeaks = ch.map(channelPeak);
+  if (s.limiter && s.limitThreshold < 0) {
+    const drive = amp(-s.limitThreshold);
+    for (const x of ch) for (let j = 0; j < x.length; j++) x[j] *= drive;
+  }
+  let lr = s.limiter ? limit(ch, sr, s.ceiling, s.limitRelease, s.arc) : 0;
+  progress(90);
+  let stats = metrics(ch, sr);
+  progress(100);
+  return {
+    ch,
+    markers,
+    stats: {
+      ...stats,
+      gain,
+      gr,
+      ds,
+      lr,
+      ...meter,
+      inputPeaks,
+      outputPeaks: ch.map(channelPeak),
+    },
+  };
+}
+export function wav(
+  ch: Float32Array[],
+  sr: number,
+  bits = 24,
+  dither = 1,
+  shaping = 0,
+) {
+  const errors = ch.map(() => 0);
+  let n = ch[0].length,
+    bytes = bits / 8,
+    align = bytes * ch.length,
+    buf = new ArrayBuffer(44 + n * align),
+    v = new DataView(buf);
+  let str = (o: number, s: string) => {
+    for (let j = 0; j < s.length; j++) v.setUint8(o + j, s.charCodeAt(j));
+  };
+  str(0, "RIFF");
+  v.setUint32(4, buf.byteLength - 8, true);
+  str(8, "WAVE");
+  str(12, "fmt ");
+  v.setUint32(16, 16, true);
+  v.setUint16(20, bits === 32 ? 3 : 1, true);
+  v.setUint16(22, ch.length, true);
+  v.setUint32(24, sr, true);
+  v.setUint32(28, sr * align, true);
+  v.setUint16(32, align, true);
+  v.setUint16(34, bits, true);
+  str(36, "data");
+  v.setUint32(40, n * align, true);
+  let o = 44;
+  for (let j = 0; j < n; j++)
+    for (let c = 0; c < ch.length; c++) {
+      let a = ch[c][j];
+      if (bits === 32) v.setFloat32(o, a, true);
+      else {
+        let max = 2 ** (bits - 1),
+          scaled = a * max - errors[c] * shaping,
+          noise =
+            dither === 1
+              ? Math.random() - Math.random()
+              : dither === 2
+                ? Math.random() - 0.5
+                : 0,
+          k = clamp(Math.round(scaled + noise), -max, max - 1);
+        errors[c] = clamp(k - scaled, -1.5, 1.5);
+        if (bits === 16) v.setInt16(o, k, true);
+        else {
+          v.setUint8(o, k & 255);
+          v.setUint8(o + 1, (k >> 8) & 255);
+          v.setUint8(o + 2, (k >> 16) & 255);
+        }
+      }
+      o += bytes;
+    }
+  return buf;
+}
+export function spectrogram(x: Float32Array, cols = 500, rows = 96) {
+  let out = new Uint8Array(cols * rows),
+    r = new Float64Array(N),
+    i = new Float64Array(N);
+  for (let c = 0; c < cols; c++) {
+    spectrum(x, Math.floor((c * x.length) / cols) - N / 2, r, i);
+    for (let y = 0; y < rows; y++) {
+      let b = Math.max(1, Math.floor((N / 2) ** (y / (rows - 1)))),
+        v = db(Math.hypot(r[b], i[b]) / N);
+      out[(rows - 1 - y) * cols + c] = clamp(((v + 95) * 255) / 90, 0, 255);
+    }
+  }
+  return out;
+}

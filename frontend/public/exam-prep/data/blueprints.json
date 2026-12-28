@@ -1,0 +1,292 @@
+{
+  "IBPS PO": {
+    "durationMinutes": 60,
+    "marking": {
+      "correct": 1,
+      "wrong": 0.25,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "English",
+        "count": 30
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "count": 35
+      },
+      {
+        "subject": "Reasoning",
+        "count": 35
+      }
+    ]
+  },
+  "IBPS CLERK": {
+    "durationMinutes": 60,
+    "marking": {
+      "correct": 1,
+      "wrong": 0.25,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "English",
+        "count": 30
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "count": 35
+      },
+      {
+        "subject": "Reasoning",
+        "count": 35
+      }
+    ]
+  },
+  "SBI PO": {
+    "durationMinutes": 60,
+    "marking": {
+      "correct": 1,
+      "wrong": 0.25,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "English",
+        "count": 30
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "count": 35
+      },
+      {
+        "subject": "Reasoning",
+        "count": 35
+      }
+    ]
+  },
+  "SBI CLERK": {
+    "durationMinutes": 60,
+    "marking": {
+      "correct": 1,
+      "wrong": 0.25,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "English",
+        "count": 30
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "count": 35
+      },
+      {
+        "subject": "Reasoning",
+        "count": 35
+      }
+    ]
+  },
+  "IBPS RRB PO": {
+    "durationMinutes": 45,
+    "marking": {
+      "correct": 1,
+      "wrong": 0.25,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "Reasoning",
+        "count": 40
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "count": 40
+      }
+    ]
+  },
+  "IBPS RRB CLERK": {
+    "durationMinutes": 45,
+    "marking": {
+      "correct": 1,
+      "wrong": 0.25,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "Reasoning",
+        "count": 40
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "count": 40
+      }
+    ]
+  },
+  "IBPS SO": {
+    "durationMinutes": 120,
+    "marking": {
+      "correct": 1,
+      "wrong": 0.25,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "English",
+        "count": 50
+      },
+      {
+        "subject": "Reasoning",
+        "count": 50
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "count": 50
+      }
+    ]
+  },
+  "SSC CGL": {
+    "durationMinutes": 60,
+    "marking": {
+      "correct": 2,
+      "wrong": 0.5,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "Reasoning",
+        "count": 25
+      },
+      {
+        "subject": "General awareness",
+        "count": 25
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "count": 25
+      },
+      {
+        "subject": "English",
+        "count": 25
+      }
+    ]
+  },
+  "SSC CHSL": {
+    "durationMinutes": 60,
+    "marking": {
+      "correct": 2,
+      "wrong": 0.5,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "Reasoning",
+        "count": 25
+      },
+      {
+        "subject": "General awareness",
+        "count": 25
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "count": 25
+      },
+      {
+        "subject": "English",
+        "count": 25
+      }
+    ]
+  },
+  "SSC MTS": {
+    "durationMinutes": 90,
+    "marking": {
+      "correct": 3,
+      "wrong": 1,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "Quantitative aptitude",
+        "count": 20
+      },
+      {
+        "subject": "Reasoning",
+        "count": 20
+      },
+      {
+        "subject": "General awareness",
+        "count": 25
+      },
+      {
+        "subject": "English",
+        "count": 25
+      }
+    ]
+  },
+  "SSC JE": {
+    "durationMinutes": 120,
+    "marking": {
+      "correct": 1,
+      "wrong": 0.25,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "Reasoning",
+        "count": 50
+      },
+      {
+        "subject": "General awareness",
+        "count": 50
+      },
+      {
+        "subject": "Technical / General",
+        "count": 100
+      }
+    ]
+  },
+  "RRB NTPC": {
+    "durationMinutes": 90,
+    "marking": {
+      "correct": 1,
+      "wrong": 0.33,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "General awareness",
+        "count": 40
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "count": 30
+      },
+      {
+        "subject": "Reasoning",
+        "count": 30
+      }
+    ]
+  },
+  "RRB GROUP D": {
+    "durationMinutes": 90,
+    "marking": {
+      "correct": 1,
+      "wrong": 0.33,
+      "blank": 0
+    },
+    "blueprint": [
+      {
+        "subject": "General awareness",
+        "count": 45
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "count": 25
+      },
+      {
+        "subject": "Reasoning",
+        "count": 30
+      }
+    ]
+  }
+}

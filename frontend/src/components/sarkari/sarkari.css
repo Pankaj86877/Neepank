@@ -1,0 +1,2809 @@
+/* ==========================================================================
+   SARKARI TOOLBOX — SCOPED STYLES
+   Scoped cleanly under .nk-landing.sarkari-shell so Neepank homepage,
+   existing tools, header, and footer are completely unaffected.
+   ========================================================================== */
+
+@font-face {
+  font-family: Inter;
+  src: url("/sarkari-assets/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/sarkari-assets/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+.nk-landing.sarkari-shell {
+  --bg: #f3f7fb;
+  --card: #ffffff;
+  --fg: #0b0b12;
+  --muted: #5b6472;
+  --line: #1015251a;
+  --blue: #007459;
+  --wash: #e6faf1;
+  --green: #006d54;
+  --mint: #d9f8ec;
+  --shadow: 0 8px 24px #1620330d;
+  --field: #f6f8fc;
+  --red: #bd2439;
+  --empty: #f0f4fb;
+  --empty-border: #c4cee0;
+  background: var(--bg) !important;
+  color: var(--fg) !important;
+  font: 15px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: anywhere;
+  overflow-x: clip !important;
+  padding-top: calc(61px + env(safe-area-inset-top, 0px)) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100dvh !important;
+}
+
+.nk-landing.sarkari-shell:has(#session) {
+  padding-top: calc(122px + env(safe-area-inset-top, 0px)) !important;
+}
+
+.nk-landing.sarkari-shell[data-theme="dark"],
+.nk-landing.sarkari-shell.dark {
+  --bg: #0a0a16;
+  --card: #121222;
+  --fg: #f8f9ff;
+  --line: #ffffff1c;
+  --muted: #a1aec4;
+  --blue: #7ceb8a;
+  --wash: #19332e;
+  --mint: #164541;
+  --green: #77ebc4;
+  --field: #1e1e23;
+  --red: #ff7983;
+  --empty: #10182c;
+  --empty-border: #354158;
+}
+
+/* Override landing.css nav/button/main globals inside Sarkari workspace */
+.nk-landing.sarkari-shell .sarkari-topbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+  position: relative;
+  z-index: 90;
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar .bar {
+  width: min(1184px, 92%);
+  margin: auto;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 8px 8px 0;
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar nav {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-left: 0 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 0 !important;
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar nav::-webkit-scrollbar {
+  display: none;
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 7px 13px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar nav a:hover {
+  color: var(--fg);
+  background: var(--field);
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar nav a.active {
+  background: var(--wash);
+  color: var(--blue);
+  border-color: color-mix(in srgb, var(--blue) 30%, transparent);
+}
+
+.nk-landing.sarkari-shell .sarkari-privacy-pill {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--green) 24%, transparent);
+  padding: 5px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1140px) {
+  .nk-landing.sarkari-shell .sarkari-privacy-pill {
+    display: none;
+  }
+}
+
+/* Active timed PDF exam header bar */
+.nk-landing.sarkari-shell .sarkari-topbar:has(#session) {
+  position: fixed;
+  top: calc(61px + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  z-index: 95;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar:has(#session) nav {
+  display: none !important;
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar:has(#session) .bar {
+  width: min(1184px, 96%);
+  padding: 10px 0;
+  gap: 12px;
+  min-height: 60px;
+}
+
+.nk-landing.sarkari-shell #session {
+  display: contents;
+}
+
+.nk-landing.sarkari-shell #paperName {
+  margin-right: auto;
+  min-width: 0;
+  order: 1;
+}
+
+.nk-landing.sarkari-shell #paperName b,
+.nk-landing.sarkari-shell #paperName span {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.nk-landing.sarkari-shell #paperName span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nk-landing.sarkari-shell .clock {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 25px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font-size: 15px;
+  min-height: 39px;
+}
+
+.nk-landing.sarkari-shell .clock #time {
+  color: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nk-landing.sarkari-shell #pal {
+  display: none;
+  order: 3;
+}
+
+.nk-landing.sarkari-shell #exit-exam {
+  order: 4;
+  background: var(--field);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+}
+
+.nk-landing.sarkari-shell #submit {
+  order: 5;
+  background: #dc0718;
+  color: #ffffff;
+  border: 0;
+  padding-inline: 22px;
+}
+
+.nk-landing.sarkari-shell #submit:hover {
+  background: #b80614;
+}
+
+/* Main workspace area inside Sarkari */
+.nk-landing.sarkari-shell main.sarkari-main {
+  width: min(1184px, 92%) !important;
+  max-width: 1184px !important;
+  margin: 0 auto !important;
+  padding: 28px 0 60px !important;
+  flex: 1 0 auto !important;
+  color: var(--fg);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main:has(#drawer) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) clamp(304px, 28vw, 370px);
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  min-height: calc(100dvh - 180px);
+}
+
+/* Scoped Sarkari typography & shared elements */
+.nk-landing.sarkari-shell main.sarkari-main h1,
+.nk-landing.sarkari-shell main.sarkari-main h2,
+.nk-landing.sarkari-shell main.sarkari-main h3,
+.nk-landing.sarkari-shell .modal-box h2 {
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main h1 {
+  font-size: 38px;
+  margin: 14px 0 24px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main h2 {
+  margin: 36px 0 18px;
+  font-size: 26px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main h3 {
+  font-size: 21px;
+  margin: 20px 0 8px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main p {
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main a:hover,
+.nk-landing.sarkari-shell main.sarkari-main em,
+.nk-landing.sarkari-shell main.sarkari-main small,
+.nk-landing.sarkari-shell main.sarkari-main #time {
+  color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main em {
+  font-style: normal;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main svg,
+.nk-landing.sarkari-shell .sarkari-topbar svg,
+.nk-landing.sarkari-shell .modal-box svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .row,
+.nk-landing.sarkari-shell main.sarkari-main button,
+.nk-landing.sarkari-shell main.sarkari-main .btn,
+.nk-landing.sarkari-shell main.sarkari-main i,
+.nk-landing.sarkari-shell main.sarkari-main small,
+.nk-landing.sarkari-shell main.sarkari-main .trust,
+.nk-landing.sarkari-shell main.sarkari-main .fake,
+.nk-landing.sarkari-shell main.sarkari-main strong,
+.nk-landing.sarkari-shell .sarkari-topbar button,
+.nk-landing.sarkari-shell .modal-box button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main button,
+.nk-landing.sarkari-shell main.sarkari-main .btn,
+.nk-landing.sarkari-shell main.sarkari-main input,
+.nk-landing.sarkari-shell main.sarkari-main select,
+.nk-landing.sarkari-shell .sarkari-topbar button,
+.nk-landing.sarkari-shell .modal-box button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main button,
+.nk-landing.sarkari-shell main.sarkari-main .btn,
+.nk-landing.sarkari-shell .sarkari-topbar button,
+.nk-landing.sarkari-shell .modal-box button {
+  display: inline-flex;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main button:hover,
+.nk-landing.sarkari-shell main.sarkari-main .btn:hover,
+.nk-landing.sarkari-shell main.sarkari-main .tool:hover {
+  border-color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .primary,
+.nk-landing.sarkari-shell .modal-box .primary,
+.nk-landing.sarkari-shell main.sarkari-main .launch-card .description span {
+  background: #7ceb8a;
+  color: #0b1f10;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .primary:hover,
+.nk-landing.sarkari-shell .modal-box .primary:hover,
+.nk-landing.sarkari-shell main.sarkari-main .launch-card:hover .description span {
+  background: #68dc79;
+  color: #0b1f10;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .ribbon {
+  background: linear-gradient(115deg, #096aea, #00856e 67%, #cc551b);
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .ribbon:hover {
+  background: linear-gradient(115deg, #0959c8, #00725e 67%, #b44713);
+  color: #ffffff;
+}
+
+/* Cards & Launcher Grid */
+.nk-landing.sarkari-shell main.sarkari-main .hero.launch {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .launch h1 {
+  font-size: clamp(30px, 3vw, 38px);
+  margin: 7px 0 24px;
+  letter-spacing: -0.045em;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .launch em {
+  color: inherit;
+  font-style: italic;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .launchers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .launch-card {
+  --tint: 20, 184, 166;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(var(--tint), 0.31);
+  box-shadow: 0 9px 30px #0a122612, 0 0 20px rgba(var(--tint), 0.1);
+  transition: transform 0.18s, border-color 0.18s;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .launch-card + .launch-card {
+  --tint: 16, 185, 129;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .launch-typing {
+  --tint: 245, 158, 11;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .launch-card {
+  border-color: var(--line);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .launch-card:hover,
+.nk-landing.sarkari-shell main.sarkari-main .launch-card:focus-visible {
+  color: inherit;
+  border-color: rgb(var(--tint));
+  transform: translateY(-3px);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .banner {
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: radial-gradient(circle, #ffffff14 1px, transparent 1.3px) 0 0/12px 12px,
+    radial-gradient(ellipse at 50% 34%, rgba(var(--tint), 0.28), transparent 71%),
+    #0b0b16;
+  border-radius: 14px;
+  height: clamp(180px, 17vw, 215px);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .banner b {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: #ffffff;
+  background: #06060ddd;
+  border: 1px solid #ffffff25;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .banner b + b {
+  left: auto;
+  right: 12px;
+  background: #fffffff0;
+  color: #0b0b12;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .banner b + b {
+  color: #ffffff;
+  background: #ffffff14;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .scene {
+  width: 205px;
+  height: 170px;
+  filter: drop-shadow(0 4px 14px rgba(var(--tint), 0.2));
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .description {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .description h2 {
+  font-size: 24px;
+  margin: 17px 0 6px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .description p {
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .launch-card .description span {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .description svg {
+  width: 16px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .trust {
+  font-size: 14px;
+  margin: 22px 0 0;
+  gap: 7px;
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .launch .trust {
+  margin: 22px auto 28px;
+  width: fit-content;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .trust svg,
+.nk-landing.sarkari-shell main.sarkari-main strong {
+  color: var(--green);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  gap: 7px;
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .grid,
+.nk-landing.sarkari-shell main.sarkari-main .columns,
+.nk-landing.sarkari-shell main.sarkari-main .opts {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .columns,
+.nk-landing.sarkari-shell main.sarkari-main .opts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 19px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  margin: 12px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .tool {
+  margin: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .tool p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .tool .row,
+.nk-landing.sarkari-shell main.sarkari-main .spread {
+  justify-content: space-between;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main i {
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--wash);
+  color: var(--blue);
+  font-style: normal;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main i svg {
+  width: 26px;
+  height: 26px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .good {
+  background: var(--mint);
+  color: var(--green);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .warn {
+  background: #fff0db;
+  color: #a15000;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .warn {
+  background: #33220a;
+  color: #ffd08a;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .mock-link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .mock-link i {
+  flex: none;
+  background: #6366f122;
+  color: #7478ff;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .mock-link h3 {
+  margin: 0 0 4px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .mock-link > svg {
+  margin-left: auto;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .sarkari-legal-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .sarkari-legal-strip a {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .row {
+  flex-wrap: wrap;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .center {
+  text-align: center;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .center :is(i, .trust, small) {
+  margin-inline: auto;
+  justify-content: center;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .opts {
+  margin: 16px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .opts label,
+.nk-landing.sarkari-shell main.sarkari-main #adjust label:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .opts input,
+.nk-landing.sarkari-shell main.sarkari-main .row input:not([type]),
+.nk-landing.sarkari-shell main.sarkari-main .columns label,
+.nk-landing.sarkari-shell main.sarkari-main input[type="range"] {
+  flex: 1;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .columns select {
+  width: 100%;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #adjust label {
+  margin: 15px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #mins {
+  width: 84px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #time {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .choice {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 400;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .choice b {
+  color: var(--blue);
+  margin-right: 7px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .selected {
+  background: var(--wash);
+  border-color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .marked {
+  background: #7043c6;
+  color: #ffffff;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #frame {
+  position: relative;
+  width: min(100%, 320px);
+  margin: 22px auto;
+  background: var(--bg);
+  border: 1px dashed var(--line);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main canvas {
+  display: block;
+  width: 100%;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #guide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #colors select {
+  width: 65%;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .columns label {
+  min-width: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #adjust #colors {
+  white-space: nowrap;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .photo-source-row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .photo-source-row .btn,
+.nk-landing.sarkari-shell main.sarkari-main .photo-source-row button {
+  flex: 1 1 138px;
+  white-space: nowrap;
+  padding-inline: 12px;
+  min-height: 44px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #camBtn[hidden],
+.nk-landing.sarkari-shell main.sarkari-main #camBox[hidden] {
+  display: none !important;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #camBox {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--field);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .cam-stage {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b0d14;
+  border: 1px solid var(--line);
+  aspect-ratio: 4 / 3;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #camVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .cam-guide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .cam-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #selectors,
+.nk-landing.sarkari-shell main.sarkari-main #manual:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #manual {
+  margin-top: 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #manual input {
+  width: 100%;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #customLink,
+.nk-landing.sarkari-shell main.sarkari-main #rules a {
+  padding: 0;
+  color: var(--blue);
+  font: inherit;
+  min-height: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #rules p:first-child {
+  background: var(--wash);
+  padding: 14px;
+  border-radius: 12px;
+  color: var(--fg);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #rules b {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #rules br:first-of-type {
+  display: none;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #rules strong {
+  display: block;
+  margin-top: 6px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .fine {
+  font-size: 13px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #rules a {
+  font-weight: 600;
+}
+
+/* Test setup and exam */
+.nk-landing.sarkari-shell main.sarkari-main #setup {
+  max-width: 540px;
+  margin: auto;
+  padding: 24px 30px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .setup-title {
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .setup-title i {
+  margin: auto;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .setup-title h1 {
+  font-size: 26px;
+  margin: 14px 0 5px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .setup-title p {
+  margin: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .total {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .total b {
+  color: var(--fg);
+  font-size: 21px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .random {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px;
+  margin: 22px 0;
+  cursor: pointer;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .random span span {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .random svg {
+  color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #shuffle {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: #08775e;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .fields,
+.nk-landing.sarkari-shell main.sarkari-main .rates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #setup input[type="number"] {
+  display: block;
+  background: var(--field);
+  width: 100%;
+  font-size: 15px;
+  font-weight: 400;
+  margin-top: 6px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .rates {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 6px 0 12px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .rates button {
+  padding: 8px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .rates [aria-pressed="true"] {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: var(--wash);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #summary {
+  display: block;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--field);
+  padding: 14px 4px;
+  margin: 22px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #summary b:first-child {
+  color: var(--green);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #summary b:last-child {
+  color: var(--red);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #start,
+.nk-landing.sarkari-shell main.sarkari-main #back {
+  width: 100%;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #start {
+  min-height: 48px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #back {
+  margin-top: 8px;
+  border: 0;
+  color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .work {
+  grid-area: 1 / 1;
+  padding: 26px 4.4%;
+  min-width: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .work .exam {
+  margin: 0 0 20px;
+  padding: clamp(20px, 2.8vw, 42px);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .exam .row {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .exam .row span {
+  color: var(--blue);
+  background: var(--wash);
+  padding: 4px 12px;
+  border-radius: 24px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .exam h3 {
+  font-size: 19px;
+  letter-spacing: 0;
+  line-height: 1.45;
+  margin: 22px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .exam .choice {
+  border-width: 2px;
+  border-radius: 15px;
+  padding: 15px 17px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .exam .choice:last-child {
+  margin-bottom: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .choice b {
+  background: var(--field);
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .selected b {
+  background: #08775e;
+  color: #ffffff;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .controls button {
+  min-height: 48px;
+  padding-inline: 20px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #next {
+  margin-left: auto;
+  min-width: 115px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #clear {
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #flag[aria-pressed="true"] {
+  color: #261b00;
+  background: #ffbf00;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #drawer {
+  grid-column: 2;
+  background: var(--card);
+  padding: 22px;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 122px;
+  max-height: calc(100dvh - 122px);
+  align-self: start;
+  min-height: calc(100dvh - 122px);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #drawer h2 {
+  font-size: 16px;
+  letter-spacing: 0;
+  margin: 0 0 16px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #numbers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px 12px;
+  overflow: auto;
+  padding: 5px;
+  position: relative;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #drawer button {
+  padding: 0;
+  margin: 0;
+  aspect-ratio: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  font-weight: 500;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #drawer button[aria-current="true"] {
+  outline: 2px solid #2474ff;
+  outline-offset: 2px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #drawer .unanswered {
+  background: var(--empty);
+  border: 1px solid var(--empty-border);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #drawer .answered {
+  background: #068348;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #drawer .marked {
+  background: #ffbc07;
+  color: #261c00;
+  border-color: transparent;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #drawer .both {
+  background: #9129d9;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .counts {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .counts div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .counts span {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .counts b {
+  margin-left: auto;
+}
+
+/* Typing Test */
+.nk-landing.sarkari-shell main.sarkari-main .typing-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .typing-head h1 {
+  margin: 6px 0 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .hi-sub {
+  font-size: 0.58em;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .typing-kpis {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .typing-kpis div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 8px 14px;
+  min-width: 92px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .typing-kpis span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .typing-kpis span svg {
+  width: 13px;
+  height: 13px;
+  color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .typing-kpis b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .mobile-kb-note {
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .mobile-kb-note svg {
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+  margin-top: 2px;
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .nk-landing.sarkari-shell main.sarkari-main .mobile-kb-note {
+    display: flex;
+  }
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0 16px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-tabs button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 10px 16px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-tabs button[aria-selected="true"] {
+  background: #7ceb8a;
+  color: #0b1f10;
+  border-color: transparent;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .typing-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .typing-search label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .typing-search svg {
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .typing-search input {
+  flex: 1;
+  min-width: 180px;
+  border: 0;
+  background: var(--field);
+  padding: 9px 12px;
+  border-radius: 9px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .honest-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff0db;
+  color: #7a3800;
+  border: 1px solid #f5c16c;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .honest-line {
+  background: #33220a;
+  color: #ffd08a;
+  border-color: #8a5a18;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .source-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 13px;
+  margin: 10px 0 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .source-note svg {
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+  margin-top: 2px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-grid,
+.nk-landing.sarkari-shell main.sarkari-main .lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  gap: 6px;
+  font-weight: 400;
+  min-height: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-card:hover,
+.nk-landing.sarkari-shell main.sarkari-main .preset-card.chosen {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-group {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--wash);
+  color: var(--green);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .muted-badge {
+  background: #fff0db;
+  color: #8a4500;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .muted-badge {
+  background: #33220a;
+  color: #ffd08a;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-card h3 {
+  font-size: 18px;
+  margin: 4px 0 0;
+  color: var(--fg);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-hi {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  margin-top: 6px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-meta svg {
+  width: 14px;
+  height: 14px;
+  color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-honest {
+  font-size: 12px;
+  color: #8a4500;
+  background: #fff5e6;
+  padding: 6px 8px;
+  border-radius: 8px;
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .preset-honest {
+  background: #2d1e08;
+  color: #ffd08a;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-best {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  margin-top: 4px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .preset-best svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #t-config {
+  margin-top: 18px;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #t-config h2 {
+  margin: 4px 0 8px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .cfg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .cfg-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .cfg-grid select,
+.nk-landing.sarkari-shell main.sarkari-main .kd-mode-row select,
+.nk-landing.sarkari-shell main.sarkari-main .custom-passage textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .kd-mode-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .custom-passage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .custom-passage .btn {
+  align-self: flex-start;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .cfg-summary {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-test-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-test-title b {
+  display: block;
+  font-size: 16px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-test-title span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-stat {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 6px 12px;
+  text-align: center;
+  min-width: 68px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-stat span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-stat b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .kd-hint-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .kd-hint-bar code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--card);
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  color: var(--fg);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .kd-preview {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-passage {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  font-size: 19px;
+  line-height: 1.85;
+  max-height: 220px;
+  overflow-y: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  word-spacing: 0.05em;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .hi-font {
+  font-family: "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif;
+  line-height: 2;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .ch-ok {
+  color: #059669;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .ch-ok {
+  color: #7ceb8a;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .ch-bad {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.16);
+  border-radius: 3px;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .ch-bad {
+  color: #ff8a93;
+  background: rgba(255, 121, 131, 0.22);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .cur-word {
+  background: rgba(36, 91, 232, 0.1);
+  border-radius: 5px;
+  padding: 1px 2px;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .cur-word {
+  background: rgba(124, 235, 138, 0.14);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .ch-cur {
+  border-bottom: 2.5px solid #245be8;
+  color: var(--fg);
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .ch-cur {
+  border-bottom-color: #7ceb8a;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-inline-warn {
+  background: #ffe5e7;
+  color: #9b1c26;
+  border: 1px solid #f5a3aa;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .t-inline-warn {
+  background: #3a1419;
+  color: #ff9ba3;
+  border-color: #8a2c37;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-input {
+  width: 100%;
+  margin-top: 10px;
+  background: var(--card);
+  border: 2px solid var(--blue);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--fg);
+  resize: vertical;
+  min-height: 110px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .t-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .kb-wrap {
+  margin-top: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .kb-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .kb-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .kb-svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: auto;
+  display: block;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .result-banner {
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 18px;
+  border: 2px solid transparent;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .result-banner.is-pass {
+  background: linear-gradient(135deg, #064e3b, #047857);
+  color: #ecfdf5;
+  border-color: #7ceb8a;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .result-banner.is-fail {
+  background: linear-gradient(135deg, #7f1d1d, #991b1b);
+  color: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .result-banner h1 {
+  margin: 8px 0 6px;
+  color: #ffffff;
+  font-size: clamp(34px, 6vw, 52px);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .pf-big {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .verdict-line {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 8px 0 6px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .result-banner small {
+  color: rgba(255, 255, 255, 0.82);
+  display: block;
+  justify-content: center;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .stat-card {
+  margin: 0;
+  padding: 16px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .stat-card b {
+  display: block;
+  font-size: 28px;
+  margin: 6px 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .stat-card span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .cert-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .cert-controls input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .cert-canvas {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .issue-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--field);
+  font-size: 13px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .issue-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .full-tag {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .half-tag {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .full-tag {
+  background: #451a1d;
+  color: #fca5a5;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .half-tag {
+  background: #3a2a0a;
+  color: #fcd34d;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .prog-bar {
+  height: 10px;
+  border-radius: 99px;
+  background: var(--field);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 10px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .prog-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #7ceb8a);
+  border-radius: 99px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .target-edit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .target-edit input {
+  width: 90px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .trend-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 8px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .weak-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .weak-chips span {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .best-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .best-grid div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--field);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  gap: 8px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .hist-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .hist-row:last-child {
+  border-bottom: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .hist-row div {
+  flex: 1;
+  min-width: 140px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .hist-row small {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .card h3 svg {
+  width: 19px;
+  height: 19px;
+  vertical-align: -3px;
+  color: var(--blue);
+  margin-right: 4px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .extract-prog {
+  max-width: 360px;
+  margin: 16px auto 0;
+  text-align: center;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .extract-prog progress {
+  width: 100%;
+  height: 10px;
+  border-radius: 99px;
+  accent-color: #10b981;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .extract-prog p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .resume-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-color: rgba(16, 185, 129, 0.45);
+  background: var(--wash);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .ok-banner {
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .opt-empty {
+  border-color: #dc2626 !important;
+  background: rgba(220, 38, 38, 0.08) !important;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .pf-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .pf-pill.is-pass {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .pf-pill.is-fail {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .pf-pill.is-pass {
+  background: #064e3b;
+  color: #a7f3d0;
+}
+
+.nk-landing.sarkari-shell.dark main.sarkari-main .pf-pill.is-fail {
+  background: #451a1d;
+  color: #fca5a5;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .lesson-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .lesson-card h3 {
+  margin: 2px 0 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .lesson-card p {
+  margin: 0 0 8px;
+  flex: 1;
+}
+
+/* Modal dialogs rendered inside Sarkari shell */
+.nk-landing.sarkari-shell .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(7, 7, 15, 0.65);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+}
+
+.nk-landing.sarkari-shell .modal-box {
+  width: min(100%, 440px);
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.nk-landing.sarkari-shell .modal-box h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.nk-landing.sarkari-shell .modal-box p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell .modal-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 20px;
+}
+
+.nk-landing.sarkari-shell .modal-counts div {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.nk-landing.sarkari-shell .modal-counts span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.nk-landing.sarkari-shell .modal-counts b {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nk-landing.sarkari-shell .cnt-ok {
+  color: #059669;
+}
+
+.nk-landing.sarkari-shell .cnt-mark {
+  color: #d97706;
+}
+
+.nk-landing.sarkari-shell .cnt-un {
+  color: #dc2626;
+}
+
+.nk-landing.sarkari-shell.dark .cnt-ok {
+  color: #7ceb8a;
+}
+
+.nk-landing.sarkari-shell.dark .cnt-mark {
+  color: #ffbc07;
+}
+
+.nk-landing.sarkari-shell.dark .cnt-un {
+  color: #ff7983;
+}
+
+.nk-landing.sarkari-shell .modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.nk-landing.sarkari-shell .modal-actions-col {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.nk-landing.sarkari-shell .btn-danger {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.nk-landing.sarkari-shell.dark .btn-danger {
+  color: #ff7983;
+  border-color: rgba(255, 121, 131, 0.35);
+}
+
+/* Responsive Breakpoints (1024px -> 768px -> 360px) */
+@media (max-width: 980px) {
+  .nk-landing.sarkari-shell main.sarkari-main .launchers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .preset-grid,
+  .nk-landing.sarkari-shell main.sarkari-main .lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nk-landing.sarkari-shell main.sarkari-main #selectors {
+    grid-template-columns: 1fr;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .grid {
+    gap: 12px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 850px) {
+  .nk-landing.sarkari-shell main.sarkari-main:has(#drawer) {
+    display: block !important;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main #drawer {
+    display: none;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main #drawer.open {
+    display: flex;
+    position: fixed;
+    inset: calc(122px + env(safe-area-inset-top, 0px)) 0 auto auto;
+    z-index: 94;
+    min-height: 0;
+    width: min(100%, 345px);
+    box-shadow: -10px 20px 40px #0003;
+  }
+  .nk-landing.sarkari-shell #pal {
+    display: inline-flex;
+  }
+  .nk-landing.sarkari-shell #paperName {
+    display: none;
+  }
+  .nk-landing.sarkari-shell .clock {
+    margin-left: auto;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .work {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .nk-landing.sarkari-shell main.sarkari-main .launchers,
+  .nk-landing.sarkari-shell main.sarkari-main .preset-grid,
+  .nk-landing.sarkari-shell main.sarkari-main .lesson-grid,
+  .nk-landing.sarkari-shell main.sarkari-main .grid,
+  .nk-landing.sarkari-shell main.sarkari-main .columns,
+  .nk-landing.sarkari-shell main.sarkari-main .opts,
+  .nk-landing.sarkari-shell main.sarkari-main .cfg-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nk-landing.sarkari-shell main.sarkari-main {
+    padding: 20px 0 40px !important;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .launch h1 {
+    font-size: clamp(24px, 6.5vw, 31px);
+    margin: 8px 0 18px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main h1 {
+    font-size: 28px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main h2 {
+    font-size: 22px;
+    margin: 24px 0 14px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .launch-card {
+    padding: 12px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .banner {
+    height: 144px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .banner b {
+    font-size: 9px;
+    top: 8px;
+    left: 8px;
+    padding: 3px 6px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .banner b + b {
+    left: auto;
+    right: 8px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .scene {
+    width: 150px;
+    height: 128px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .description h2 {
+    font-size: 21px;
+    margin: 12px 0 5px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .description p {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .mock-link {
+    gap: 12px;
+    padding: 16px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .mock-link p {
+    font-size: 13px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .launch .trust {
+    margin: 18px auto 24px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .trust {
+    align-items: flex-start;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .best-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 610px) {
+  .nk-landing.sarkari-shell .sarkari-topbar:has(#session) .bar {
+    gap: 6px;
+    padding: 8px 6px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .nk-landing.sarkari-shell .clock {
+    margin: 0;
+    padding: 7px 8px;
+    gap: 4px;
+  }
+  .nk-landing.sarkari-shell #pal,
+  .nk-landing.sarkari-shell #submit,
+  .nk-landing.sarkari-shell #exit-exam {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .work {
+    padding: 14px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .work .exam {
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .exam .choice {
+    padding: 10px;
+    font-size: 16px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .exam h3 {
+    font-size: 17px;
+    margin: 16px 0;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .controls button {
+    padding: 6px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main #next {
+    min-width: 0;
+    margin: 0;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main #clear {
+    grid-area: 2 / 1 / 3 / 4;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main #setup {
+    padding: 18px 14px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .fields {
+    gap: 8px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .random {
+    padding: 12px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nk-landing.sarkari-shell main.sarkari-main .t-test-bar {
+    padding: 10px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .t-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .t-stat {
+    min-width: 0;
+    padding: 5px 4px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .t-stat b {
+    font-size: 14px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .t-passage {
+    font-size: 16px;
+    padding: 12px;
+    max-height: 170px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .t-input {
+    font-size: 16px;
+    padding: 10px;
+    min-height: 92px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .t-controls button {
+    flex: 1 1 auto;
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .typing-kpis {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .typing-kpis div {
+    min-width: 0;
+    padding: 6px 8px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .typing-kpis b {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nk-landing.sarkari-shell .sarkari-topbar .bar {
+    width: 94%;
+  }
+  .nk-landing.sarkari-shell .sarkari-topbar:has(#session) .bar {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .nk-landing.sarkari-shell #pal,
+  .nk-landing.sarkari-shell #exit-exam,
+  .nk-landing.sarkari-shell #submit {
+    padding: 6px 7px;
+    font-size: 11px;
+    min-height: 36px;
+  }
+  .nk-landing.sarkari-shell .clock {
+    padding: 6px 7px;
+    font-size: 13px;
+  }
+  .nk-landing.sarkari-shell .clock #time {
+    font-size: 13px;
+  }
+  .nk-landing.sarkari-shell .modal-counts {
+    gap: 6px;
+  }
+  .nk-landing.sarkari-shell .modal-counts b {
+    font-size: 20px;
+  }
+}
+
+/* ==========================================================================
+   OFFICIAL SARKARI UPDATES MODULE (Neepank-Sarkari-Updates.html)
+   ========================================================================== */
+
+@keyframes sarkari-bell-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.72)) drop-shadow(0 0 10px rgba(245, 158, 11, 0.48));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 16px rgba(245, 158, 11, 0.75));
+    transform: scale(1.06);
+  }
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar #bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  min-height: 39px;
+  padding: 0;
+  margin-right: 4px;
+  border: 1px solid rgba(234, 179, 8, 0.48);
+  background: var(--field);
+  color: #facc15;
+  border-radius: 10px;
+  flex: none;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+  overflow: visible;
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar #bell svg.lucide-bell,
+.nk-landing.sarkari-shell main.sarkari-main #latest .row b svg.lucide-bell {
+  color: #eab308;
+  stroke: #eab308;
+  fill: rgba(250, 204, 21, 0.26);
+  animation: sarkari-bell-glow 2.2s ease-in-out infinite;
+  transform-origin: 50% 25%;
+}
+
+.nk-landing.sarkari-shell.dark .sarkari-topbar #bell svg.lucide-bell,
+.nk-landing.sarkari-shell.dark main.sarkari-main #latest .row b svg.lucide-bell {
+  color: #fde047;
+  stroke: #fde047;
+  fill: rgba(250, 204, 21, 0.3);
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar #bell:hover {
+  border-color: #eab308;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar #bell b {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #7ceb8a;
+  color: #0b1f10;
+  border-radius: 20px;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  border: 2px solid var(--card);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.nk-landing.sarkari-shell .sarkari-topbar:has(#session) #bell {
+  display: none !important;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .row.spread {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #latest {
+  margin: 18px 0;
+  padding: 18px 24px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #latest .row b,
+.nk-landing.sarkari-shell main.sarkari-main .headline,
+.nk-landing.sarkari-shell main.sarkari-main .tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #latest .row a,
+.nk-landing.sarkari-shell main.sarkari-main .tags b,
+.nk-landing.sarkari-shell main.sarkari-main .feed-note a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .headline {
+  margin: 10px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .headline span,
+.nk-landing.sarkari-shell main.sarkari-main .feed-note,
+.nk-landing.sarkari-shell main.sarkari-main .tags {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .headline span {
+  flex: none;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .sarkari-auto-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--muted);
+  min-height: 36px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .sarkari-auto-chk input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  flex: none;
+  accent-color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .filters {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.15fr 0.75fr;
+  gap: 14px;
+  margin-top: 20px;
+  margin-bottom: 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .filters label {
+  min-width: 0;
+  display: block;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .filters input,
+.nk-landing.sarkari-shell main.sarkari-main .filters select {
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 400;
+  border-color: var(--empty-border);
+  min-height: 44px;
+  font-size: 14.5px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .quick-areas {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .quick-areas button {
+  border-radius: 24px;
+  min-height: 36px;
+  font-size: 13px;
+  padding: 6px 12px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .quick-areas [aria-pressed="true"] {
+  background: var(--wash);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .directory {
+  margin: 16px 0;
+  font-size: 14px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .directory summary,
+.nk-landing.sarkari-shell main.sarkari-main .directory a {
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .directory p,
+.nk-landing.sarkari-shell main.sarkari-main .notice-item .feed-note {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .directory .row {
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 10px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #notices {
+  padding-block: 6px;
+  margin: 14px 0 18px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .notice-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .notice-item + .notice-item {
+  border-top: 1px solid var(--line);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .notice-item > div {
+  min-width: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .notice-item button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .notice-item button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--wash);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .notice-item button[aria-pressed="true"] svg {
+  fill: var(--blue);
+  color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .tags {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .tags span {
+  background: var(--wash);
+  color: var(--blue);
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .notice-link {
+  font-weight: 600;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  display: inline;
+  line-height: 1.45;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .notice-link:hover {
+  color: var(--blue);
+}
+
+.nk-landing.sarkari-shell main.sarkari-main .notice-link svg {
+  display: inline;
+  vertical-align: middle;
+  width: 16px;
+  height: 16px;
+  margin-left: 3px;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #more[hidden] {
+  display: none;
+}
+
+.nk-landing.sarkari-shell main.sarkari-main #more {
+  margin-bottom: 14px;
+}
+
+.nk-landing.sarkari-shell .news-toast {
+  position: fixed;
+  z-index: 120;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #7ceb8a;
+  color: #0b1f10;
+  box-shadow: var(--shadow);
+  padding: 12px 18px;
+  border-radius: 16px;
+  font-weight: 600;
+  width: max-content;
+  max-width: 94%;
+  text-decoration: none;
+}
+
+@media (max-width: 940px) {
+  .nk-landing.sarkari-shell main.sarkari-main .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .nk-landing.sarkari-shell main.sarkari-main .filters {
+    grid-template-columns: 1fr;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .headline {
+    align-items: start;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main #latest {
+    padding: 16px;
+  }
+  .nk-landing.sarkari-shell main.sarkari-main .notice-item {
+    align-items: start;
+    gap: 8px;
+  }
+  .nk-landing.sarkari-shell .sarkari-topbar .bar {
+    gap: 8px;
+  }
+}

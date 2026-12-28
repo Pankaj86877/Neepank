@@ -7,11 +7,11 @@ import {
   CATEGORY_FILTERS,
   POPULAR_TOOLS,
   TOOLS_REGISTRY,
-  ToolFaqItem,
   ToolRegistryEntry,
   resolveToolByIdOrSlug,
   searchTools,
 } from "@/lib/toolsRegistry";
+import { HOMEPAGE_FAQ_GROUPS, HOMEPAGE_FAQS } from "@/lib/homepageFaqs";
 import { trackEvent } from "@/lib/analytics";
 import { JsonLdScript, buildHomepageJsonLd } from "@/components/seo/StructuredData";
 import { NeepankCoverBanner } from "./NeepankCoverBanner";
@@ -160,39 +160,6 @@ const TOOL_ICON_NODES: Record<string, React.ReactNode> = {
   ),
 };
 
-const HOMEPAGE_FAQS: ToolFaqItem[] = [
-  {
-    question: "Are the tools on Neepank free to use without installation?",
-    answer:
-      `Yes. All ${TOOLS_REGISTRY.length} tools on Neepank run directly in your web browser without requiring software downloads, browser extensions, or account creation.`,
-  },
-  {
-    question: "Which file formats can I convert with Image to PDF and Image Format Converter?",
-    answer:
-      "Image to PDF accepts JPG, JPEG, PNG, WebP, and PDF pages to output ordered PDF documents. Image Format Converter converts JPG, PNG, WebP, HEIC/HEIF, GIF, and BMP files into JPG, PNG, or WebP (with ZIP downloads for batches).",
-  },
-  {
-    question: "Can I resize photos and signatures to exact KB sizes like 20 KB or 50 KB?",
-    answer:
-      "Yes. Photo & Signature Resizer includes dedicated Photo (50 KB default) and Signature (20 KB default) modes along with 10 KB, 20 KB, 50 KB, and 100 KB quick targets plus Passport (200×230) and Signature (140×60) presets.",
-  },
-  {
-    question: "How does Image to Text (OCR) extract text from screenshots?",
-    answer:
-      "Upload any image or screenshot and use either Full Image direct scan mode or Crop Mode to highlight a specific region, then copy the recognized text directly.",
-  },
-  {
-    question: "Can I extract images out of PDF, PowerPoint, or Word documents?",
-    answer:
-      "Yes. Image Extractor extracts original embedded images from PowerPoint (.pptx) and Word (.docx) files, and renders PDF (.pdf) pages into crisp downloadable PNG or JPG images (individually or as a ZIP archive).",
-  },
-  {
-    question: "Can I switch between multiple tools in one workspace?",
-    answer:
-      "Yes. Open any tool individually on its page or click Explore All Tools to launch the multi-tab Neepank Toolbox workspace and move seamlessly between tools.",
-  },
-];
-
 interface LandingViewProps {
   onOpenTool?: (toolId?: string) => void;
 }
@@ -201,7 +168,36 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
   const router = useRouter();
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [activeCategory, setActiveCategory] = useState<string>("All Tools");
+  const [activeFaqGroup, setActiveFaqGroup] = useState<string>("general");
+  const [faqQuery, setFaqQuery] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const trimmedFaqQuery = faqQuery.trim().toLowerCase();
+  const visibleFaqGroups = useMemo(() => {
+    if (trimmedFaqQuery) {
+      return HOMEPAGE_FAQ_GROUPS.map((group) => ({
+        ...group,
+        items: group.items.filter((item) => {
+          const answerText = item.segments
+            .map((s) => (typeof s === "string" ? s : s.label))
+            .join("")
+            .toLowerCase();
+          return (
+            item.question.toLowerCase().includes(trimmedFaqQuery) ||
+            answerText.includes(trimmedFaqQuery) ||
+            group.title.toLowerCase().includes(trimmedFaqQuery)
+          );
+        }),
+      })).filter((group) => group.items.length > 0);
+    }
+    return HOMEPAGE_FAQ_GROUPS.filter(
+      (group) => activeFaqGroup === "all" || activeFaqGroup === group.id,
+    );
+  }, [activeFaqGroup, trimmedFaqQuery]);
+
+  const totalVisibleFaqs = useMemo(
+    () => visibleFaqGroups.reduce((acc, g) => acc + g.items.length, 0),
+    [visibleFaqGroups],
+  );
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [mobileNavOpen, setMobileNavOpen] = useState<boolean>(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -328,6 +324,41 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
     e.currentTarget.style.setProperty("--mouse-y", `${y.toFixed(1)}%`);
   };
 
+  const renderPopularToolButton = (tool: ToolRegistryEntry) => (
+    <Link
+      key={`popular_tools-${tool.id}`}
+      href={`/${tool.slug}`}
+      className="nk-popular-btn"
+      onMouseMove={handleCardMouseMove}
+      onClick={(e) => {
+        trackEvent("popular_tool_click", {
+          tool_name: tool.finalName,
+          tool_category: tool.category,
+          source_section: "popular_tools",
+        });
+        if (onOpenTool) {
+          e.preventDefault();
+          onOpenTool(tool.id);
+        }
+      }}
+      style={
+        {
+          "--tool-color": tool.color,
+          "--tool-rgb": tool.rgb,
+        } as React.CSSProperties
+      }
+      aria-label={`${tool.finalName} — ${tool.landingDesc}`}
+    >
+      <span className="nk-popular-btn-icon" aria-hidden="true">
+        {TOOL_ICON_NODES[tool.icon]}
+      </span>
+      <span className="nk-popular-btn-text">{tool.finalName}</span>
+      <span className="nk-popular-btn-arrow" aria-hidden="true">
+        →
+      </span>
+    </Link>
+  );
+
   const renderToolCard = (
     tool: ToolRegistryEntry,
     sourceSection: "popular_tools" | "all_tools" | "search_results",
@@ -450,23 +481,6 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                 </svg>
               </button>
 
-              <Link
-                href="/neepank-toolbox"
-                onClick={(e) => {
-                  setMobileNavOpen(false);
-                  trackEvent("explore_tools_click", { source_section: "header" });
-                  if (onOpenTool) {
-                    e.preventDefault();
-                    onOpenTool();
-                  }
-                }}
-                className="nk-nav-cta"
-              >
-                <span className="nk-nav-cta-full">Explore All Tools</span>
-                <span className="nk-nav-cta-short">Toolbox</span>
-                <span className="nk-arrow-icon" aria-hidden="true">→</span>
-              </Link>
-
               <button
                 type="button"
                 className="nk-mobile-menu-btn"
@@ -568,14 +582,87 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
                 <h2 id="popular-tools-heading" className="nk-section-heading">
                   Popular Tools
                 </h2>
-                <p className="nk-section-sub">
-                  Frequently used utilities for PDF to Excel, PDF to Word, Image to PDF, document image extraction, format conversion, OCR text extraction, exam photos, QR codes, and shape cropping.
-                </p>
+              </div>
+              <div className="nk-popular-actions">
+                <Link
+                  href="/neepank-toolbox"
+                  className="nk-neepank-entry-btn"
+                  onClick={(e) => {
+                    trackEvent("explore_tools_click", { source_section: "popular_tools" });
+                    if (onOpenTool) {
+                      e.preventDefault();
+                      onOpenTool();
+                    }
+                  }}
+                >
+                  <span className="nk-neepank-icon-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="nk-neepank-grid-svg">
+                      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    </svg>
+                  </span>
+                  <span className="nk-sarkari-label-group">
+                    <span className="nk-sarkari-title">Neepank Toolbox</span>
+                  </span>
+                  <span className="nk-arrow-icon" aria-hidden="true">→</span>
+                </Link>
+                <Link
+                  href="/sarkari-toolbox"
+                  className="nk-sarkari-entry-btn"
+                  onClick={() =>
+                    trackEvent("popular_tool_click", {
+                      tool_name: "Sarkari Exam Practice",
+                      source_section: "popular_tools",
+                    })
+                  }
+                >
+                  <span className="nk-sarkari-gif-wrap" aria-hidden="true">
+                    <img
+                      src="/landing/assets/sarkari-prep.gif"
+                      alt=""
+                      className="nk-sarkari-gif"
+                      width={54}
+                      height={40}
+                    />
+                  </span>
+                  <span className="nk-sarkari-label-group">
+                    <span className="nk-sarkari-title">Sarkari Toolbox</span>
+                  </span>
+                  <span className="nk-new-badge">NEW</span>
+                  <span className="nk-arrow-icon" aria-hidden="true">→</span>
+                </Link>
+                <Link
+                  href="/audio-toolbox"
+                  className="nk-audio-entry-btn"
+                  onClick={() =>
+                    trackEvent("popular_tool_click", {
+                      tool_name: "Audio Toolbox",
+                      source_section: "popular_tools",
+                    })
+                  }
+                >
+                  <span className="nk-audio-icon-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 36 24" fill="none" className="nk-audio-eq-svg">
+                      <rect x="4" y="9" width="3.5" height="6" rx="1.75" fill="#7ceb8a" className="nk-eq-bar nk-eq-b1" />
+                      <rect x="10.5" y="5" width="3.5" height="14" rx="1.75" fill="#78b6ff" className="nk-eq-bar nk-eq-b2" />
+                      <rect x="17" y="2.5" width="3.5" height="19" rx="1.75" fill="#bb9dff" className="nk-eq-bar nk-eq-b3" />
+                      <rect x="23.5" y="6.5" width="3.5" height="11" rx="1.75" fill="#7ceb8a" className="nk-eq-bar nk-eq-b4" />
+                      <rect x="30" y="9.5" width="3.5" height="5" rx="1.75" fill="#78b6ff" className="nk-eq-bar nk-eq-b5" />
+                    </svg>
+                  </span>
+                  <span className="nk-sarkari-label-group">
+                    <span className="nk-sarkari-title">Audio Toolbox</span>
+                  </span>
+                  <span className="nk-audio-new-badge">NEW</span>
+                  <span className="nk-arrow-icon" aria-hidden="true">→</span>
+                </Link>
               </div>
             </div>
 
-            <div className="nk-tools-grid nk-popular-grid">
-              {POPULAR_TOOLS.map((tool) => renderToolCard(tool, "popular_tools", true))}
+            <div className="nk-popular-btn-grid">
+              {POPULAR_TOOLS.map((tool) => renderPopularToolButton(tool))}
             </div>
           </div>
         </section>
@@ -934,20 +1021,151 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
         {/* 6) SEO-FRIENDLY CONTENT AND FAQS */}
         <section className="nk-faq-section" id="faq" aria-labelledby="faq-heading">
           <div className="nk-container">
-            <div className="nk-how-header">
-              <span className="nk-section-label">HELP &amp; SUPPORT</span>
-              <h2 id="faq-heading" className="nk-how-title">
-                Frequently Asked Questions
-              </h2>
+            <div className="nk-faq-header-card">
+              <div className="nk-faq-header-copy">
+                <span className="nk-section-label">HELP CENTER · {HOMEPAGE_FAQS.length} QUESTIONS</span>
+                <h2 id="faq-heading" className="nk-how-title">
+                  Frequently Asked Questions About Neepank&apos;s Free Online Tools
+                </h2>
+                <p className="nk-faq-header-sub">
+                  Browse by topic or search across PDF, image, OCR, P2P transfer, Sarkari Toolbox, and Audio Toolbox guides.
+                </p>
+              </div>
+              <div className="nk-faq-search-wrap">
+                <svg
+                  className="nk-faq-search-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  type="search"
+                  className="nk-faq-search-input"
+                  value={faqQuery}
+                  onChange={(e) => setFaqQuery(e.target.value)}
+                  placeholder={`Search all ${HOMEPAGE_FAQS.length} questions…`}
+                  aria-label="Search frequently asked questions"
+                />
+                {faqQuery && (
+                  <button
+                    type="button"
+                    className="nk-faq-search-clear"
+                    onClick={() => setFaqQuery("")}
+                    aria-label="Clear FAQ search"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
             </div>
 
-            <div className="nk-faq-list">
-              {HOMEPAGE_FAQS.map((faq) => (
-                <details key={faq.question} className="nk-faq-item">
-                  <summary className="nk-faq-question">{faq.question}</summary>
-                  <p className="nk-faq-answer">{faq.answer}</p>
-                </details>
-              ))}
+            <div className="nk-faq-workspace">
+              <div className="nk-faq-sidebar" role="region" aria-label="FAQ topics">
+                <button
+                  type="button"
+                  className={`nk-faq-topic-btn ${activeFaqGroup === "all" && !trimmedFaqQuery ? "nk-active" : ""}`}
+                  onClick={() => {
+                    setFaqQuery("");
+                    setActiveFaqGroup("all");
+                  }}
+                  aria-pressed={activeFaqGroup === "all" && !trimmedFaqQuery}
+                >
+                  <span className="nk-faq-topic-num">★</span>
+                  <span className="nk-faq-topic-label">All Topics</span>
+                  <span className="nk-faq-topic-count">{HOMEPAGE_FAQS.length}</span>
+                </button>
+                {HOMEPAGE_FAQ_GROUPS.map((group) => {
+                  const isActive = activeFaqGroup === group.id && !trimmedFaqQuery;
+                  return (
+                    <button
+                      key={group.id}
+                      type="button"
+                      className={`nk-faq-topic-btn ${isActive ? "nk-active" : ""}`}
+                      onClick={() => {
+                        setFaqQuery("");
+                        setActiveFaqGroup(group.id);
+                      }}
+                      aria-pressed={isActive}
+                    >
+                      <span className="nk-faq-topic-num">{group.number}</span>
+                      <span className="nk-faq-topic-label">{group.shortLabel}</span>
+                      <span className="nk-faq-topic-count">{group.items.length}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="nk-faq-panel">
+                {visibleFaqGroups.length > 0 ? (
+                  <div className="nk-faq-groups">
+                    {trimmedFaqQuery && (
+                      <div className="nk-faq-search-status">
+                        Showing <strong>{totalVisibleFaqs}</strong> matching question
+                        {totalVisibleFaqs === 1 ? "" : "s"} for &ldquo;{faqQuery.trim()}&rdquo;
+                      </div>
+                    )}
+                    {visibleFaqGroups.map((group) => (
+                      <div key={group.id} className="nk-faq-group">
+                        <div className="nk-faq-group-head">
+                          <span className="nk-faq-group-badge">Section {group.number}</span>
+                          <h3 className="nk-faq-group-title">{group.title}</h3>
+                        </div>
+                        <div className="nk-faq-list">
+                          {group.items.map((faq) => (
+                            <details key={faq.number} className="nk-faq-item">
+                              <summary className="nk-faq-question">
+                                <span className="nk-faq-q-left">
+                                  <span className="nk-faq-q-num">
+                                    {String(faq.number).padStart(2, "0")}
+                                  </span>
+                                  <span>{faq.question}</span>
+                                </span>
+                              </summary>
+                              <p className="nk-faq-answer">
+                                {faq.segments.map((seg, idx) => {
+                                  if (typeof seg === "string") {
+                                    return <React.Fragment key={idx}>{seg}</React.Fragment>;
+                                  }
+                                  if (seg.href.startsWith("mailto:")) {
+                                    return (
+                                      <a key={idx} href={seg.href}>
+                                        {seg.label}
+                                      </a>
+                                    );
+                                  }
+                                  return (
+                                    <Link key={idx} href={seg.href}>
+                                      {seg.label}
+                                    </Link>
+                                  );
+                                })}
+                              </p>
+                            </details>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="nk-faq-empty">
+                    <p>No questions matched &ldquo;{faqQuery.trim()}&rdquo;.</p>
+                    <button
+                      type="button"
+                      className="nk-empty-btn"
+                      onClick={() => setFaqQuery("")}
+                    >
+                      Show all {HOMEPAGE_FAQS.length} questions
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </section>
@@ -977,10 +1195,15 @@ export const LandingView: React.FC<LandingViewProps> = ({ onOpenTool }) => {
             <p className="nk-footer-line">
               Built for students, professionals, designers and developers.
             </p>
-            <a href="#top" className="nk-back-top" aria-label="Back to top">
-              <span>Back to top</span>
-              <span aria-hidden="true">↑</span>
-            </a>
+            <div className="nk-footer-links">
+              <Link href="/privacy-policy" className="nk-footer-link">
+                Privacy Policy
+              </Link>
+              <a href="#top" className="nk-back-top" aria-label="Back to top">
+                <span>Back to top</span>
+                <span aria-hidden="true">↑</span>
+              </a>
+            </div>
           </div>
         </div>
       </footer>

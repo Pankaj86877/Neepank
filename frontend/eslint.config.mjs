@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Ignore integrated upstream Audio Toolbox engine/components and public static vendor bundles
+    "src/components/audio-toolbox/components/**",
+    "src/components/audio-toolbox/engine/**",
+    "public/audio-assets/**",
+    "public/exam-prep/**",
+    "public/sarkari-assets/**",
   ]),
 ]);
 
