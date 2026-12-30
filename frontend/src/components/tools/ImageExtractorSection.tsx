@@ -1,11 +1,6 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import JSZip from "jszip";
-import * as pdfjsLib from "pdfjs-dist";
-
-// Initialize PDF.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
 
 type ExtractedAsset = {
   name: string;
@@ -75,6 +70,7 @@ export const ImageExtractorSection = () => {
   };
 
   const extractZipMedia = async (file: File, folder: string, targetArray: ExtractedAsset[]) => {
+    const JSZip = (await import("jszip")).default;
     const zip = await JSZip.loadAsync(file);
     const promises: Promise<void>[] = [];
 
@@ -94,6 +90,8 @@ export const ImageExtractorSection = () => {
   };
 
   const extractPDF = async (file: File, targetArray: ExtractedAsset[]) => {
+    const pdfjsLib = await import("pdfjs-dist");
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.js";
     const data = await file.arrayBuffer();
     const pdf = await pdfjsLib.getDocument({ data }).promise;
 
@@ -127,6 +125,7 @@ export const ImageExtractorSection = () => {
     setStatusText("Archiving...");
     setStatusType("processing");
 
+    const JSZip = (await import("jszip")).default;
     const zip = new JSZip();
     extractedAssets.forEach((asset) => zip.file(asset.name, asset.blob));
 

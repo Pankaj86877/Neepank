@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-// @ts-ignore
-import ImageTracer from "imagetracerjs";
 
 export const ImageToCssSection = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -81,7 +79,7 @@ export const ImageToCssSection = () => {
     setIsProcessing(true);
     
     // Defer processing to prevent UI lock
-    setTimeout(() => {
+    setTimeout(async () => {
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
       if (!ctx) return;
@@ -173,6 +171,9 @@ export const ImageToCssSection = () => {
 
       // 2. Generate SVG Path using ImageTracer
       try {
+        // @ts-expect-error imagetracerjs lacks official declaration types
+        const tracerModule = await import("imagetracerjs");
+        const ImageTracer = tracerModule.default || tracerModule;
         const tracerOptions = {
           ltres: (100 - complexity) / 10,
           qtres: (100 - complexity) / 10,

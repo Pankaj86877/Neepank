@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import QRCode from "qrcode";
-import Peer, { DataConnection } from "peerjs";
+import type Peer from "peerjs";
+import type { DataConnection } from "peerjs";
 
 export const DataTransferSection = () => {
   const [role, setRole] = useState<"sender" | "receiver" | null>(null);
@@ -46,6 +46,11 @@ export const DataTransferSection = () => {
     setRole("sender");
     setIsSendSetup(false);
 
+    const [{ default: QRCode }, { default: PeerClass }] = await Promise.all([
+      import("qrcode"),
+      import("peerjs"),
+    ]);
+
     setTimeout(() => {
       if (qrCanvasRef.current) {
         QRCode.toCanvas(qrCanvasRef.current, tId, {
@@ -54,7 +59,7 @@ export const DataTransferSection = () => {
       }
     }, 100);
 
-    const peer = new Peer(tId, { debug: 2 });
+    const peer = new PeerClass(tId, { debug: 2 });
     peerRef.current = peer;
     
     peer.on("connection", (conn) => {
@@ -131,14 +136,15 @@ export const DataTransferSection = () => {
     }
   };
 
-  const startReceiveFlow = () => {
+  const startReceiveFlow = async () => {
     if (!receiveCode) return alert("Please enter a transfer code.");
     if (!receiveName) return alert("Please enter your name.");
     
     setRole("receiver");
     setReceiveState("connecting");
 
-    const peer = new Peer({ debug: 2 });
+    const { default: PeerClass } = await import("peerjs");
+    const peer = new PeerClass({ debug: 2 });
     peerRef.current = peer;
 
     peer.on("open", () => {

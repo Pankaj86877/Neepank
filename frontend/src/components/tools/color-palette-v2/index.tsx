@@ -16,7 +16,8 @@ export const ColorPaletteV2: React.FC = () => {
     const saved = localStorage.getItem("neepank-saved-palettes");
     if (saved) {
       try {
-        setSavedPalettes(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        queueMicrotask(() => setSavedPalettes(parsed));
       } catch (e) {
         console.error("Failed to parse saved palettes", e);
       }

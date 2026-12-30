@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { cards, items, Icon } from "./catalog";
 const groups: [string, number[]][] = [
-  ["Audio tools", [9, 3, 11, 12]],
+  ["Audio tools", [9, 10, 3, 11, 12]],
   ["Convert", [0, 6]],
   ["Edit & enhance", [1, 7, 2, 4, 8]],
   ["Separate", [5]],
@@ -46,7 +46,7 @@ export function Sidebar({
     <div className="menuContents">
       <div className="brand">
         <Link href="/">
-          <img src="/audio-assets/logo.png" alt="Neepank" />
+          <img src="/audio-assets/logo.webp" alt="Neepank" width={120} height={27} />
         </Link>
         {open && (
           <button onClick={close} aria-label="Close tools">

@@ -33,6 +33,9 @@ export const initial = (end: number) => ({
     eq: Array<number>(10).fill(0),
     fadeIn: 0,
     fadeOut: 0,
+    pitch: 0,
+    tempo: 1,
+    formant: 100,
   },
   start: 0,
   end,
@@ -50,7 +53,7 @@ export type Output = {
   bits: number;
   mono: boolean;
 };
-export type Job = "apply" | "split" | "save";
+export type Job = "apply" | "split" | "save" | "pitch";
 export type RequestData = Output & {
   ch: Float32Array[];
   s: Settings;

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import qrcode from "qrcode-generator";
 
 export const QRGeneratorSection = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -57,6 +56,7 @@ export const QRGeneratorSection = () => {
         return;
       }
       try {
+        const { default: qrcode } = await import("qrcode-generator");
         if (!canvasRef.current) return;
         const ctx = canvasRef.current.getContext("2d");
         if (!ctx) return;

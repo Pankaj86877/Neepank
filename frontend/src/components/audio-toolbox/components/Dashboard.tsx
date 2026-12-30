@@ -32,7 +32,7 @@ export function Dashboard({
           </button>
         </div>
         <div className="toolGrid">
-          {[0, 6, 3, 1, 7, 2, 4, 8, 5].map((id) => {
+          {[0, 6, 3, 1, 7, 2, 4, 8, 5, 10].map((id) => {
             const [, title, , , description] = cards.find(([i]) => i === id)!;
             return (
               <button
@@ -122,7 +122,7 @@ export function Dashboard({
         <section className="formats">
           <h3>File formats</h3>
           {[
-            ["Audio", "MP3, WAV, FLAC, M4A"],
+            ["Audio", "MP3, WAV, FLAC, M4A, OGG"],
             ["Video", "MP4, MOV, WebM"],
             ["Export", "WAV or MP3"],
           ].map(([title, v], i) => (

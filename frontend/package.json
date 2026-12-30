@@ -9,8 +9,12 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/oxipng": "^2.3.0",
+    "@jsquash/png": "^3.1.1",
+    "@jsquash/webp": "^1.5.0",
+    "@squoosh-kit/imagequant": "^0.2.10",
     "@types/qrcode": "^1.5.6",
-    "browser-image-compression": "^2.0.2",
     "cropperjs": "^1.6.2",
     "docx": "^9.19.0",
     "gifshot": "^0.4.5",
@@ -18,8 +22,6 @@
     "imagetracerjs": "^1.2.6",
     "jspdf": "^4.2.1",
     "jszip": "^3.10.2",
-    "localforage": "^1.10.0",
-    "lucide-react": "^1.48.0",
     "next": "16.3.6",
     "pdfjs-dist": "^3.11.174",
     "peerjs": "^1.5.5",

@@ -7,7 +7,7 @@ import { useAppContext } from "@/store/AppContext";
 import { TOOLS_BY_ID } from "@/lib/toolsRegistry";
 import { ConversionLandingEntry } from "@/lib/conversionPages";
 import { toolIcons } from "@/components/icons/toolIcons";
-import { DownloadAdModal, ServiceAdBanner } from "@/components/ads/AdSenseManager";
+import { DownloadAdModal } from "@/components/ads/AdSenseManager";
 
 export const WorkspaceLayout = ({
   children,
@@ -18,7 +18,7 @@ export const WorkspaceLayout = ({
   conversionPage?: ConversionLandingEntry;
   onBackToHome?: () => void;
 }) => {
-  const { activeSection, serviceSwitchSeq, currentPathSlug } = useAppContext();
+  const { activeSection, currentPathSlug } = useAppContext();
   const activeTool = activeSection !== "home" ? TOOLS_BY_ID[activeSection] : undefined;
   const activeConversion =
     conversionPage &&
@@ -61,7 +61,6 @@ export const WorkspaceLayout = ({
           </header>
         )}
         <div className="views">{children}</div>
-        <ServiceAdBanner activeSection={activeSection} switchSeq={serviceSwitchSeq} />
       </main>
       <DownloadAdModal activeSection={activeSection} />
     </div>

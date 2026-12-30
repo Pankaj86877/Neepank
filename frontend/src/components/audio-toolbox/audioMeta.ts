@@ -99,6 +99,15 @@ export const AUDIO_TOOL_ROUTES: AudioToolRouteMeta[] = [
       "Detect the musical key and tempo (BPM) of any audio track locally in your browser.",
   },
   {
+    id: 10,
+    slug: "pitch",
+    path: "/audio-toolbox/pitch",
+    name: "Pitch",
+    title: "Pitch & Tempo Shifter – Audio Toolbox | Neepank",
+    description:
+      "Shift musical key (-12 to +12 semitones) and tempo independently with automatic key & BPM detection, real-time loop preview, A/B comparison, and MP3/WAV export.",
+  },
+  {
     id: 11,
     slug: "joiner",
     path: "/audio-toolbox/joiner",

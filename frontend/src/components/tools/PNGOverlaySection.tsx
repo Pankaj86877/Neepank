@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import JSZip from "jszip";
 
 type PNGFile = {
   id: string;
@@ -225,6 +224,7 @@ export const PNGOverlaySection = () => {
     setIsProcessingAll(true);
     setProgress({ current: 0, total: files.length });
 
+    const JSZip = (await import("jszip")).default;
     const zip = new JSZip();
     
     for (let i = 0; i < files.length; i++) {

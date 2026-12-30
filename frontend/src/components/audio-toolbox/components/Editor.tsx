@@ -18,6 +18,7 @@ import { Controls, ExportPanel } from "./Controls";
 import { Wave } from "./Visuals";
 import { Finder } from "./Finder";
 import { Mixer } from "./Mixer";
+import { PitchPanel } from "./PitchPanel";
 
 const DEFAULT_AUDIO_MODEL_URL =
   process.env.NEXT_PUBLIC_AUDIO_MODEL_URL ||
@@ -78,7 +79,8 @@ export default function Editor({
     [progress, report] = useState<number | null>(null),
     [retryJob, setRetryJob] = useState<Job | null>(null);
   const [, refresh] = useState(0),
-    [halt, stopMixer] = useState(0);
+    [halt, stopMixer] = useState(0),
+    [pitchResetSignal, setPitchResetSignal] = useState(0);
   const worker = useRef<Worker | null>(null);
   const busy = progress !== null;
   useEffect(() => {
@@ -130,6 +132,7 @@ export default function Editor({
     message("");
     rendered(null);
     stopMixer((x) => x + 1);
+    setPitchResetSignal((x) => x + 1);
   }
   useEffect(() => {
     lock(busy);
@@ -160,6 +163,9 @@ export default function Editor({
       setMode(previewMode(i));
     }
     if (i === tab) return;
+    if (i === 10 || tab === 10) {
+      player.pause();
+    }
     setTab(i);
     setMode(
       i === 4 || i === 1
@@ -343,8 +349,22 @@ export default function Editor({
           </button>
         </div>
         <div id="workspace">
-          <div id="left">
-            <div className="panel compactPlayer" id="player">
+          {tab === 10 ? (
+            <PitchPanel
+              ctx={ctx}
+              audio={audio}
+              name={name}
+              video={video}
+              semitones={s.pitch}
+              tempo={s.tempo}
+              formant={s.formant}
+              resetSignal={pitchResetSignal}
+              onChangeParams={(patch) => set((prev) => ({ ...prev, ...patch }))}
+              onChooseFile={() => change(10)}
+            />
+          ) : (
+            <div id="left">
+              <div className="panel compactPlayer" id="player">
               <div className="align trackHeader">
                 <div className="grow">
                   <h3 id="track">{name}</h3>
@@ -385,9 +405,9 @@ export default function Editor({
             </div>
             <div className="panel">
               <div id="controls">
-                <h3>
+                <h1 className="editorToolTitle">
                   {cards.find(([i]) => i === active)?.[1] || items[tab][0]}
-                </h3>
+                </h1>
                 {tab === 4 && transport}
                 {tab === 5 && (
                   <div
@@ -468,11 +488,18 @@ export default function Editor({
               </div>
             </div>
           </div>
+          )}
           <ExportPanel
             options={options}
             set={configure}
             stems={tab === 5}
-            save={() => (dirty ? execute("apply", null, true) : run("save"))}
+            save={() =>
+              tab === 10
+                ? execute("pitch", null, false)
+                : dirty
+                  ? execute("apply", null, true)
+                  : run("save")
+            }
           />
         </div>
       </div>

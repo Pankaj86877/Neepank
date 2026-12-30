@@ -82,7 +82,7 @@ function ExportMockup() {
       onClose={() => setRunning(false)}
     >
       <div className={styles.head}>
-        <img src="/audio-assets/logo.png" width="111" alt="Neepank" />
+        <img src="/audio-assets/logo.webp" width={111} height={25} alt="Neepank" />
         <span>Export preview</span>
         <button
           aria-label="Close preview"

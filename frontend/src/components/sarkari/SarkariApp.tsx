@@ -1404,9 +1404,12 @@ export function SarkariApp({ initialPage }: { initialPage: SarkariPageId }) {
           <div className="nk-nav-inner">
             <Link href="/" className="nk-brand" aria-label="Neepank Toolbox Home">
               <img
-                src="/landing/assets/neepank-logo.png"
+                src="/landing/assets/neepank-logo.webp"
                 alt="Neepank Toolbox"
                 className="nk-brand-logo-img"
+                width={143}
+                height={32}
+                decoding="async"
               />
             </Link>
 
@@ -1649,11 +1652,13 @@ export function SarkariApp({ initialPage }: { initialPage: SarkariPageId }) {
           <div className="nk-footer-inner">
             <div className="nk-footer-brand">
               <img
-                src="/landing/assets/neepank-logo.png"
+                src="/landing/assets/neepank-logo.webp"
                 alt="Neepank Toolbox"
                 className="nk-footer-logo-img"
-                width={120}
+                width={116}
                 height={26}
+                loading="lazy"
+                decoding="async"
                 style={{
                   height: "26px",
                   maxHeight: "26px",
@@ -1668,6 +1673,15 @@ export function SarkariApp({ initialPage }: { initialPage: SarkariPageId }) {
               Built for students, professionals, designers and developers.
             </p>
             <div className="nk-footer-links">
+              <Link href="/about" className="nk-footer-link">
+                About
+              </Link>
+              <Link href="/contact" className="nk-footer-link">
+                Contact Us
+              </Link>
+              <Link href="/terms" className="nk-footer-link">
+                Terms
+              </Link>
               <Link href="/privacy-policy" className="nk-footer-link">
                 Privacy Policy
               </Link>

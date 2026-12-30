@@ -4,16 +4,6 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { TOOLS_BY_ID } from "@/lib/toolsRegistry";
 import { trackEvent } from "@/lib/analytics";
 
-export const ADSENSE_CLIENT_ID = "ca-pub-7410782710361997";
-export const ADSENSE_TAB_SLOT = process.env.NEXT_PUBLIC_ADSENSE_TAB_SLOT || "";
-export const ADSENSE_DOWNLOAD_SLOT = process.env.NEXT_PUBLIC_ADSENSE_DOWNLOAD_SLOT || "";
-
-declare global {
-  interface Window {
-    adsbygoogle?: Array<Record<string, unknown>>;
-  }
-}
-
 export function notifyFileDownload(fileName?: string) {
   if (typeof window === "undefined") return;
   window.dispatchEvent(
@@ -22,91 +12,6 @@ export function notifyFileDownload(fileName?: string) {
     })
   );
 }
-
-interface AdSenseSlotProps {
-  slotId?: string;
-  format?: "auto" | "horizontal" | "rectangle";
-  className?: string;
-  style?: React.CSSProperties;
-}
-
-export const AdSenseSlot: React.FC<AdSenseSlotProps> = ({
-  slotId,
-  format = "auto",
-  className = "",
-  style,
-}) => {
-  const insRef = useRef<HTMLModElement | null>(null);
-
-  useEffect(() => {
-    if (!slotId) return;
-    const el = insRef.current;
-    if (!el) return;
-    if (el.getAttribute("data-adsbygoogle-status")) return;
-
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (err) {
-      // Ignore AdSense push errors during local dev or ad-blocker runs
-      void err;
-    }
-  }, [slotId]);
-
-  if (!slotId) {
-    return null;
-  }
-
-  return (
-    <ins
-      ref={insRef}
-      className={`adsbygoogle ${className}`.trim()}
-      style={{ display: "block", ...style }}
-      data-ad-client={ADSENSE_CLIENT_ID}
-      data-ad-slot={slotId}
-      data-ad-format={format}
-      data-full-width-responsive="true"
-    />
-  );
-};
-
-export const ServiceAdBanner = ({
-  activeSection,
-  switchSeq,
-}: {
-  activeSection: string;
-  switchSeq: number;
-}) => {
-  if (!activeSection || activeSection === "home") {
-    return null;
-  }
-
-  if (!ADSENSE_TAB_SLOT) {
-    // Auto Ads container: zero height unless Google Auto Ads populates it
-    return (
-      <div
-        className="tool-ad-strip-auto"
-        data-ad-client={ADSENSE_CLIENT_ID}
-        data-ad-service={activeSection}
-        data-ad-seq={switchSeq}
-        aria-label="Advertisement"
-      />
-    );
-  }
-
-  return (
-    <aside className="tool-ad-strip" aria-label="Advertisement">
-      <span className="tool-ad-label">Ad</span>
-      <div className="tool-ad-frame">
-        <AdSenseSlot
-          key={`tab-${activeSection}-${switchSeq}`}
-          slotId={ADSENSE_TAB_SLOT}
-          format="horizontal"
-          style={{ width: "100%", minHeight: "60px", maxHeight: "90px" }}
-        />
-      </div>
-    </aside>
-  );
-};
 
 interface DownloadModalState {
   fileName: string;
@@ -157,7 +62,7 @@ export const DownloadAdModal = ({ activeSection }: { activeSection: string }) =>
           const fileName = this.getAttribute("download") || this.download || "file";
           openForDownload(fileName);
         }
-      } catch (e) {}
+      } catch {}
       return origClick.apply(this);
     };
 
@@ -235,26 +140,10 @@ export const DownloadAdModal = ({ activeSection }: { activeSection: string }) =>
           </button>
         </div>
 
-        <div className="dl-ad-slot-box" aria-label="Sponsored Advertisement">
-          <span className="dl-ad-tag">Advertisement</span>
-          {ADSENSE_DOWNLOAD_SLOT ? (
-            <AdSenseSlot
-              key={`dl-${modalState.seq}`}
-              slotId={ADSENSE_DOWNLOAD_SLOT}
-              format="rectangle"
-              style={{ width: "100%", minHeight: "250px" }}
-            />
-          ) : (
-            <div
-              className="dl-ad-auto-host"
-              data-ad-client={ADSENSE_CLIENT_ID}
-              data-ad-trigger="download"
-            >
-              <p className="dl-ad-auto-note">
-                Your file has been saved locally in your browser without cloud uploads.
-              </p>
-            </div>
-          )}
+        <div className="dl-ad-note-box">
+          <p className="dl-ad-auto-note">
+            Your file has been saved locally in your browser without cloud uploads.
+          </p>
         </div>
 
         <div className="dl-ad-footer">

@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-
-import Cropper from "react-cropper";
-import "cropperjs/dist/cropper.css";
+import dynamic from "next/dynamic";
 import { classifyPdfError } from "@/lib/pdfTableExtractor";
+
+const OCRCropper = dynamic(
+  () => import("./OCRCropper").then((mod) => mod.OCRCropper),
+  { ssr: false }
+);
 
 type OCRMode = "direct" | "crop";
 
@@ -338,19 +341,7 @@ export const OCRSection = () => {
 
           {imageSrc && mode === "crop" && (
             <div style={{ width: '100%', height: '100%' }}>
-              <Cropper
-                key={imageSrc}
-                src={imageSrc}
-                style={{ height: '100%', width: "100%" }}
-                initialAspectRatio={NaN}
-                guides={true}
-                ref={cropperRef}
-                viewMode={1}
-                dragMode="crop"
-                autoCropArea={0.8}
-                background={false}
-                zoomable={true}
-              />
+              <OCRCropper src={imageSrc} cropperRef={cropperRef} />
             </div>
           )}
 

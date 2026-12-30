@@ -23,6 +23,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${PRODUCTION_BASE_URL}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${PRODUCTION_BASE_URL}/contact`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${PRODUCTION_BASE_URL}/terms`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${PRODUCTION_BASE_URL}/privacy-policy`,
       lastModified,
       changeFrequency: "monthly",
@@ -36,6 +54,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${PRODUCTION_BASE_URL}/audio-toolbox`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${PRODUCTION_BASE_URL}/social-media-toolbox`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,

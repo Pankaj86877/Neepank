@@ -8,6 +8,8 @@ const palette = [
   ["#ffacbb", "#fb3879"],
   ["#9fdcff", "#4674ff"],
   ["#fff594", "#f79923"],
+  ["#e09eff", "#8b5cf6"],
+  ["#ff92e0", "#c026d3"],
 ];
 export function toolColor(id: number) {
   return palette[id][0];
@@ -237,6 +239,15 @@ export function ToolArt({ id }: { id: number }) {
           </g>
           <path d="M22 22h96M22 78h96" stroke={paint} strokeWidth="5" />
           <path fill="white" d="M63 5h14l-7 11ZM63 95h14l-7-11Z" />
+        </>
+      )}
+      {id === 10 && (
+        <>
+          <path d="M52 67V25l42-8v40" stroke={paint} strokeWidth="5.5" />
+          <ellipse cx="44" cy="68" rx="11" ry="8" fill={high} />
+          <ellipse cx="86" cy="58" rx="11" ry="8" fill={paint} />
+          <path className="slideArt" d="M113 24l7-8 7 8M120 16v28" stroke="white" strokeWidth="3.5" />
+          <path className="slideArt" d="M18 68l7 8 7-8M25 76V48" stroke={high} strokeWidth="3.5" />
         </>
       )}
     </svg>

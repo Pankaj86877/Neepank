@@ -339,6 +339,8 @@ export const Sidebar = ({ onBackToHome }: { onBackToHome?: () => void }) => {
                   : "/neepank-toolbox-logo.png"
               }
               alt="Neepank Toolbox"
+              width={isSidebarCollapsed ? 28 : 135}
+              height={isSidebarCollapsed ? 22 : 45}
               style={{
                 width: isSidebarCollapsed ? "28px" : "135px",
                 height: "auto",

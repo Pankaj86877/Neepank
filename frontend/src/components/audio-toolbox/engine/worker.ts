@@ -1,4 +1,5 @@
 import { combineMusic } from "./stems";
+import { processPitchBuffer } from "./pitch";
 import {
   defaults,
   processPCM,
@@ -258,12 +259,66 @@ async function split(ch: Float32Array[], modelUrl?: string) {
   send({ done: true });
 }
 
+function encodeAndSend(
+  ch: Float32Array[],
+  sr: number,
+  rate: number,
+  bits: number,
+  mono: boolean,
+  format: "WAV" | "MP3",
+  s: RequestData["s"],
+  baseProgress: number,
+) {
+  report(baseProgress, "Encoding " + format + "…");
+  if (mono && ch.length === 2) ch = [ch[0].map((v, i) => (v + ch[1][i]) / 2)];
+  if (rate !== sr) ch = ch.map((x) => resample(x, sr, rate));
+  if (format === "WAV") {
+    return send({
+      file: new Blob([wav(ch, rate, bits, s.dither, s.shaping)], {
+        type: "audio/wav",
+      }),
+    });
+  }
+  importScripts("/audio-assets/lame.min.js");
+  const enc = new lamejs.Mp3Encoder(ch.length, rate, bits);
+  const parts: Int8Array[] = [];
+  for (let i = 0; i < ch[0].length; i += 1152) {
+    const block = ch.map((x) =>
+      Int16Array.from(x.subarray(i, i + 1152), (v) =>
+        clamp(Math.round(v * 32767), -32768, 32767),
+      ),
+    );
+    const bytes = enc.encodeBuffer(...block);
+    if (bytes.length) parts.push(bytes);
+    if (i % (1152 * 50) === 0) {
+      report(
+        baseProgress + ((98 - baseProgress) * i) / ch[0].length,
+        "Encoding MP3…",
+      );
+    }
+  }
+  parts.push(enc.flush());
+  send({ file: new Blob(parts as BlobPart[], { type: "audio/mpeg" }) });
+}
+
 self.onmessage = async ({
   data: { ch, s, job, rate, bits, mono, format, modelUrl },
 }: MessageEvent<RequestData>) => {
   try {
     const sr = 44100;
     if (job === "split") return await split(ch, modelUrl);
+    if (job === "pitch") {
+      report(5, "Shifting pitch & preserving formants locally…");
+      const shifted = processPitchBuffer(
+        ch,
+        sr,
+        s.pitch ?? 0,
+        s.tempo ?? 1,
+        s.formant ?? 100,
+        (pct) => report(5 + pct * 0.48, "Rendering polyphonic phase vocoder…"),
+      );
+      return encodeAndSend(shifted, sr, rate, bits, mono, format, s, 55);
+    }
     if (job === "apply") {
       const opts = { ...defaults, ...s };
       if (s.lp) for (const x of ch) filter(x, coeff("lp", s.lp, sr));
@@ -279,31 +334,7 @@ self.onmessage = async ({
       );
       return;
     }
-    report(10, "Encoding " + format + "…");
-    if (mono && ch.length === 2) ch = [ch[0].map((v, i) => (v + ch[1][i]) / 2)];
-    if (rate !== sr) ch = ch.map((x) => resample(x, sr, rate));
-    if (format === "WAV")
-      return send({
-        file: new Blob([wav(ch, rate, bits, s.dither, s.shaping)], {
-          type: "audio/wav",
-        }),
-      });
-    importScripts("/audio-assets/lame.min.js");
-    const enc = new lamejs.Mp3Encoder(ch.length, rate, bits);
-    const parts: Int8Array[] = [];
-    for (let i = 0; i < ch[0].length; i += 1152) {
-      const block = ch.map((x) =>
-        Int16Array.from(x.subarray(i, i + 1152), (v) =>
-          clamp(Math.round(v * 32767), -32768, 32767),
-        ),
-      );
-      const bytes = enc.encodeBuffer(...block);
-      if (bytes.length) parts.push(bytes);
-      if (i % (1152 * 50) === 0)
-        report(15 + (80 * i) / ch[0].length, "Encoding MP3…");
-    }
-    parts.push(enc.flush());
-    send({ file: new Blob(parts as BlobPart[], { type: "audio/mpeg" }) });
+    encodeAndSend(ch, sr, rate, bits, mono, format, s, 10);
   } catch (e) {
     send({ error: e instanceof Error ? e.message : String(e) });
   }

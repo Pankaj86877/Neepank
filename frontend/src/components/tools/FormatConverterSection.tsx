@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import JSZip from "jszip";
 
 type FileObj = {
   id: string;
@@ -227,6 +226,7 @@ export const FormatConverterSection = () => {
         link.href = result.dataUrl;
         link.click();
       } else {
+        const JSZip = (await import("jszip")).default;
         const zip = new JSZip();
         const folder = zip.folder("batch-converted");
         

@@ -551,11 +551,20 @@ export function ExamPrepWorkspace({ onRegisterLeaveGuard }: ExamPrepWorkspacePro
       } catch {}
     });
 
+    const requestedView = new URLSearchParams(window.location.search).get("view");
+    const initialView: ExamViewId =
+      requestedView === "mock-tests"
+        ? "hub"
+        : requestedView === "upload-paper"
+          ? "upload"
+          : "dashboard";
     window.history.replaceState(
-      { epSession: epSessionRef.current, epView: "dashboard", epPrev: null },
+      { epSession: epSessionRef.current, epView: initialView, epPrev: null },
       ""
     );
-    document.title = `${VIEW_NAMES.dashboard} · Neepank Exam Prep`;
+    queueMicrotask(() => {
+      if (!cancelled) displayView(initialView, null);
+    });
 
     const onPopState = (ev: PopStateEvent) => {
       const openDialog = document.querySelector<HTMLDialogElement>("dialog.ep-dialog[open]");

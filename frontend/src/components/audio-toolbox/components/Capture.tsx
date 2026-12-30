@@ -81,7 +81,7 @@ export function Joiner({
         if (!busy) void add(Array.from(e.dataTransfer.files));
       }}
     >
-      <h2>Joiner</h2>
+      <h1 className="captureToolTitle">Joiner</h1>
       <p>
         Add two or more clips, arrange them in order, then open the joined track
         to listen or export.
@@ -244,7 +244,7 @@ export function Recorder({ open }: { open: Open }) {
   }
   return (
     <section className="panel captureTool">
-      <h2>Recorder</h2>
+      <h1 className="captureToolTitle">Recorder</h1>
       <p>
         Record up to 20 minutes on this device. Save your take before leaving
         this tool.

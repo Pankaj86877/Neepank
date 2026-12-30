@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     "public/audio-assets/**",
     "public/exam-prep/**",
     "public/sarkari-assets/**",
+    "public/pdf.worker.min.js",
+    "public/resizer-codecs/**",
   ]),
 ]);
 

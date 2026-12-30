@@ -1,122 +1,16 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
+import { StaticPageShell } from "@/components/StaticPageShell";
 
 export const PrivacyPolicyView: React.FC = () => {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("neepank-theme");
-      if (saved === "dark" || saved === "light") {
-        document.documentElement.setAttribute("data-theme", saved);
-        queueMicrotask(() => setTheme(saved));
-        return;
-      }
-    } catch {}
-
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      document.documentElement.setAttribute("data-theme", "dark");
-      queueMicrotask(() => setTheme("dark"));
-    } else {
-      document.documentElement.setAttribute("data-theme", "light");
-      queueMicrotask(() => setTheme("light"));
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("neepank-theme", next);
-    } catch {}
-  };
-
   return (
-    <div className="nk-landing" data-theme={theme} id="top">
-      <header className="nk-header" role="banner">
-        <div className="nk-container">
-          <div className="nk-nav-inner">
-            <Link href="/" className="nk-brand" aria-label="Neepank Toolbox Home">
-              <img
-                src="/landing/assets/neepank-logo.png"
-                alt="Neepank Toolbox"
-                className="nk-brand-logo-img"
-              />
-            </Link>
-
-            <nav className="nk-nav-links" aria-label="Main Navigation">
-              <Link href="/#popular-tools" className="nk-nav-link">
-                Popular
-              </Link>
-              <Link href="/#tools" className="nk-nav-link">
-                All Tools
-              </Link>
-              <Link href="/#how-it-works" className="nk-nav-link">
-                How it works
-              </Link>
-              <Link href="/#faq" className="nk-nav-link">
-                FAQ
-              </Link>
-
-              <button
-                type="button"
-                className="nk-theme-toggle nk-nav-theme-btn"
-                onClick={toggleTheme}
-                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-                title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              >
-                <svg
-                  className="nk-theme-svg nk-theme-sun"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="5" />
-                  <line x1="12" y1="1" x2="12" y2="3" />
-                  <line x1="12" y1="21" x2="12" y2="23" />
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                  <line x1="1" y1="12" x2="3" y2="12" />
-                  <line x1="21" y1="12" x2="23" y2="12" />
-                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                </svg>
-                <svg
-                  className="nk-theme-svg nk-theme-moon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
-              </button>
-            </nav>
-          </div>
-        </div>
-      </header>
-
-      <main className="nk-legal-main">
-        <div className="nk-container">
-          <div className="nk-legal-card">
-            <div className="nk-legal-top">
-              <Link href="/" className="nk-legal-back">
-                ← Back to Home
-              </Link>
-              <span className="nk-legal-updated">Last updated: December 28, 2026</span>
-            </div>
-
-            <h1 className="nk-legal-h1">Privacy Policy</h1>
+    <StaticPageShell
+      currentPath="/privacy-policy"
+      updatedLabel="Last updated: December 28, 2026"
+    >
+      <h1 className="nk-legal-h1">Privacy Policy</h1>
 
             <section className="nk-legal-section">
               <h2>1. Introduction</h2>
@@ -342,37 +236,6 @@ export const PrivacyPolicyView: React.FC = () => {
               </p>
               <p>We will make reasonable efforts to respond to privacy-related enquiries.</p>
             </section>
-          </div>
-        </div>
-      </main>
-
-      <footer className="nk-footer" role="contentinfo">
-        <div className="nk-container">
-          <div className="nk-footer-inner">
-            <div className="nk-footer-brand">
-              <img
-                src="/landing/assets/neepank-logo.png"
-                alt="Neepank Toolbox"
-                className="nk-footer-logo-img"
-                width={120}
-                height={26}
-              />
-            </div>
-            <p className="nk-footer-line">
-              Built for students, professionals, designers and developers.
-            </p>
-            <div className="nk-footer-links">
-              <Link href="/privacy-policy" className="nk-footer-link">
-                Privacy Policy
-              </Link>
-              <a href="#top" className="nk-back-top" aria-label="Back to top">
-                <span>Back to top</span>
-                <span aria-hidden="true">↑</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </StaticPageShell>
   );
 };

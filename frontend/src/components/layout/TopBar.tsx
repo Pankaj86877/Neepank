@@ -19,9 +19,9 @@ export const TopBar = ({ onBackToHome }: { onBackToHome?: () => void }) => {
   const [isOnline, setIsOnline] = useState(true);
 
   useEffect(() => {
-    setIsOnline(navigator.onLine);
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
+    queueMicrotask(() => setIsOnline(navigator.onLine));
 
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);

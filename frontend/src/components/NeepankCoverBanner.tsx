@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { TOOLS_REGISTRY } from "@/lib/toolsRegistry";
 import { trackEvent } from "@/lib/analytics";
 
 interface CoverSlideMeta {
@@ -58,23 +57,19 @@ export const NeepankCoverBanner: React.FC = () => {
   const currentSlide = COVER_SLIDES[activeIndex];
 
   return (
-    <div className="nk-cover-band" id="hero">
+    <div className="nk-cover-band">
       <div className="nk-container">
         <section className="np-cover" aria-label="Neepank online tools">
           <div className="np-inner">
             <div className="np-copy">
-              <h1>
-                Your Everyday
-                <br />
-                <span>Digital Toolbox</span>
+              <h1 className="tb-card-heading">
+                Neepank <span>Toolbox</span>
               </h1>
-              <p>
-                Convert, create, edit, extract and share with free online tools — all in one place.
-              </p>
+              <p>PDF, images and everyday files.</p>
               <p className="np-cta-row">
-                <a href="#tools">
-                  Explore all {TOOLS_REGISTRY.length} free tools →
-                </a>
+                <Link href="/neepank-toolbox" prefetch={false}>
+                  Open toolbox →
+                </Link>
               </p>
             </div>
 
@@ -393,6 +388,7 @@ export const NeepankCoverBanner: React.FC = () => {
                 </button>
                 <Link
                   href={`/${currentSlide.path}`}
+                  prefetch={false}
                   onFocus={() => setIsPlaying(false)}
                   onMouseEnter={() => setIsPlaying(false)}
                   onClick={() =>

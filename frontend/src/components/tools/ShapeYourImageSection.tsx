@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useImageUpload } from "@/hooks/useImageUpload";
-import { UploadOverlay } from "./UploadOverlay";
 
 export const ShapeYourImageSection = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -26,7 +25,6 @@ export const ShapeYourImageSection = () => {
 
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
-  const [showUploadOverlay, setShowUploadOverlay] = useState(false);
   const hasDragged = useRef(false);
   const pinchStateRef = useRef<{ dist: number; scale: number } | null>(null);
 

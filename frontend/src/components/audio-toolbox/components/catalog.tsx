@@ -95,6 +95,13 @@ export const cards: [number, string, string, string?, string?][] = [
     "Estimate the musical key and tempo of a song.",
   ],
   [
+    10,
+    "Pitch",
+    "#f472d0",
+    "M9 18V5l12-2v13M9 9l12-2M6 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0M21 16a3 3 0 1 1-6 0a3 3 0 0 1 6 0",
+    "Shift pitch (-12 to +12 semitones) and tempo independently with real-time loop playback.",
+  ],
+  [
     11,
     "Joiner",
     "#5fbdff",

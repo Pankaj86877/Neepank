@@ -1,8 +1,40 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Inter, Space_Grotesk, Syne, JetBrains_Mono } from "next/font/google";
 import { HOMEPAGE_SEO, OG_IMAGE_URL, PRODUCTION_BASE_URL } from "@/lib/toolsRegistry";
-import "./globals.css";
 import "./landing.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-inter",
+  preload: true,
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  display: "swap",
+  variable: "--font-space-grotesk",
+  preload: true,
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["500", "700", "800"],
+  display: "swap",
+  variable: "--font-syne",
+  preload: false,
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
+  preload: false,
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -70,27 +102,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@500;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-        />
-      </head>
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${syne.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <body className="antialiased" suppressHydrationWarning>
-        <Script
-          id="gtm-script"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-PJ4XC9JP"
-          strategy="beforeInteractive"
-        />
-        <Script id="gtm-datalayer" strategy="beforeInteractive">
+        <Script id="gtm-datalayer" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`}
         </Script>
         <Script
-          id="adsense-script"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7410782710361997"
-          crossOrigin="anonymous"
-          strategy="beforeInteractive"
+          id="gtm-script"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PJ4XC9JP"
+          strategy="lazyOnload"
         />
         {children}
       </body>

@@ -2,6 +2,7 @@
 
 import React from "react";
 import dynamic from "next/dynamic";
+import "@/app/globals.css";
 import { AppProvider, useAppContext } from "@/store/AppContext";
 import { WorkspaceLayout } from "./layout/WorkspaceLayout";
 import { HomeView } from "./HomeView";

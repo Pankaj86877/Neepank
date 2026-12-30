@@ -87,7 +87,7 @@ export default function AudioToolboxApp({
   const input = useRef<HTMLInputElement>(null),
     guide = useRef<HTMLDialogElement>(null),
     context = useRef<AudioContext | null>(null),
-    choice = useRef(0),
+    choice = useRef(initialToolId >= 0 ? initialToolId : 0),
     loading = useRef(false);
   const [media, setMedia] = useState<Media | null>(null),
     [audioCtx, setAudioCtx] = useState<AudioContext | null>(null),
@@ -99,7 +99,11 @@ export default function AudioToolboxApp({
     if (!input.current) return;
     choice.current = i;
     input.current.accept =
-      i === 6 ? videoTypes : "audio/*,.mp3,.wav,.flac,.m4a,.ogg," + videoTypes;
+      i === 6
+        ? videoTypes
+        : i === 10
+          ? ".mp3,.wav,.m4a,.flac,.ogg,audio/*"
+          : "audio/*,.mp3,.wav,.flac,.m4a,.ogg," + videoTypes;
     input.current.value = "";
     input.current.click();
   }
@@ -216,8 +220,10 @@ export default function AudioToolboxApp({
                   <span className="desktopTitle">Dashboard</span>
                   <img
                     className="mobileBrand"
-                    src="/audio-assets/logo.png"
+                    src="/audio-assets/logo.webp"
                     alt="Neepank"
+                    width={111}
+                    height={25}
                   />
                 </>
               )}
