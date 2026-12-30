@@ -481,7 +481,7 @@
     width: 110px;
   }
 
-  .nk-audio-shell nav a:nth-of-type(2) {
+  .nk-audio-shell header nav a:nth-of-type(2) {
     display: none;
   }
 
@@ -3983,12 +3983,14 @@ body:has(.nk-audio-shell.dark:has(.toolBoard)) {
   text-decoration: underline;
 }
 
+.nk-audio-shell .shell nav.audioSeoLinksBar,
 .nk-audio-shell .audioSeoLinksBar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  height: auto;
   padding: 6px 2px 4px;
+  gap: 10px;
   font-size: 13px;
 }
 
@@ -4235,4 +4237,328 @@ body:has(.nk-audio-shell.dark:has(.toolBoard)) {
   to {
     opacity: 1;
   }
+}
+
+/* Audio Toolbox — Amazon Affiliate Sidebar & Relocated Info Row */
+.nk-audio-shell .dashWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nk-audio-shell .dashGrid {
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 356px);
+}
+
+@media (max-width: 1000px) {
+  .nk-audio-shell .dashGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nk-audio-shell .dashGrid .rightRail.affiliateRail,
+.nk-audio-shell.dark .dashGrid .rightRail.affiliateRail {
+  display: block;
+  width: 100%;
+  grid-template-columns: 1fr;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.nk-audio-shell .affiliatePanel {
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  background: linear-gradient(180deg, #0d1624 0%, #0d1320 45%, #0c111b 100%);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+
+.nk-audio-shell:not(.dark) .affiliatePanel {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.nk-audio-shell .affiliateHeader {
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: radial-gradient(
+      ellipse at 85% 0%,
+      rgba(14, 165, 233, 0.14),
+      transparent 65%
+    ),
+    rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nk-audio-shell:not(.dark) .affiliateHeader {
+  background: radial-gradient(
+      ellipse at 85% 0%,
+      rgba(14, 165, 233, 0.1),
+      transparent 65%
+    ),
+    #ffffff;
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+.nk-audio-shell .affiliateEyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #22d3ee;
+}
+
+.nk-audio-shell:not(.dark) .affiliateEyebrow {
+  color: #0284c7;
+}
+
+.nk-audio-shell .affiliateHeader h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.nk-audio-shell .affiliateHeader p {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
+.nk-audio-shell .affiliateBodyWrap {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nk-audio-shell .affiliateList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nk-audio-shell .affiliateCard {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.025);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nk-audio-shell:not(.dark) .affiliateCard {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.nk-audio-shell .affiliateCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.36);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.nk-audio-shell:not(.dark) .affiliateCard:hover {
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+}
+
+.nk-audio-shell .affiliateCardTop {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.nk-audio-shell .affiliateThumb {
+  flex: 0 0 84px;
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.nk-audio-shell .affiliateThumb img {
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  object-fit: contain;
+  display: block;
+}
+
+.nk-audio-shell .affiliateSvgArt {
+  width: 70px;
+  height: 70px;
+  display: block;
+}
+
+.nk-audio-shell .affiliateMeta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nk-audio-shell .affiliateCategory {
+  font-size: 9.8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.62;
+  line-height: 1.3;
+}
+
+.nk-audio-shell .affiliateMeta h3 {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nk-audio-shell .affiliateMeta p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.72;
+}
+
+.nk-audio-shell .affiliateBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #f8fafc;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 78, 99, 0.72) 0%,
+    rgba(30, 58, 72, 0.62) 100%
+  );
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  transition: filter 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+
+.nk-audio-shell:not(.dark) .affiliateBtn {
+  color: #ffffff;
+  background: linear-gradient(90deg, #0e7490 0%, #0369a1 100%);
+  border-color: rgba(3, 105, 161, 0.45);
+}
+
+.nk-audio-shell .affiliateBtn:hover:not(:disabled) {
+  filter: brightness(1.12);
+  border-color: rgba(56, 189, 248, 0.52);
+  transform: translateY(-1px);
+}
+
+.nk-audio-shell .affiliateBtnDisabled {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(248, 250, 252, 0.58);
+  cursor: not-allowed;
+}
+
+.nk-audio-shell:not(.dark) .affiliateBtnDisabled {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: rgba(15, 23, 42, 0.5);
+}
+
+.nk-audio-shell .affiliateDisclosure {
+  margin: 2px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  line-height: 1.45;
+  opacity: 0.62;
+  text-align: left;
+}
+
+.nk-audio-shell:not(.dark) .affiliateDisclosure {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+.nk-audio-shell .dashBelowGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .nk-audio-shell .dashBelowGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nk-audio-shell .dashBelowCard {
+  margin: 0 !important;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, currentColor 11%, transparent);
+  background: color-mix(in srgb, currentColor 2.5%, transparent);
+}
+
+.nk-audio-shell .dashBelowCard h3 {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.nk-audio-shell .dashFormatRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.nk-audio-shell .shell nav.audioQuickLinksPills,
+.nk-audio-shell .audioQuickLinksPills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  height: auto;
+  padding: 0;
+  gap: 8px;
+}
+
+.nk-audio-shell .audioQuickLinksPills a {
+  padding: 5.5px 10.5px;
+  border-radius: 999px;
+  font-size: 12.2px;
+  border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+  background: color-mix(in srgb, currentColor 2.5%, transparent);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.nk-audio-shell .audioQuickLinksPills a:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.nk-audio-shell:not(.dark) .audioQuickLinksPills a:hover {
+  border-color: #0284c7;
+  color: #0284c7;
 }

@@ -10,7 +10,8 @@ export type AnalyticsEventName =
   | "category_select"
   | "popular_tool_click"
   | "related_tool_click"
-  | "explore_tools_click";
+  | "explore_tools_click"
+  | "affiliate_click";
 
 export interface AnalyticsEventParams {
   tool_name?: string;
@@ -18,6 +19,13 @@ export interface AnalyticsEventParams {
   source_section?: string;
   processing_status?: "started" | "success" | "error";
   device_type?: "mobile" | "tablet" | "desktop";
+}
+
+export interface AffiliateClickParams {
+  product_name: string;
+  product_category: string;
+  affiliate_url: string;
+  page_location?: string;
 }
 
 declare global {
@@ -70,5 +78,36 @@ export function trackEvent(
     }
   } catch {
     // Ignore analytics errors so tool workflows remain uninterrupted
+  }
+}
+
+/**
+ * Fires a deduplicated GA4/dataLayer affiliate_click event with required product parameters.
+ */
+export function trackAffiliateClick(params: AffiliateClickParams): void {
+  if (typeof window === "undefined") return;
+
+  const pageLocation = params.page_location || window.location.href;
+  const dedupeKey = `affiliate_click:${params.product_name}:${params.affiliate_url}`;
+  const now = Date.now();
+  const prev = lastEventTimestamps.get(dedupeKey) || 0;
+  if (now - prev < 1000) return;
+  lastEventTimestamps.set(dedupeKey, now);
+
+  const payload = {
+    product_name: params.product_name,
+    product_category: params.product_category,
+    affiliate_url: params.affiliate_url,
+    page_location: pageLocation,
+  };
+
+  try {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", payload);
+    } else if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({ event: "affiliate_click", ...payload });
+    }
+  } catch {
+    // Ignore analytics errors so navigation remains uninterrupted
   }
 }
