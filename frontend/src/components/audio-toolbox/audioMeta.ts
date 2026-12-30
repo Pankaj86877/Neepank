@@ -85,9 +85,9 @@ export const AUDIO_TOOL_ROUTES: AudioToolRouteMeta[] = [
     slug: "ai-stem-splitter",
     path: "/audio-toolbox/ai-stem-splitter",
     name: "AI Stem Splitter",
-    title: "AI Stem Splitter – Audio Toolbox | Neepank",
+    title: "Free AI Stem Splitter & Vocal Remover Online | Neepank",
     description:
-      "Split vocals, drums, bass, and instruments into individual WAV stems privately on your device.",
+      "Split songs into vocals, drums, bass and instrumental stems with Neepank's free AI Stem Splitter. Process audio locally in your browser without uploading files.",
   },
   {
     id: 9,

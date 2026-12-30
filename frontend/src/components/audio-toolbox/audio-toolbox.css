@@ -1191,8 +1191,14 @@
   color: var(--tone);
 }
 
+.nk-audio-shell .clip > div {
+  width: 100%;
+  height: 100%;
+}
+
 .nk-audio-shell .clip canvas {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
@@ -3791,4 +3797,434 @@ body:has(.nk-audio-shell.dark:has(.toolBoard)) {
 .nk-audio-shell .audio-social-linkedin:hover {
   color: #0a66c2;
   border-color: #0a66c2;
+}
+
+.nk-audio-shell .audioSsrHero {
+  margin-bottom: 18px;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+.nk-audio-shell .audioSsrHero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+}
+
+.nk-audio-shell .audioSsrHero p {
+  margin: 0 0 16px;
+  opacity: 0.82;
+  max-width: 72ch;
+}
+
+.nk-audio-shell .audioSeoContent {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nk-audio-shell .audioSeoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 780px) {
+  .nk-audio-shell .audioSeoGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nk-audio-shell .audioSeoCard {
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  background: color-mix(in srgb, currentColor 2.5%, transparent);
+}
+
+.nk-audio-shell .audioSeoCard h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.nk-audio-shell .audioSeoCard p,
+.nk-audio-shell .audioSeoCard li {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.88;
+}
+
+.nk-audio-shell .audioSeoCard p {
+  margin: 0 0 10px;
+}
+
+.nk-audio-shell .audioSeoCard p:last-child {
+  margin-bottom: 0;
+}
+
+.nk-audio-shell .audioSeoCard ol,
+.nk-audio-shell .audioSeoCard ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nk-audio-shell .audioSeoCard a {
+  color: #38bdf8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.nk-audio-shell:not(.dark) .audioSeoCard a {
+  color: #0284c7;
+}
+
+.nk-audio-shell .audioSeoFaqList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nk-audio-shell .audioSeoFaqItem {
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  padding: 12px 14px;
+}
+
+.nk-audio-shell .audioSeoFaqItem summary {
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 600;
+  list-style-position: inside;
+}
+
+.nk-audio-shell .audioSeoFaqItem p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: 0.86;
+}
+
+.nk-audio-shell .audioSeoLinksGrid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.nk-audio-shell .audioSeoLinkItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.nk-audio-shell .audioSeoLinkItem:hover {
+  transform: translateY(-1px);
+  border-color: #38bdf8;
+}
+
+.nk-audio-shell .audioSeoLinkItem strong {
+  font-size: 13.5px;
+  color: #38bdf8;
+}
+
+.nk-audio-shell:not(.dark) .audioSeoLinkItem strong {
+  color: #0284c7;
+}
+
+.nk-audio-shell .audioSeoLinkItem span {
+  font-size: 12.5px;
+  opacity: 0.78;
+  line-height: 1.4;
+}
+
+.nk-audio-shell .audioDashboardLinks {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  background: color-mix(in srgb, currentColor 2.5%, transparent);
+}
+
+.nk-audio-shell .audioDashboardLinks h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.nk-audio-shell .audioQuickLinksNav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nk-audio-shell .audioQuickLinksNav a {
+  font-size: 13px;
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.nk-audio-shell:not(.dark) .audioQuickLinksNav a {
+  color: #0284c7;
+}
+
+.nk-audio-shell .audioQuickLinksNav a:hover {
+  text-decoration: underline;
+}
+
+.nk-audio-shell .audioSeoLinksBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 2px 4px;
+  font-size: 13px;
+}
+
+.nk-audio-shell .audioSeoLinksBar > span {
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+.nk-audio-shell .audioSeoPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nk-audio-shell .audioSeoPill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  background: color-mix(in srgb, currentColor 3%, transparent);
+  color: inherit;
+  text-decoration: none;
+  font-size: 12.5px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.nk-audio-shell .audioSeoPill:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.nk-audio-shell:not(.dark) .audioSeoPill:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+/* AI Stem Splitter processing overlay & cancel confirmation */
+.nk-audio-shell #edit {
+  position: relative;
+}
+
+.nk-audio-shell .stemWorkWrap {
+  transition: filter 0.22s ease, opacity 0.22s ease;
+}
+
+.nk-audio-shell .stemWorkWrap.stemBlurred {
+  filter: blur(4px);
+  opacity: 0.72;
+  pointer-events: none;
+  user-select: none;
+}
+
+.nk-audio-shell .stemOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(8, 10, 18, 0.56);
+  animation: stemFadeIn 0.2s ease;
+}
+
+.nk-audio-shell:not(.dark) .stemOverlay {
+  background: rgba(15, 23, 42, 0.42);
+}
+
+.nk-audio-shell .stemOverlayCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 34px;
+  border-radius: 18px;
+  background: rgba(18, 20, 30, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  max-width: min(320px, 92vw);
+}
+
+.nk-audio-shell:not(.dark) .stemOverlayCard {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+}
+
+.nk-audio-shell .stemRingWrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+}
+
+.nk-audio-shell .stemRingWrap svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.nk-audio-shell .stemRingWrap.indeterminate svg {
+  animation: stemSpin 1.15s linear infinite;
+}
+
+.nk-audio-shell .stemRingTrack {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 8;
+}
+
+.nk-audio-shell:not(.dark) .stemRingTrack {
+  stroke: rgba(15, 23, 42, 0.12);
+}
+
+.nk-audio-shell .stemRingBar {
+  fill: none;
+  stroke: #22d3ee;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.28s ease;
+}
+
+.nk-audio-shell:not(.dark) .stemRingBar {
+  stroke: #0284c7;
+}
+
+.nk-audio-shell .stemRingPct {
+  position: absolute;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.nk-audio-shell .stemOverlayLabel {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nk-audio-shell .stemOverlayCancel {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: inherit;
+  opacity: 0.85;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.nk-audio-shell:not(.dark) .stemOverlayCancel {
+  border-color: rgba(15, 23, 42, 0.2);
+}
+
+.nk-audio-shell .stemOverlayCancel:hover {
+  opacity: 1;
+  border-color: #f87171;
+}
+
+.nk-audio-shell .stemConfirmBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 7, 14, 0.62);
+  animation: stemFadeIn 0.18s ease;
+}
+
+.nk-audio-shell .stemConfirmCard {
+  width: min(440px, 100%);
+  padding: 24px 26px;
+  border-radius: 18px;
+  background: #141724;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.nk-audio-shell:not(.dark) .stemConfirmCard {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.24);
+}
+
+.nk-audio-shell .stemConfirmCard h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.nk-audio-shell .stemConfirmCard p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: 0.86;
+}
+
+.nk-audio-shell .stemConfirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.nk-audio-shell .stemCancelDanger {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: #dc2626 !important;
+}
+
+.nk-audio-shell .stemCancelDanger:hover {
+  background: #b91c1c !important;
+}
+
+@keyframes stemSpin {
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+@keyframes stemFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

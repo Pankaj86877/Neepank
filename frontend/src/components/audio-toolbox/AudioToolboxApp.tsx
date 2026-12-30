@@ -33,20 +33,39 @@ function syncToolUrl(toolId: number, mode: "push" | "replace" = "push") {
 
 export default function AudioToolboxApp({
   initialToolId = -1,
+  ssrHeading,
+  ssrDescription,
+  seoContent,
 }: {
   initialToolId?: number;
+  ssrHeading?: string;
+  ssrDescription?: string;
+  seoContent?: React.ReactNode;
 }) {
   const [active, setActive] = useState(() =>
       initialToolId === 11 || initialToolId === 12 ? initialToolId : -1,
     ),
-    [working, setWorking] = useState(false);
+    [working, setWorking] = useState(false),
+    [splitting, setSplitting] = useState(false);
   const action = useRef<((i: number) => void) | null>(null);
+  const cancelGuardRef = useRef<((onConfirm: () => void) => void) | null>(null);
+  function guardIfSplitting(onProceed: () => void) {
+    if (splitting && cancelGuardRef.current) {
+      cancelGuardRef.current(onProceed);
+      return;
+    }
+    onProceed();
+  }
   function home(fromPopState = false) {
-    setMedia(null);
-    setActive(-1);
-    message("");
-    if (!fromPopState) syncToolUrl(-1);
-    scrollTo(0, 0);
+    const go = () => {
+      setMedia(null);
+      setActive(-1);
+      message("");
+      if (!fromPopState) syncToolUrl(-1);
+      scrollTo(0, 0);
+    };
+    if (fromPopState) go();
+    else guardIfSplitting(go);
   }
   const capture = active === 11 || active === 12;
   function openAudio(audio: AudioBuffer, name: string) {
@@ -65,25 +84,29 @@ export default function AudioToolboxApp({
     syncToolUrl(i);
   }
   function select(i: number, fromPopState = false) {
-    if (i === 11 || i === 12) {
-      setActive(i);
-      if (!fromPopState) syncToolUrl(i);
-      message("");
-      scrollTo(0, 0);
-      return;
-    }
-    if (!media) {
-      void load(null, i, fromPopState);
-      return;
-    }
-    if (action.current) {
-      action.current(i);
-      if (!fromPopState) syncToolUrl(i);
-    } else {
-      setActive(i);
-      setMedia({ ...media, tab: i });
-      if (!fromPopState) syncToolUrl(i);
-    }
+    const go = () => {
+      if (i === 11 || i === 12) {
+        setActive(i);
+        if (!fromPopState) syncToolUrl(i);
+        message("");
+        scrollTo(0, 0);
+        return;
+      }
+      if (!media) {
+        void load(null, i, fromPopState);
+        return;
+      }
+      if (action.current) {
+        action.current(i);
+        if (!fromPopState) syncToolUrl(i);
+      } else {
+        setActive(i);
+        setMedia({ ...media, tab: i });
+        if (!fromPopState) syncToolUrl(i);
+      }
+    };
+    if (fromPopState) go();
+    else guardIfSplitting(go);
   }
   const input = useRef<HTMLInputElement>(null),
     guide = useRef<HTMLDialogElement>(null),
@@ -108,7 +131,12 @@ export default function AudioToolboxApp({
     input.current.value = "";
     input.current.click();
   }
-  async function load(file: File | null, tab: number, skipHistory = false) {
+  async function load(
+    file: File | null,
+    tab: number,
+    skipHistory = false,
+    isAutoDemo = false,
+  ) {
     if (loading.current) return;
     const video =
       !!file &&
@@ -116,9 +144,11 @@ export default function AudioToolboxApp({
         /\.(mp4|mov|m4v|mkv|webm|avi|mpeg|3gp)$/i.test(file.name));
     loading.current = true;
     setBusy(true);
-    message(
-      video ? "Extracting audio on your device…" : "Reading on your device…",
-    );
+    if (!isAutoDemo) {
+      message(
+        video ? "Extracting audio on your device…" : "Reading on your device…",
+      );
+    }
     try {
       if (file && file.size > 200 * 1024 * 1024)
         throw Error("Choose a file smaller than 200 MB.");
@@ -130,7 +160,10 @@ export default function AudioToolboxApp({
       void c.resume();
       const bytes = file
         ? await file.arrayBuffer()
-        : await (await fetch("/audio-assets/demo.mp3")).arrayBuffer();
+        : await fetch("/audio-assets/demo.mp3").then((res) => {
+            if (!res.ok) throw Error("Demo audio could not be loaded.");
+            return res.arrayBuffer();
+          });
       const audio = await new OfflineAudioContext(2, 1, 44100)
         .decodeAudioData(bytes)
         .catch(() => {
@@ -159,7 +192,9 @@ export default function AudioToolboxApp({
       message("");
       window.scrollTo(0, 0);
     } catch (e) {
-      message(e instanceof Error ? e.message : "Unable to open file.");
+      if (!isAutoDemo) {
+        message(e instanceof Error ? e.message : "Unable to open file.");
+      }
     } finally {
       loading.current = false;
       setBusy(false);
@@ -172,7 +207,7 @@ export default function AudioToolboxApp({
   useEffect(() => {
     if (initialToolId >= 0 && initialToolId !== 11 && initialToolId !== 12) {
       const timer = window.setTimeout(() => {
-        void latestHandlers.current.load(null, initialToolId, true);
+        void latestHandlers.current.load(null, initialToolId, true, true);
       }, 0);
       return () => window.clearTimeout(timer);
     }
@@ -206,7 +241,7 @@ export default function AudioToolboxApp({
     <div className={dark ? "nk-audio-shell dark" : "nk-audio-shell"}>
       <Sidebar
         active={active}
-        disabled={busy || working}
+        disabled={busy || (working && !splitting)}
         select={select}
         home={home}
       />
@@ -286,16 +321,32 @@ export default function AudioToolboxApp({
                 active={active}
                 notify={notifyTool}
                 lock={setWorking}
+                onSplittingChange={setSplitting}
+                cancelGuardRef={cancelGuardRef}
                 close={() => home()}
               />
             </div>
           ) : (
-            !capture && (
+            !capture &&
+            (ssrHeading ? (
+              <section className="audioSsrHero">
+                <h1>{ssrHeading}</h1>
+                {ssrDescription && <p>{ssrDescription}</p>}
+                <button
+                  className="btn primary"
+                  type="button"
+                  onClick={() => choose(initialToolId >= 0 ? initialToolId : 0)}
+                >
+                  Choose audio or video file
+                </button>
+              </section>
+            ) : (
               <section id="home" inert={busy}>
                 <Dashboard choose={choose} select={select} />
               </section>
-            )
+            ))
           )}
+          {seoContent && (active === initialToolId || !media) && seoContent}
         </main>
         <footer className="row audio-footer">
           <span className="grow">Neepank Audio Toolbox · Local processing · No audio uploads</span>

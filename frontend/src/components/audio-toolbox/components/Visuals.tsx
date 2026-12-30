@@ -106,7 +106,7 @@ export function Wave({
   return (
     <div
       className={onTrim ? "trimTimeline" : undefined}
-      style={tone ? { height: "100%" } : undefined}
+      style={tone ? { width: "100%", height: "100%" } : undefined}
     >
       <div
         style={{

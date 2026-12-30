@@ -35,6 +35,8 @@ type Props = {
   active: number;
   notify: (i: number) => void;
   lock: (busy: boolean) => void;
+  onSplittingChange?: (splitting: boolean) => void;
+  cancelGuardRef?: React.RefObject<((onConfirm: () => void) => void) | null>;
   ctx: AudioContext;
   media: Media;
   change: (i: number) => void;
@@ -49,6 +51,8 @@ export default function Editor({
   active,
   notify,
   lock,
+  onSplittingChange,
+  cancelGuardRef,
 }: Props) {
   const { audio, video, name } = media;
   const filename = name.replace(/\.[^.]+$/, "");
@@ -77,12 +81,20 @@ export default function Editor({
   const [stats, measure] = useState(""),
     [info, message] = useState(""),
     [progress, report] = useState<number | null>(null),
+    [jobType, setJobType] = useState<Job | null>(null),
+    [cancelDialogOpen, setCancelDialogOpen] = useState(false),
     [retryJob, setRetryJob] = useState<Job | null>(null);
   const [, refresh] = useState(0),
     [halt, stopMixer] = useState(0),
     [pitchResetSignal, setPitchResetSignal] = useState(0);
   const worker = useRef<Worker | null>(null);
-  const busy = progress !== null;
+  const pendingActionRef = useRef<(() => void) | null>(null);
+  const busy = jobType !== null;
+  const isSplitting = busy && jobType === "split";
+  const openCancelConfirm = (onConfirm: () => void) => {
+    pendingActionRef.current = onConfirm;
+    setCancelDialogOpen(true);
+  };
   useEffect(() => {
     player.analyser.connect(ctx.destination);
     player.onFinish = () => refresh((t) => t + 1);
@@ -136,8 +148,35 @@ export default function Editor({
   }
   useEffect(() => {
     lock(busy);
-    return () => lock(false);
-  }, [busy, lock]);
+    onSplittingChange?.(isSplitting);
+    return () => {
+      lock(false);
+      onSplittingChange?.(false);
+    };
+  }, [busy, isSplitting, lock, onSplittingChange]);
+  useEffect(() => {
+    if (!cancelGuardRef) return;
+    cancelGuardRef.current = (onConfirm: () => void) => {
+      if (!isSplitting) {
+        onConfirm();
+        return;
+      }
+      pendingActionRef.current = onConfirm;
+      setCancelDialogOpen(true);
+    };
+    return () => {
+      cancelGuardRef.current = null;
+    };
+  }, [cancelGuardRef, isSplitting]);
+  useEffect(() => {
+    if (!isSplitting) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [isSplitting]);
   useEffect(() => {
     action.current = select;
     return () => {
@@ -183,8 +222,20 @@ export default function Editor({
     worker.current?.terminate();
     worker.current = null;
     report(null);
+    setJobType(null);
+    setCancelDialogOpen(false);
+    pendingActionRef.current = null;
     message(msg);
     setRetryJob(failedJob);
+  }
+  function confirmCancelSeparation() {
+    const nextAction = pendingActionRef.current;
+    end("Separation cancelled.");
+    nextAction?.();
+  }
+  function keepProcessing() {
+    pendingActionRef.current = null;
+    setCancelDialogOpen(false);
   }
   function run(job: Job, source = output) {
     if (worker.current) return;
@@ -198,8 +249,9 @@ export default function Editor({
     player.pause();
     stopMixer((x) => x + 1);
     setRetryJob(null);
-    message(job === "split" ? "Preparing AI separation…" : "Working locally…");
-    report(0);
+    setJobType(job);
+    message(job === "split" ? "Separating audio stems..." : "Working locally…");
+    report(job === "split" ? null : 0);
     try {
       const processed = job === "save" && source;
       const b = processed || audio;
@@ -232,7 +284,11 @@ export default function Editor({
         try {
           if ("error" in d) return end(d.error, job === "split" ? "split" : null);
           if ("message" in d) {
-            report(d.p);
+            const validPct =
+              typeof d.p === "number" && Number.isFinite(d.p)
+                ? Math.max(0, Math.min(100, d.p))
+                : null;
+            report(validPct);
             message(d.message);
             return;
           }
@@ -336,9 +392,22 @@ export default function Editor({
       )}
     </div>
   );
+  const pct =
+    typeof progress === "number" && Number.isFinite(progress)
+      ? Math.max(0, Math.min(100, Math.round(progress)))
+      : null;
+  const ringRadius = 46;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset =
+    pct !== null ? ringCircumference * (1 - pct / 100) : ringCircumference * 0.72;
+
   return (
-    <section id="edit">
-      <div inert={busy}>
+    <section id="edit" className={isSplitting ? "isSplitting" : undefined}>
+      <div
+        className={"stemWorkWrap" + (isSplitting ? " stemBlurred" : "")}
+        inert={busy && !isSplitting}
+        aria-busy={isSplitting}
+      >
         <div className="row">
           <button id="back" onClick={close}>
             ← Dashboard
@@ -406,7 +475,9 @@ export default function Editor({
             <div className="panel">
               <div id="controls">
                 <h1 className="editorToolTitle">
-                  {cards.find(([i]) => i === active)?.[1] || items[tab][0]}
+                  {active === 5
+                    ? "Free AI Stem Splitter & Vocal Remover Online"
+                    : cards.find(([i]) => i === active)?.[1] || items[tab][0]}
                 </h1>
                 {tab === 4 && transport}
                 {tab === 5 && (
@@ -503,12 +574,93 @@ export default function Editor({
           />
         </div>
       </div>
-      {(info || busy) && (
+      {isSplitting && (
+        <div
+          className="stemOverlay"
+          role="status"
+          aria-live="polite"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              openCancelConfirm(() => {});
+            }
+          }}
+        >
+          <div className="stemOverlayCard">
+            <div
+              className={"stemRingWrap" + (pct === null ? " indeterminate" : "")}
+            >
+              <svg viewBox="0 0 112 112" aria-hidden="true">
+                <circle
+                  className="stemRingTrack"
+                  cx="56"
+                  cy="56"
+                  r={ringRadius}
+                />
+                <circle
+                  className="stemRingBar"
+                  cx="56"
+                  cy="56"
+                  r={ringRadius}
+                  strokeDasharray={ringCircumference}
+                  strokeDashoffset={ringOffset}
+                />
+              </svg>
+              {pct !== null && (
+                <span className="stemRingPct">{pct}%</span>
+              )}
+            </div>
+            <p className="stemOverlayLabel">Separating audio stems...</p>
+            <button
+              type="button"
+              className="stemOverlayCancel"
+              onClick={() => openCancelConfirm(() => {})}
+            >
+              Cancel separation
+            </button>
+          </div>
+        </div>
+      )}
+      {cancelDialogOpen && (
+        <div
+          className="stemConfirmBackdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="stemCancelTitle"
+          aria-describedby="stemCancelMsg"
+        >
+          <div className="stemConfirmCard">
+            <h2 id="stemCancelTitle">Cancel Stem Separation?</h2>
+            <p id="stemCancelMsg">
+              Audio separation is currently in progress. Cancelling will discard
+              your current processing progress. Are you sure you want to
+              continue?
+            </p>
+            <div className="stemConfirmActions">
+              <button
+                type="button"
+                className="btn"
+                onClick={keepProcessing}
+                autoFocus
+              >
+                Keep Processing
+              </button>
+              <button
+                type="button"
+                className="btn stemCancelDanger"
+                onClick={confirmCancelSeparation}
+              >
+                Cancel Separation
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {(info || (busy && !isSplitting)) && !isSplitting && (
         <div className="workStatus" role="status">
           <div id="msg">{info}</div>
-          {busy && (
+          {busy && !isSplitting && (
             <>
-              <progress value={progress} max={100} />
+              <progress value={progress ?? 0} max={100} />
               <button id="cancel" onClick={() => end("Processing cancelled.")}>
                 Cancel processing
               </button>

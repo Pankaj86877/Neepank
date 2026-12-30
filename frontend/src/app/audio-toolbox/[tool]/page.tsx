@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { OG_IMAGE_URL, PRODUCTION_BASE_URL } from "@/lib/toolsRegistry";
+import { JsonLdScript } from "@/components/seo/StructuredData";
 import AudioToolboxApp from "@/components/audio-toolbox/AudioToolboxApp";
+import { StemSplitterSeoContent } from "@/components/audio-toolbox/StemSplitterSeoContent";
 import {
   AUDIO_TOOL_BY_SLUG,
   AUDIO_TOOL_ROUTES,
@@ -21,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!meta) return {};
   const url = `${PRODUCTION_BASE_URL}${meta.path}`;
   return {
-    title: meta.title,
+    title: { absolute: meta.title },
     description: meta.description,
     alternates: { canonical: url },
     openGraph: {
@@ -41,9 +43,90 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+function buildStemSplitterJsonLd() {
+  const url = `${PRODUCTION_BASE_URL}/audio-toolbox/ai-stem-splitter`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: "Free AI Stem Splitter & Vocal Remover Online",
+        url,
+        description:
+          "Split songs into vocals, drums, bass and instrumental stems with Neepank's free AI Stem Splitter. Process audio locally in your browser without uploading files.",
+        applicationCategory: "MultimediaApplication",
+        operatingSystem: "Any (Web Browser)",
+        browserRequirements: "Requires JavaScript and WebAssembly support.",
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        featureList: [
+          "4-stem separation (vocals, drums, bass, other)",
+          "2-stem vocal remover and instrumental mode",
+          "Browser-only local audio processing with zero uploads",
+          "On-demand AI model download cached in IndexedDB",
+          "WAV stem export and in-browser stem mixer",
+        ],
+        publisher: {
+          "@type": "Organization",
+          name: "Neepank",
+          url: PRODUCTION_BASE_URL,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: PRODUCTION_BASE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Audio Toolbox",
+            item: `${PRODUCTION_BASE_URL}/audio-toolbox`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "AI Stem Splitter & Vocal Remover",
+            item: url,
+          },
+        ],
+      },
+    ],
+  };
+}
+
 export default async function AudioToolSubpage({ params }: PageProps) {
   const { tool } = await params;
   const meta = AUDIO_TOOL_BY_SLUG.get(tool);
   if (!meta) notFound();
-  return <AudioToolboxApp initialToolId={meta.id} />;
+
+  const isStemSplitter = meta.slug === "ai-stem-splitter";
+
+  return (
+    <>
+      {isStemSplitter && <JsonLdScript data={buildStemSplitterJsonLd()} />}
+      <AudioToolboxApp
+        initialToolId={meta.id}
+        ssrHeading={
+          isStemSplitter
+            ? "Free AI Stem Splitter & Vocal Remover Online"
+            : undefined
+        }
+        ssrDescription={
+          isStemSplitter
+            ? "Split songs into vocals, drums, bass and instrumental stems locally in your browser without uploading files."
+            : undefined
+        }
+        seoContent={isStemSplitter ? <StemSplitterSeoContent /> : undefined}
+      />
+    </>
+  );
 }
