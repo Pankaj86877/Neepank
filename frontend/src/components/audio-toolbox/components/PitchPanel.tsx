@@ -358,7 +358,7 @@ export function PitchPanel({
       {/* Key & BPM Readout + Independent Pitch & Tempo Controls */}
       <div className="panel pitchPanel">
         <div className="pitchHeadRow">
-          <h1 className="editorToolTitle">Pitch &amp; Tempo Shifter</h1>
+          <h1 className="editorToolTitle">Audio Pitch Changer &amp; Tempo Shifter</h1>
           <button
             type="button"
             id="pitch-reset"

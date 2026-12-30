@@ -4,6 +4,11 @@ import { OG_IMAGE_URL, PRODUCTION_BASE_URL } from "@/lib/toolsRegistry";
 import { JsonLdScript } from "@/components/seo/StructuredData";
 import AudioToolboxApp from "@/components/audio-toolbox/AudioToolboxApp";
 import { StemSplitterSeoContent } from "@/components/audio-toolbox/StemSplitterSeoContent";
+import { AudioToolSeoContent } from "@/components/audio-toolbox/AudioToolSeoContent";
+import {
+  AUDIO_TOOL_SEO_DATA,
+  type AudioToolSeoEntry,
+} from "@/components/audio-toolbox/audioToolSeoData";
 import {
   AUDIO_TOOL_BY_SLUG,
   AUDIO_TOOL_ROUTES,
@@ -103,29 +108,100 @@ function buildStemSplitterJsonLd() {
   };
 }
 
+function buildAudioToolJsonLd(
+  seo: AudioToolSeoEntry,
+  path: string,
+  description: string,
+) {
+  const url = `${PRODUCTION_BASE_URL}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: seo.h1,
+        url,
+        description,
+        applicationCategory: "MultimediaApplication",
+        operatingSystem: "Any (Web Browser)",
+        browserRequirements: "Requires JavaScript and Web Audio API support.",
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        featureList: seo.featureList,
+        publisher: {
+          "@type": "Organization",
+          name: "Neepank",
+          url: PRODUCTION_BASE_URL,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: PRODUCTION_BASE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Audio Toolbox",
+            item: `${PRODUCTION_BASE_URL}/audio-toolbox`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: seo.breadcrumbName,
+            item: url,
+          },
+        ],
+      },
+    ],
+  };
+}
+
 export default async function AudioToolSubpage({ params }: PageProps) {
   const { tool } = await params;
   const meta = AUDIO_TOOL_BY_SLUG.get(tool);
   if (!meta) notFound();
 
   const isStemSplitter = meta.slug === "ai-stem-splitter";
+  const toolSeo = !isStemSplitter ? AUDIO_TOOL_SEO_DATA[meta.slug] : undefined;
 
   return (
     <>
       {isStemSplitter && <JsonLdScript data={buildStemSplitterJsonLd()} />}
+      {toolSeo && (
+        <JsonLdScript
+          data={buildAudioToolJsonLd(toolSeo, meta.path, meta.description)}
+        />
+      )}
       <AudioToolboxApp
         initialToolId={meta.id}
         ssrHeading={
           isStemSplitter
             ? "Free AI Stem Splitter & Vocal Remover Online"
-            : undefined
+            : toolSeo?.h1
         }
         ssrDescription={
           isStemSplitter
             ? "Split songs into vocals, drums, bass and instrumental stems locally in your browser without uploading files."
-            : undefined
+            : toolSeo
+              ? meta.description
+              : undefined
         }
-        seoContent={isStemSplitter ? <StemSplitterSeoContent /> : undefined}
+        seoContent={
+          isStemSplitter ? (
+            <StemSplitterSeoContent />
+          ) : toolSeo ? (
+            <AudioToolSeoContent data={toolSeo} />
+          ) : undefined
+        }
       />
     </>
   );

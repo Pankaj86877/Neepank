@@ -13,72 +13,72 @@ export const AUDIO_TOOL_ROUTES: AudioToolRouteMeta[] = [
     slug: "audio-converter",
     path: "/audio-toolbox/audio-converter",
     name: "Audio Converter",
-    title: "Audio Converter – Audio Toolbox | Neepank",
+    title: "Free Audio Converter Online – WAV & MP3 | Neepank",
     description:
-      "Convert audio files to WAV or MP3 with custom bitrate, sample rate, and channel controls right in your browser.",
+      "Convert compatible audio to MP3 or WAV and adjust bitrate, sample rate and channels with Neepank's local browser-based converter.",
   },
   {
     id: 6,
     slug: "video-to-audio",
     path: "/audio-toolbox/video-to-audio",
     name: "Video to Audio",
-    title: "Video to Audio – Audio Toolbox | Neepank",
+    title: "Free Video to Audio Converter & MP4 to MP3 | Neepank",
     description:
-      "Extract MP3 or WAV audio from MP4, MOV, WebM, and MKV videos directly on your device with no server upload.",
+      "Extract audio from MP4, MOV and other supported video files. Convert video to MP3 or WAV privately in your browser with Neepank.",
   },
   {
     id: 3,
     slug: "cutter",
     path: "/audio-toolbox/cutter",
     name: "Cutter",
-    title: "Audio Cutter & Trimmer – Audio Toolbox | Neepank",
+    title: "Free MP3 Cutter & Audio Trimmer Online | Neepank",
     description:
-      "Trim audio to an exact selection and apply smooth fade-in and fade-out curves locally in your browser.",
+      "Trim MP3 and other supported audio files, select the exact section and add smooth fades. Cut audio locally in your browser.",
   },
   {
     id: 1,
     slug: "audio-enhancer",
     path: "/audio-toolbox/audio-enhancer",
     name: "Audio Enhancer",
-    title: "Audio Enhancer – Audio Toolbox | Neepank",
+    title: "Free Audio Enhancer & Voice Clarity Tool | Neepank",
     description:
-      "Reduce background hiss, soften harsh sibilance, and clarify vocal recordings directly in your browser.",
+      "Improve the clarity of vocal recordings and soften harshness or sibilance with Neepank's browser-based audio enhancer.",
   },
   {
     id: 7,
     slug: "noise-reduction",
     path: "/audio-toolbox/noise-reduction",
     name: "Noise Reduction",
-    title: "Noise Reduction – Audio Toolbox | Neepank",
+    title: "Free Audio Noise Reduction & Background Noise Remover | Neepank",
     description:
-      "Clean up background hum and noise from voice or music recordings locally on your device.",
+      "Reduce unwanted hum, hiss and background noise in compatible audio recordings locally. Preview the result before exporting.",
   },
   {
     id: 2,
     slug: "equalizer",
     path: "/audio-toolbox/equalizer",
     name: "Equalizer",
-    title: "10-Band Audio Equalizer – Audio Toolbox | Neepank",
+    title: "Free 10-Band Audio Equalizer Online | Neepank",
     description:
-      "Shape ten frequency bands or isolate harsh frequencies with live EQ preview directly in your browser.",
+      "Adjust ten audio frequency bands, shape bass, mids and treble, and preview your EQ settings locally in your browser.",
   },
   {
     id: 4,
     slug: "compressor-limiter",
     path: "/audio-toolbox/compressor-limiter",
     name: "Compressor & Limiter",
-    title: "Compressor & Limiter – Audio Toolbox | Neepank",
+    title: "Free Audio Compressor & Peak Limiter Online | Neepank",
     description:
-      "Balance audio dynamics, tame peaks, and monitor live LUFS loudness locally in your browser.",
+      "Control audio dynamics and peaks using a compressor and limiter, with live loudness monitoring in your browser. Not a file-size compressor.",
   },
   {
     id: 8,
     slug: "loudness-normalizer",
     path: "/audio-toolbox/loudness-normalizer",
     name: "Loudness Normalizer",
-    title: "Loudness Normalizer – Audio Toolbox | Neepank",
+    title: "Free Audio Normalizer & Loudness Leveler | Neepank",
     description:
-      "Normalize audio track loudness and apply true-peak limiting directly on your device.",
+      "Normalize audio loudness and control peaks with Neepank's browser-based audio normalizer. Preview your track before exporting locally.",
   },
   {
     id: 5,
@@ -94,36 +94,36 @@ export const AUDIO_TOOL_ROUTES: AudioToolRouteMeta[] = [
     slug: "key-bpm-finder",
     path: "/audio-toolbox/key-bpm-finder",
     name: "Key BPM Finder",
-    title: "Key & BPM Finder – Audio Toolbox | Neepank",
+    title: "Free Song Key & BPM Finder Online | Neepank",
     description:
-      "Detect the musical key and tempo (BPM) of any audio track locally in your browser.",
+      "Detect the tempo and estimated musical key of a compatible audio track with Neepank's browser-based BPM and key finder.",
   },
   {
     id: 10,
     slug: "pitch",
     path: "/audio-toolbox/pitch",
     name: "Pitch",
-    title: "Pitch & Tempo Shifter – Audio Toolbox | Neepank",
+    title: "Free Audio Pitch Changer & Tempo Shifter | Neepank",
     description:
-      "Shift musical key (-12 to +12 semitones) and tempo independently with automatic key & BPM detection, real-time loop preview, A/B comparison, and MP3/WAV export.",
+      "Change musical pitch and tempo independently, preview adjustments and export MP3 or WAV directly in your browser.",
   },
   {
     id: 11,
     slug: "joiner",
     path: "/audio-toolbox/joiner",
     name: "Joiner",
-    title: "Audio Joiner – Audio Toolbox | Neepank",
+    title: "Free Audio Joiner & MP3 Merger Online | Neepank",
     description:
-      "Merge multiple audio clips in custom order right inside your browser with zero uploads.",
+      "Merge audio clips in your chosen order, preview the combined track and export locally with Neepank's free online audio joiner.",
   },
   {
     id: 12,
     slug: "recorder",
     path: "/audio-toolbox/recorder",
     name: "Recorder",
-    title: "Voice & Audio Recorder – Audio Toolbox | Neepank",
+    title: "Free Online Voice & Audio Recorder | Neepank",
     description:
-      "Record from your microphone directly in the browser and open your take straight into the editor.",
+      "Record voice directly from your microphone in your browser. Listen, edit and save your recording locally with Neepank.",
   },
 ];
 

@@ -14,6 +14,8 @@ import {
   type Track,
 } from "../engine/types";
 import { cards, items, Icon, lanes, vocalMusicLanes } from "./catalog";
+import { AUDIO_TOOL_BY_ID } from "../audioMeta";
+import { AUDIO_TOOL_SEO_DATA } from "../audioToolSeoData";
 import { Controls, ExportPanel } from "./Controls";
 import { Wave } from "./Visuals";
 import { Finder } from "./Finder";
@@ -482,7 +484,11 @@ export default function Editor({
                 <h1 className="editorToolTitle">
                   {active === 5
                     ? "Free AI Stem Splitter & Vocal Remover Online"
-                    : cards.find(([i]) => i === active)?.[1] || items[tab][0]}
+                    : AUDIO_TOOL_SEO_DATA[
+                        AUDIO_TOOL_BY_ID.get(active)?.slug ?? ""
+                      ]?.h1 ||
+                      cards.find(([i]) => i === active)?.[1] ||
+                      items[tab][0]}
                 </h1>
                 {tab === 4 && transport}
                 {tab === 5 && (

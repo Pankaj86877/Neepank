@@ -142,16 +142,21 @@ export function Dashboard({
         <section className="audioDashboardLinks" aria-label="Direct audio tool links">
           <h3>Quick links</h3>
           <nav className="audioQuickLinksNav">
+            <Link href="/audio-toolbox/video-to-audio">Video to Audio Converter</Link>
+            <Link href="/audio-toolbox/cutter">MP3 Cutter &amp; Audio Trimmer</Link>
+            <Link href="/audio-toolbox/joiner">Audio Joiner &amp; MP3 Merger</Link>
+            <Link href="/audio-toolbox/audio-converter">Audio Converter</Link>
+            <Link href="/audio-toolbox/recorder">Online Voice Recorder</Link>
+            <Link href="/audio-toolbox/key-bpm-finder">Key &amp; BPM Finder</Link>
+            <Link href="/audio-toolbox/pitch">Pitch &amp; Tempo Shifter</Link>
+            <Link href="/audio-toolbox/equalizer">10-Band Audio Equalizer</Link>
+            <Link href="/audio-toolbox/noise-reduction">Noise Reduction</Link>
+            <Link href="/audio-toolbox/audio-enhancer">Audio Enhancer</Link>
+            <Link href="/audio-toolbox/compressor-limiter">Compressor &amp; Limiter</Link>
+            <Link href="/audio-toolbox/loudness-normalizer">Loudness Normalizer</Link>
             <Link href="/audio-toolbox/ai-stem-splitter">
               AI Stem Splitter &amp; Vocal Remover
             </Link>
-            <Link href="/audio-toolbox/pitch">Pitch &amp; Tempo Shifter</Link>
-            <Link href="/audio-toolbox/key-bpm-finder">Key &amp; BPM Finder</Link>
-            <Link href="/audio-toolbox/noise-reduction">Noise Reduction</Link>
-            <Link href="/audio-toolbox/equalizer">10-Band Equalizer</Link>
-            <Link href="/audio-toolbox/audio-converter">Audio Converter</Link>
-            <Link href="/audio-toolbox/video-to-audio">Video to Audio</Link>
-            <Link href="/audio-toolbox/cutter">Audio Cutter &amp; Trimmer</Link>
           </nav>
         </section>
       </aside>
