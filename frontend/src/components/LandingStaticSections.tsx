@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { SocialLinks } from "@/components/SocialLinks";
 
 export function LandingHowAndAbout({ toolCount }: { toolCount: number }) {
   return (
@@ -158,6 +159,7 @@ export function LandingFooter() {
             </a>
           </div>
         </div>
+        <SocialLinks variant="footer" />
       </div>
     </footer>
   );

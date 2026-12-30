@@ -7,6 +7,7 @@ import { Joiner, Recorder } from "./components/Capture";
 import { Sidebar } from "./components/Sidebar";
 import { Dashboard } from "./components/Dashboard";
 import { AdPreview } from "./components/AdPreview";
+import { SocialLinks } from "@/components/SocialLinks";
 import { cards, Icon } from "./components/catalog";
 import type { Media } from "./engine/types";
 const Editor = dynamic(() => import("./components/Editor"), {
@@ -296,9 +297,9 @@ export default function AudioToolboxApp({
             )
           )}
         </main>
-        <footer className="row">
-          <span className="grow">Neepank Audio Toolbox</span>Local processing ·
-          No audio uploads
+        <footer className="row audio-footer">
+          <span className="grow">Neepank Audio Toolbox · Local processing · No audio uploads</span>
+          <SocialLinks variant="audio-footer" />
         </footer>
       </div>
       <dialog ref={guide}>

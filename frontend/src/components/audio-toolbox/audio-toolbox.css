@@ -3736,3 +3736,59 @@ body:has(.nk-audio-shell.dark:has(.toolBoard)) {
     flex: 1;
   }
 }
+
+.nk-audio-shell footer.audio-footer {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nk-audio-shell .audio-social-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nk-audio-shell .audio-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 20%, transparent);
+  color: inherit;
+  opacity: 0.8;
+  transition: opacity 0.15s ease, transform 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nk-audio-shell .audio-social-link svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.nk-audio-shell .audio-social-link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.nk-audio-shell .audio-social-instagram:hover {
+  color: #e1306c;
+  border-color: #e1306c;
+}
+
+.nk-audio-shell .audio-social-facebook:hover {
+  color: #1877f2;
+  border-color: #1877f2;
+}
+
+.nk-audio-shell .audio-social-youtube:hover {
+  color: #ff0000;
+  border-color: #ff0000;
+}
+
+.nk-audio-shell .audio-social-linkedin:hover {
+  color: #0a66c2;
+  border-color: #0a66c2;
+}

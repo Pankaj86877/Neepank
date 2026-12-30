@@ -3,6 +3,7 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SARKARI_ROUTE_META, SarkariPageId } from "./sarkariMeta";
+import { SocialLinks } from "@/components/SocialLinks";
 import "./sarkari.css";
 
 const LazyExamPrepWorkspace = lazy(() => import("./ExamPrepWorkspace"));
@@ -1691,6 +1692,7 @@ export function SarkariApp({ initialPage }: { initialPage: SarkariPageId }) {
               </a>
             </div>
           </div>
+          <SocialLinks variant="footer" />
         </div>
       </footer>
     </div>

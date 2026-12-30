@@ -3,12 +3,49 @@
 (() => {
   const key = "neepank-studio-theme";
   const root = document.documentElement;
+  const embedded = window.location.search.includes("embedded=1") || window.self !== window.top;
+  if (embedded) root.dataset.embedded = "1";
   let theme = "dark";
   try {
-    const saved = localStorage.getItem(key);
+    const saved = embedded
+      ? localStorage.getItem("neepank-theme") || localStorage.getItem(key)
+      : localStorage.getItem(key);
     if (saved === "light" || saved === "dark") theme = saved;
   } catch (_) { /* storage may be disabled; the toggle still works */ }
   root.dataset.theme = theme;
+
+  if (embedded) {
+    window.addEventListener("message", (event) => {
+      if (event.origin !== window.location.origin) return;
+      const data = event.data;
+      if (data && data.type === "neepank-theme" && (data.theme === "light" || data.theme === "dark")) {
+        theme = data.theme;
+        root.dataset.theme = theme;
+      }
+    });
+    const postHeight = () => {
+      try {
+        const h = Math.max(
+          document.body ? document.body.scrollHeight : 0,
+          root.scrollHeight || 0
+        );
+        if (h > 200) {
+          window.parent.postMessage({ type: "neepank-studio-height", height: h }, window.location.origin);
+        }
+      } catch (_) {}
+    };
+    document.addEventListener("DOMContentLoaded", () => {
+      postHeight();
+      if (typeof ResizeObserver === "function" && document.body) {
+        const ro = new ResizeObserver(() => postHeight());
+        ro.observe(document.body);
+      }
+      window.addEventListener("resize", postHeight);
+      setTimeout(postHeight, 250);
+      setTimeout(postHeight, 1000);
+    }, { once: true });
+    window.addEventListener("load", postHeight);
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.getElementById("themeToggle");
@@ -41,6 +78,7 @@
 })();
 </script>
 <style>
+html[data-embedded="1"]>body>header{display:none!important}html[data-embedded="1"],html[data-embedded="1"] body{overflow-x:hidden}
 *{box-sizing:border-box}body{margin:0;background:var(--nk-bg);color:var(--nk-text);font:14px Arial,sans-serif;--p:var(--nk-blue)}header{background:var(--nk-side);border-bottom:1px solid var(--nk-line)}nav,main{width:min(1150px,93%);margin:auto}nav,.row,button,.group,.brand{display:flex;align-items:center;gap:10px}nav{height:73px}.brand{font-size:24px;letter-spacing:-1px;font-weight:800}.crumb{border-left:1px solid var(--nk-line);padding:5px 18px;margin-left:11px;color:var(--nk-muted)}.privacy{margin-left:auto;color:var(--nk-green);background:var(--nk-green-soft);font-size:12px;font-weight:600;padding:9px 13px;border-radius:30px}main{padding:36px 0}.row{justify-content:space-between}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.4px;margin:0 0 8px}p{margin:0;line-height:1.5;color:var(--nk-muted)}button,select{border:1px solid var(--nk-line);background:var(--nk-raised);font:600 14px Arial;color:inherit;padding:12px 17px;cursor:pointer;border-radius:11px;justify-content:center}button:hover{filter:brightness(.96)}button:disabled{opacity:.48;cursor:default}.primary{background:#fd8401;color:#06161b;border-color:transparent;box-shadow:0 4px 10px #04b0fc30}svg{flex-shrink:0;vertical-align:middle}.grid{margin-top:26px;display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:start}section{background:var(--nk-card);border:1px solid var(--nk-line);border-radius:20px;box-shadow:0 6px 22px var(--nk-shadow);padding:23px}h2{font-size:18px;letter-spacing:-.5px;margin:0}.switch{display:flex;padding:4px;background:var(--nk-side);border-radius:10px}.switch button,.link{border:0;background:none;padding:8px 13px;font-size:13px;color:var(--nk-muted);border-radius:7px}.link{color:var(--p);padding:6px}.switch .on{background:var(--nk-blue-soft);color:var(--p);box-shadow:0 1px 5px #00000030}.stage{position:relative;aspect-ratio:16/9;margin:17px 0;border-radius:14px;overflow:hidden;background:#0b1519;display:grid;place-items:center}.stage>svg,video{position:absolute;width:100%;height:100%;inset:0}.stage button{z-index:1;border:1px solid #ffffff70;color:white;background:#0d202999;border-radius:25px;backdrop-filter:blur(12px)}[hidden]{display:none!important}.meta{font-size:13px;color:var(--nk-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.small{font-size:12px;color:var(--nk-muted)}.play{border:0;background:var(--nk-blue-soft);color:var(--p);padding:12px;border-radius:50%}#seek{flex:1;min-width:50px}.transport{margin-top:16px;border-top:1px solid var(--nk-line);padding-top:17px;font-variant-numeric:tabular-nums;font-size:12px}.chip{color:var(--p);background:var(--nk-blue-soft);border-radius:10px;padding:8px}select{width:100%;margin:18px 0 2px;background:var(--nk-raised);color:var(--nk-blue);border-color:var(--nk-blue-border)}.control{margin-top:21px;font-weight:600;font-size:14px}.control svg{margin-right:9px;color:var(--nk-muted)}output{color:var(--p);font-size:13px}input{width:100%;accent-color:var(--p);cursor:pointer;margin:10px 0 0;height:14px}#seek{margin:0}.foot{margin-top:22px;font-size:13px;line-height:1.55;color:var(--nk-muted)}.drop{outline:3px dashed var(--p)}#status{margin-top:14px;font-size:13px;color:var(--nk-blue);overflow-wrap:anywhere}a{color:var(--p)}@media(max-width:850px){.grid{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column;gap:18px}.crumb{display:none}section{padding:15px}main{padding:24px 0}.switch button{padding:7px 9px}.actions{width:100%}.actions button{flex:1;padding:12px 5px;font-size:13px}.brand{font-size:21px}.privacy{font-size:11px}.transport{gap:7px}}
 .size{border-top:1px solid var(--nk-line);margin-top:16px;padding-top:14px}.size select{width:auto;margin:0;max-width:54%;padding:10px}.size label{font-weight:600}.size p{margin-top:7px;font-size:12px}.grid>*{min-width:0}
 

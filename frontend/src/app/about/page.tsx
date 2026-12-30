@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OG_IMAGE_URL, PRODUCTION_BASE_URL } from "@/lib/toolsRegistry";
 import { StaticPageShell } from "@/components/StaticPageShell";
+import { SocialLinks } from "@/components/SocialLinks";
 
 const PAGE_TITLE = "About Neepank – Free Online Toolbox for Everyday Tasks | Neepank";
 const PAGE_DESCRIPTION =
@@ -204,6 +205,12 @@ export default function AboutPage() {
           feedback from students, creators and office users decides what we
           build next.
         </p>
+      </section>
+
+      <section className="nk-legal-section" id="social-links">
+        <h2>Follow Neepank</h2>
+        <p>Stay connected with us for new tools, tutorials and updates.</p>
+        <SocialLinks variant="chips" />
       </section>
     </StaticPageShell>
   );

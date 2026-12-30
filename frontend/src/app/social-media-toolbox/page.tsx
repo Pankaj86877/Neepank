@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SocialMediaToolboxShell } from "@/components/social/SocialMediaToolboxShell";
 
 export const metadata: Metadata = {
   title: {
@@ -12,12 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function SocialMediaToolboxPage() {
-  return (
-    <iframe
-      title="Neepank Social Studio"
-      src="/neepank-studio.html"
-      allow="fullscreen; autoplay; microphone"
-      style={{ display: "block", width: "100%", height: "100dvh", border: 0 }}
-    />
-  );
+  return <SocialMediaToolboxShell />;
 }
