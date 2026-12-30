@@ -126,7 +126,7 @@ function SpecialtyCover({ type }: { type: Specialty }) {
           <div className="np-copy">
             <h2 className="tb-card-heading">{content.heading} <span>Toolbox</span></h2>
             <p>{content.description}</p>
-            <p className="np-cta-row"><Link href={content.path} prefetch={false}>{content.cta} →</Link></p>
+            <p className="np-cta-row"><Link href={content.path} prefetch={false} className="np-cover-card-link">{content.cta} →</Link></p>
           </div>
           <div className={`np-demo tb-specialty-demo ${playing ? "" : "np-paused"}`}>
             <div key={slide.demo} className="tb-demo-stage" aria-hidden="true"><Demo demo={slide.demo} /></div>

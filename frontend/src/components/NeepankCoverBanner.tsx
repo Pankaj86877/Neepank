@@ -67,7 +67,11 @@ export const NeepankCoverBanner: React.FC = () => {
               </h1>
               <p>PDF, images and everyday files.</p>
               <p className="np-cta-row">
-                <Link href="/neepank-toolbox" prefetch={false}>
+                <Link
+                  href="/neepank-toolbox"
+                  prefetch={false}
+                  className="np-cover-card-link"
+                >
                   Open toolbox →
                 </Link>
               </p>

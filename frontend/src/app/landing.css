@@ -3664,8 +3664,11 @@ body {
 .nk-landing .tb-cover-grid .tb-toolbox-name .tb-tab-icon{width:20px;height:20px;flex:0 0 20px}
 .nk-landing .tb-cover-grid .np-cover p{font-size:clamp(12px,2.45cqw,14px);line-height:1.55;margin:10px 0 0}
 .nk-landing .tb-cover-grid .np-cover .np-cta-row{margin-top:13px}
+.nk-landing .tb-cover-grid .np-cover{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.nk-landing .tb-cover-grid .np-cover:hover{transform:translateY(-2px)}
+.nk-landing .tb-cover-grid .np-cover .np-cta-row .np-cover-card-link::after{content:"";position:absolute;inset:0;z-index:1}
 .nk-landing .tb-cover-grid .np-cover .np-demo{width:100%;min-width:0;margin:auto}
-.nk-landing .tb-cover-grid .np-cover .np-controls{gap:4px;margin-top:4px}
+.nk-landing .tb-cover-grid .np-cover .np-controls{position:relative;z-index:2;gap:4px;margin-top:4px}
 .nk-landing .tb-cover-grid .np-cover .np-controls button{width:26px;height:26px;font-size:15px}
 .nk-landing .tb-cover-grid .np-cover .np-controls a{font-size:clamp(10px,2.1cqw,12px);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .nk-landing .tb-social-icon{position:relative;display:grid;place-items:center;border:1.8px solid #68dca8;border-radius:4px;color:#68dca8}
