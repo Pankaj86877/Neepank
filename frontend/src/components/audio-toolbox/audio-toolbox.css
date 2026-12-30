@@ -4133,6 +4133,14 @@ body:has(.nk-audio-shell.dark:has(.toolBoard)) {
   letter-spacing: -0.01em;
 }
 
+.nk-audio-shell .stemOverlaySub {
+  margin: -6px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
 .nk-audio-shell .stemOverlayCancel {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.2);

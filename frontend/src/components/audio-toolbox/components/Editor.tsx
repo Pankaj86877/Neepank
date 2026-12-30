@@ -284,8 +284,13 @@ export default function Editor({
         try {
           if ("error" in d) return end(d.error, job === "split" ? "split" : null);
           if ("message" in d) {
+            const isIndeterminateMsg =
+              typeof d.message === "string" &&
+              d.message.includes("MB received");
             const validPct =
-              typeof d.p === "number" && Number.isFinite(d.p)
+              !isIndeterminateMsg &&
+              typeof d.p === "number" &&
+              Number.isFinite(d.p)
                 ? Math.max(0, Math.min(100, d.p))
                 : null;
             report(validPct);
@@ -610,6 +615,9 @@ export default function Editor({
               )}
             </div>
             <p className="stemOverlayLabel">Separating audio stems...</p>
+            {info && info !== "Separating audio stems..." && (
+              <p className="stemOverlaySub">{info}</p>
+            )}
             <button
               type="button"
               className="stemOverlayCancel"
