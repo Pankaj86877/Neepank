@@ -59,98 +59,102 @@ export default function AboutPage() {
 
       <section className="nk-legal-section">
         <p>
-          Neepank is a free online toolbox for the small digital jobs that waste
-          the most time — resizing a photo to exactly 50 KB for a government job
-          form, turning images into a PDF, extracting text from a screenshot,
-          making a QR code, or sending a large file without uploading it anywhere.
+          Neepank is a free, browser-based digital platform that brings
+          productivity, creativity, education, and everyday digital utilities
+          together in one place.
         </p>
-      </section>
-
-      <section className="nk-legal-section">
-        <h2>Why we built it</h2>
         <p>
-          In India, one wrong file size can reject an entire application. Photo
-          too big, signature too heavy, PDF in the wrong format — students and
-          job seekers lose hours, and sometimes the form itself, over problems
-          that should take ten seconds to fix. Neepank exists to end that tension.
+          Designed for students, professionals, creators, developers, and
+          businesses, Neepank makes it easier to manage documents, edit images,
+          process audio, create social media content, and prepare for
+          competitive examinations.
+        </p>
+        <p>
+          With a privacy-first approach, Neepank processes files directly on
+          your device wherever possible, giving you greater control over your
+          data.
         </p>
       </section>
 
       <section className="nk-legal-section">
-        <h2>One website, four toolboxes</h2>
+        <h2>Why We Built Neepank</h2>
+        <p>
+          We believe powerful digital tools should be accessible to everyone,
+          regardless of their technical knowledge, financial background, or
+          profession.
+        </p>
+        <p>
+          Simple tasks often require multiple websites, paid subscriptions,
+          software installations, and unnecessary account registrations. We
+          built Neepank to simplify this experience.
+        </p>
+        <p>
+          From a student preparing for a government examination to a creator
+          producing their next video or a professional managing everyday
+          documents, our goal is to help people accomplish more with less
+          effort.
+        </p>
+      </section>
+
+      <section className="nk-legal-section">
+        <h2>Explore Our Toolboxes</h2>
         <p>
           <strong>
             <Link href="/neepank-toolbox">Neepank Toolbox</Link>
-          </strong>{" "}
-          — 18 free tools for everyday files: Image to PDF (also merges PDFs,
-          compresses to a target size and reorders pages), PDF to Excel, PDF to
-          Word, Image Extractor, Image Format Converter, Image to Text (OCR),
-          Photo &amp; Signature Resizer, QR Code Generator, P2P File Transfer,
-          MP4 to GIF, HEIC to JPG, and design/developer tools like Icon Recolor,
-          Color Palette, JSON Formatter and SVG Optimizer.
+          </strong>
+          <br />
+          Simplify everyday digital tasks with PDF conversion, image editing,
+          file compression, text extraction, QR code generation, secure
+          peer-to-peer file transfer, and design and developer utilities.
         </p>
         <p>
           <strong>
             <Link href="/sarkari-toolbox">Sarkari Toolbox</Link>
-          </strong>{" "}
-          — built for government exam preparation: Mock Tests from previous year
-          papers (SSC, Banking, Railway and more), exam-wise Photo &amp;
-          Signature preparation, Typing Tests (English, Hindi Mangal and Kruti
-          Dev), a personal Dashboard of your attempts, and Sarkari Naukri updates.
+          </strong>
+          <br />
+          Prepare for government examinations with mock tests, previous-year
+          question papers, Hindi and English typing practice, exam-specific
+          photo and signature preparation, performance tracking, and government
+          job updates.
         </p>
         <p>
           <strong>
             <Link href="/audio-toolbox">Audio Toolbox</Link>
-          </strong>{" "}
-          — 12 free tools for creators and music lovers: AI Stem Splitter
-          (separate vocals, drums, bass and music), Key &amp; BPM Finder, Audio
-          Cutter and Joiner, Pitch &amp; Tempo Shifter, Voice Recorder, Audio
-          Converter, Video to Audio, Audio Enhancer, Noise Reduction, Equalizer,
-          Compressor &amp; Limiter and Loudness Normalizer.
+          </strong>
+          <br />
+          Explore audio production and editing with AI-powered stem separation,
+          key and BPM detection, pitch and tempo adjustment, noise reduction,
+          audio enhancement, recording, conversion, and mixing tools.
         </p>
         <p>
           <strong>
             <Link href="/social-media-toolbox">Social Media Toolbox</Link>
-          </strong>{" "}
-          — a video and audio studio for creators: add your video, enhance or
-          remove background noise, record multi-track voiceovers, add background
-          music with automatic ducking and export MP4 — right in your browser.
+          </strong>
+          <br />
+          Create engaging social media content with video audio enhancement,
+          background noise removal, multi-track voiceover recording, automatic
+          music ducking, audio mixing, and MP4 export directly in your browser.
         </p>
       </section>
 
       <section className="nk-legal-section">
-        <h2>How Neepank is different</h2>
-        <ul>
-          <li>
-            <strong>Free, with no sign-up.</strong> Open the tool, do the job,
-            download the result. No account, no watermark.
-          </li>
-          <li>
-            <strong>Made for Indian forms.</strong> Exact KB presets for exam
-            and job applications — photo to 50 KB, signature to 20 KB — not
-            generic settings you have to guess.
-          </li>
-          <li>
-            <strong>Private by design.</strong> Our tools are built to process
-            your files in your own browser wherever possible, so your documents
-            stay on your device. See our{" "}
-            <Link href="/privacy-policy">Privacy Policy</Link> for exactly how
-            each type of tool works.
-          </li>
-          <li>
-            <strong>One toolbox, not ten websites.</strong> Convert, resize,
-            practise, create — without opening a different site for every small
-            task.
-          </li>
-        </ul>
+        <h2>Our Mission</h2>
+        <p>
+          To make digital technology accessible, affordable, and easy to use
+          while respecting user privacy and empowering people to learn, work,
+          and create independently.
+        </p>
       </section>
 
       <section className="nk-legal-section">
-        <h2>Who runs Neepank</h2>
+        <h2>Our Vision</h2>
         <p>
-          Neepank is built and run by Pankaj, founder, from India. Every tool is
-          tested against real use cases — real forms, real file sizes, real
-          deadlines.
+          To build a trusted digital ecosystem where anyone can access the tools
+          they need to turn ideas into results, regardless of their location,
+          resources, or experience.
+        </p>
+        <p>
+          <strong>Neepank — Simplify. Create. Achieve.</strong>
         </p>
       </section>
 
